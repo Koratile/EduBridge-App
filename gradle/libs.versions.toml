@@ -13,6 +13,8 @@ constraintlayout = "2.2.2"
 ui = "1.12.1"
 playServicesMaps3d = "16.0.1"
 room3Common = "3.0.3"
+googleServices = "4.4.2"
+
 material3 = "1.4.0"
 
 [libraries]
