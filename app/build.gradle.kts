@@ -40,6 +40,23 @@ dependencies {
     implementation(libs.androidx.ui)
     implementation(libs.material)
     implementation(libs.play.services.maps3d)
+
+
+    // Retrofit (network layer)
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+
+    // OkHttp (HTTP client + logging interceptor)
+    implementation("com.squareup.okhttp3:okhttp:4.11.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.11.0")
+
+    // Gson (JSON parsing — used by converter-gson)
+    implementation("com.google.code.gson:gson:2.10.1")
+
+    // Coroutines
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+
+    //---------TEST DEPENDENCIES---------//
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
