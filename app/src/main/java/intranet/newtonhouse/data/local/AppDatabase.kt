@@ -1,10 +1,10 @@
 package intranet.newtonhouse.data.local
 
-import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
-import intranet.newtonhouse.data.data.local.dao.*
-import intranet.newtonhouse.data.data.local.entity.*
+import androidx.room3.Database
+import intranet.newtonhouse.data.local.dao.*
+import intranet.newtonhouse.data.local.entity.*
 
 @Database(
     entities = [
@@ -17,7 +17,6 @@ import intranet.newtonhouse.data.data.local.entity.*
         NoticeEntity::class,
         MessageEntity::class,
         SettingsEntity::class,
-        SyncOperationEntity::class
     ],
     version = 1,
     exportSchema = true
