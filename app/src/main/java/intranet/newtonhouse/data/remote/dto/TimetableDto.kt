@@ -3,7 +3,6 @@ package intranet.newtonhouse.data.remote.dto
 import com.google.gson.annotations.SerializedName
 
 // From AcademicController.GetTimetable — endpoint returns IEnumerable<TimetableDto>
-// NOT wrapped in a period container.
 data class TimetableDto(
     @SerializedName("timetableID") val timetableID: Int,
     @SerializedName("gradeID")     val gradeID: Int,

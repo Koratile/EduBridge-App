@@ -1,9 +1,10 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
+
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.compose.compiler)
     id("com.google.devtools.ksp")
-    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 android {
@@ -35,7 +36,6 @@ android {
     }
 }
 
-
 // Kotlin compiler options (new AGP 9 style)
 kotlin {
     compilerOptions {
@@ -50,11 +50,9 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.material3)
-    implementation(libs.androidx.room3.common)
     implementation(libs.androidx.ui)
     implementation(libs.material)
     implementation(libs.play.services.maps3d)
-
 
     // ── Retrofit & Networking ──
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
@@ -66,10 +64,6 @@ dependencies {
     // ── Coroutines ──
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
 
-    // ── HILT (Uncomment these when you are ready to set up Hilt) ──
-    // implementation("com.google.dagger:hilt-android:2.51.1")
-    // ksp("com.google.dagger:hilt-compiler:2.51.1")
-
     // ── Biometrics ──
     implementation("androidx.biometric:biometric:1.1.0")
 
@@ -78,9 +72,9 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
 
-    // Room
-    val roomVersion = "2.6.1"
-    implementation("androidx.room:room-runtime:$roomVersion")
-    implementation("androidx.room:room-ktx:$roomVersion")
-    ksp("androidx.room:room-compiler:$roomVersion")
+    // ── ROOM 3 (Fix: Removed Room 2, used Room 3) ──
+    val roomVersion = "3.0.3"
+    implementation("androidx.room3:room3-runtime:$roomVersion")
+    ksp("androidx.room3:room3-compiler:$roomVersion")
+    // Note: Do NOT use libs.androidx.room3.common here; it's for KMP.
 }

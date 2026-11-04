@@ -12,6 +12,6 @@ data class NoticeDto(
     @SerializedName("staffName")  val staffName: String,
     @SerializedName("gradeID")    val gradeID: Int?,
     @SerializedName("gradeLevel") val gradeLevel: String?,
-    @SerializedName("datePosted") val datePosted: String,     // ISO-8601 from C#
+    @SerializedName("datePosted") val datePosted: String,
     @SerializedName("isPinned")   val isPinned: Boolean
 )
