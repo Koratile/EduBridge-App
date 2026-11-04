@@ -1,4 +1,4 @@
-package com.example.nhsentranet.ui.components
+package intranet.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable

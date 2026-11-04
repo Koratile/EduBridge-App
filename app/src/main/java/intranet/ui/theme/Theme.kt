@@ -1,4 +1,4 @@
-package com.example.nhsentranet.ui.theme
+package intranet.ui.theme
 
 import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme

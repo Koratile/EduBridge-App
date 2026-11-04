@@ -1,4 +1,4 @@
-package com.example.nhsentranet.ui.screens
+package intranet.ui.screens
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background

@@ -1,4 +1,4 @@
-package com.example.nhsentranet.ui.screens
+package intranet.ui.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -18,7 +18,7 @@ import intranet.model.LinkedChildDto
 import intranet.model.SidebarItem
 import intranet.model.UserRoles
 import intranet.model.UserSession
-import com.example.nhsentranet.ui.components.NewtonHouseBrandHeader
+import intranet.ui.components.NewtonHouseBrandHeader
 import com.example.nhsentranet.ui.components.WebsiteSidebarRow
 import com.example.nhsentranet.ui.theme.*
 import kotlinx.coroutines.launch

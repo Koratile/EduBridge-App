@@ -1,4 +1,4 @@
-package com.example.nhsentranet.services
+package intranet.services
 
 import android.app.NotificationChannel
 import android.app.NotificationManager

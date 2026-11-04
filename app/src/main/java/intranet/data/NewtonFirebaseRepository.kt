@@ -1,4 +1,4 @@
-package com.example.nhsentranet.data
+package intranet.data
 
 import intranet.model.IncidentDto
 import intranet.model.InvoiceSummaryModel

@@ -1,4 +1,4 @@
-package com.example.nhsentranet.ui.components
+package intranet.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -26,7 +26,7 @@ import com.example.nhsentranet.R
 import intranet.model.ChatMessage
 import intranet.model.UserSession
 import com.example.nhsentranet.network.AzureApiClient
-import com.example.nhsentranet.network.ChatRequest
+import intranet.network.ChatRequest
 import com.example.nhsentranet.ui.theme.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

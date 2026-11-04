@@ -1,4 +1,4 @@
-package com.example.nhsentranet.ui.screens
+package intranet.ui.screens
 
 import android.content.Context
 import android.content.Intent

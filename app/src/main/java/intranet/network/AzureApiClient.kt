@@ -1,4 +1,4 @@
-package com.example.nhsentranet.network
+package intranet.network
 
 import intranet.model.AcademicTrendPointDto
 import intranet.model.ApiResponse
@@ -29,6 +29,8 @@ import intranet.model.TeacherCommentSummaryDto
 import intranet.model.TeacherContactDto
 import intranet.model.TeacherSummaryDto
 import intranet.model.UserSession
+import intranet.network.ChatRequest
+import intranet.network.ChatResponse
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.Cookie

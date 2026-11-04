@@ -1,12 +1,17 @@
-package com.example.nhsentranet.data.repository
+package intranet.data.repository
 
-import com.example.nhsentranet.network.*
 import intranet.model.ClassTeacherAssignmentDto
 import intranet.model.ConsentReceiptDto
 import intranet.model.MarkRecordDto
 import intranet.model.ReportCardSummaryDto
 import intranet.model.SignConsentRequest
 import intranet.model.TeacherStudentDto
+import intranet.network.ApiService
+import intranet.network.ChatRequest
+import intranet.network.ChatResponse
+import intranet.network.CreateStudentWithParentRequest
+import intranet.network.LoginRequest
+import intranet.network.UserSessionDto
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
@@ -138,7 +143,9 @@ open class NewtonRepository(private val apiService: ApiService) {
 
     open suspend fun createStudentWithParent(token: String, studentName: String, parentEmail: String): Result<String> {
         return try {
-            val res = apiService.createStudentWithParent("Bearer $token", CreateStudentWithParentRequest(studentName, parentEmail))
+            val res = apiService.createStudentWithParent("Bearer $token",
+                CreateStudentWithParentRequest(studentName, parentEmail)
+            )
             if (res.isSuccessful && res.body()?.success == true) {
                 Result.success("Student and Parent profiles created and linked successfully.")
             } else {

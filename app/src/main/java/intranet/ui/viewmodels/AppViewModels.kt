@@ -1,4 +1,4 @@
-package com.example.nhsentranet.ui.viewmodels
+package intranet.ui.viewmodels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

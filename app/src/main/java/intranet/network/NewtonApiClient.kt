@@ -1,5 +1,4 @@
-package com.example.nhsentranet.network
-
+package intranet.network
 import intranet.model.UserSession
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

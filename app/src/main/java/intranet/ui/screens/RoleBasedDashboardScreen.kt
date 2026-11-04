@@ -1,4 +1,4 @@
-package com.example.nhsentranet.ui.screens
+package intranet.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -31,10 +31,10 @@ import intranet.model.LinkedChildDto
 import intranet.model.PortalTile
 import intranet.model.RoleSectionView
 import intranet.model.UserSession
-import com.example.nhsentranet.ui.components.DashboardTile
-import com.example.nhsentranet.ui.components.EventScheduleRow
-import com.example.nhsentranet.ui.components.KpiSummaryCard
-import com.example.nhsentranet.ui.components.SubjectGradeRow
+import intranet.ui.components.DashboardTile
+import intranet.ui.components.EventScheduleRow
+import intranet.ui.components.KpiSummaryCard
+import intranet.ui.components.SubjectGradeRow
 import com.example.nhsentranet.ui.theme.NewtonNavy
 import com.example.nhsentranet.ui.theme.NewtonTealPrimary
 

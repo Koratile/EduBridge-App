@@ -1,5 +1,4 @@
-package com.example.nhsentranet.network
-
+package intranet.network
 import intranet.model.LinkedChildDto
 import intranet.model.UserSession
 import kotlinx.coroutines.delay

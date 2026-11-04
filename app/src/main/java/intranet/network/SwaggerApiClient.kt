@@ -1,5 +1,4 @@
-package com.example.nhsentranet.network
-
+package intranet.network
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
 import intranet.model.UserSession

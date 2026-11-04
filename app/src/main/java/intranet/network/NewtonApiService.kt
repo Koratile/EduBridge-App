@@ -1,4 +1,4 @@
-package com.example.nhsentranet.network
+package intranet.network
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

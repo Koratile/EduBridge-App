@@ -1,4 +1,4 @@
-package com.example.nhsentranet.network
+package intranet.network
 
 import intranet.model.ApiResponse
 import intranet.model.ClassTeacherAssignmentDto

@@ -1,8 +1,8 @@
 package com.example.nhsentranet
 
 import com.example.nhsentranet.data.repository.NewtonRepository
-import com.example.nhsentranet.network.ApiService
-import com.example.nhsentranet.network.UserSessionDto
+import intranet.network.ApiService
+import intranet.network.UserSessionDto
 import com.example.nhsentranet.ui.viewmodel.AuthViewModel
 import com.example.nhsentranet.ui.viewmodel.ScreenState
 import kotlinx.coroutines.Dispatchers
