@@ -27,7 +27,7 @@ data class ClassPeriodEntity(
     val teacherName: String,
     val location: String?,
     val dayOfWeek: Int,
-    val startTime: String, // Stored as String "08:00"
+    val startTime: String,
     val endTime: String
 )
 
@@ -76,7 +76,7 @@ data class SettingsEntity(
     val biometricEnabled: Boolean,
     val darkModeEnabled: Boolean,
     val weatherCity: String,
-    val updatedAt: Long
+    val updatedAt: Long // Mappers expect Long for settings
 )
 
 @Entity(tableName = "students")

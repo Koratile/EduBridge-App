@@ -1,8 +1,8 @@
 package intranet.newtonhouse.data.mapper
 
-import intranet.newtonhouse.AttendanceStatus
-import intranet.newtonhouse.local.entity.AttendanceEntity
+import intranet.newtonhouse.data.local.entity.AttendanceEntity
 import intranet.newtonhouse.data.model.Attendance
+import intranet.newtonhouse.data.model.AttendanceStatus
 import intranet.newtonhouse.data.remote.dto.AttendanceDto
 import java.time.Instant
 
