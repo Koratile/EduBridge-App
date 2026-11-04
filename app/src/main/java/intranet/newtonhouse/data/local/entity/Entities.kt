@@ -2,6 +2,7 @@ package intranet.newtonhouse.data.local.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import androidx.room3.Entity
 import intranet.newtonhouse.data.model.AttendanceStatus
 import intranet.newtonhouse.data.model.NoticePriority
 import intranet.newtonhouse.data.model.Role

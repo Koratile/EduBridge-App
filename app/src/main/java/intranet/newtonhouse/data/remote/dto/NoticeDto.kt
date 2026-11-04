@@ -2,15 +2,16 @@ package intranet.newtonhouse.data.remote.dto
 
 import com.google.gson.annotations.SerializedName
 
-/** GET /api/notices — response element. */
+// From OperationsController.GetNotices
 data class NoticeDto(
-    @SerializedName("noticeId")     val noticeId: String,
-    @SerializedName("title")        val title: String,
-    @SerializedName("body")         val body: String,
-    @SerializedName("audienceRole") val audienceRole: String? = null,
-    @SerializedName("gradeId")      val gradeId: String? = null,
-    @SerializedName("priority")     val priority: String = "MEDIUM",   // "HIGH" | "MEDIUM" | "LOW"
-    @SerializedName("publishedAt")  val publishedAt: String,
-    @SerializedName("expiresAt")    val expiresAt: String? = null,
-    @SerializedName("isRead")       val isRead: Boolean = false
+    @SerializedName("noticeID")   val noticeID: Int,
+    @SerializedName("noticeName") val noticeName: String,
+    @SerializedName("noticeType") val noticeType: String,     // "General" | "Academic" | "Urgent" | …
+    @SerializedName("description") val description: String,
+    @SerializedName("staffID")    val staffID: Int?,
+    @SerializedName("staffName")  val staffName: String,
+    @SerializedName("gradeID")    val gradeID: Int?,
+    @SerializedName("gradeLevel") val gradeLevel: String?,
+    @SerializedName("datePosted") val datePosted: String,     // ISO-8601 from C#
+    @SerializedName("isPinned")   val isPinned: Boolean
 )

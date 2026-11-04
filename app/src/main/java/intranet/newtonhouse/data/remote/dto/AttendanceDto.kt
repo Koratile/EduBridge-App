@@ -2,12 +2,11 @@ package intranet.newtonhouse.data.remote.dto
 
 import com.google.gson.annotations.SerializedName
 
-/** GET /api/students/{id}/attendance — response element. */
+// GET /api/Academic/student/{studentId}/attendance (or similar)
 data class AttendanceDto(
-    @SerializedName("attendanceId") val attendanceId: String,
-    @SerializedName("studentId")    val studentId: String,
-    @SerializedName("date")         val date: String,             // yyyy-MM-dd
-    @SerializedName("status")       val status: String,           // "PRESENT" | "ABSENT" | "LATE"
-    @SerializedName("notes")        val notes: String? = null,
-    @SerializedName("updatedAt")    val updatedAt: String
+    @SerializedName("attendanceID") val attendanceID: Int,
+    @SerializedName("studentID")    val studentID: Int,
+    @SerializedName("date")         val date: String,         // "2026-09-15"
+    @SerializedName("status")       val status: String,       // "Present" | "Absent" | "Late" | "Excused"
+    @SerializedName("comment")      val comment: String? = null
 )

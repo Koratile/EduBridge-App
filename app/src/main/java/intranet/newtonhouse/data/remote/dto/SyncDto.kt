@@ -20,14 +20,14 @@ data class SyncOperationDto(
 )
 
 /** POST /api/sync — response body. */
-data class SyncResultDto(
-    @SerializedName("succeeded") val succeeded: List<SyncOperationResultDto>,
-    @SerializedName("failed")    val failed: List<SyncOperationResultDto>,
+data class SyncMarkRecordDto(
+    @SerializedName("succeeded") val succeeded: List<SyncOperationMarkRecordDto>,
+    @SerializedName("failed")    val failed: List<SyncOperationMarkRecordDto>,
     @SerializedName("serverTimestamp") val serverTimestamp: String
 )
 
-/** One result inside a `SyncResultDto`. */
-data class SyncOperationResultDto(
+/** One result inside a `SyncMarkRecordDto`. */
+data class SyncOperationMarkRecordDto(
     @SerializedName("operationId") val operationId: String,
     @SerializedName("status")      val status: String,                  // "SUCCESS" | "FAILED"
     @SerializedName("message")     val message: String? = null

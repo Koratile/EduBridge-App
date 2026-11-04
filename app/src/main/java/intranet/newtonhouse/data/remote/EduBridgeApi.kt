@@ -30,7 +30,7 @@ interface EduBridgeApi {
 
     // ── Academic ────────────────────────────────────────
     @GET("api/students/{id}/results")
-    suspend fun getResults(@Path("id") studentId: String): List<ResultDto>
+    suspend fun getResults(@Path("id") studentId: String): List<MarkRecordDto>
 
     @GET("api/students/{id}/attendance")
     suspend fun getAttendance(
@@ -58,7 +58,7 @@ interface EduBridgeApi {
 
     // ── Sync ────────────────────────────────────────────
     @POST("api/sync")
-    suspend fun sync(@Body batch: SyncBatchDto): SyncResultDto
+    suspend fun sync(@Body batch: SyncBatchDto): SyncMarkRecordDto
 
     @GET("api/sync/status")
     suspend fun getSyncStatus(): SyncStatusDto

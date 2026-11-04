@@ -2,22 +2,30 @@ package intranet.newtonhouse.data.remote.dto
 
 import com.google.gson.annotations.SerializedName
 
-/** POST /api/auth/sso — request body. */
-data class AuthRequest(
-    @SerializedName("provider")     val provider: String,      // "google" | "azure" | "apple"
-    @SerializedName("identityToken") val identityToken: String,
-    @SerializedName("deviceId")     val deviceId: String
+// POST /api/Auth/login
+data class LoginRequest(
+    @SerializedName("username") val username: String,
+    @SerializedName("password") val password: String
 )
 
-/** POST /api/auth/sso — response body. */
-data class AuthResponse(
-    @SerializedName("accessToken")  val accessToken: String,
-    @SerializedName("refreshToken") val refreshToken: String?,
-    @SerializedName("expiresIn")    val expiresIn: Int,        // seconds
-    @SerializedName("user")         val user: UserProfileDto
+// Response wrapper — everything in C# is wrapped in ApiResponse<T>
+data class ApiResponse<T>(
+    @SerializedName("data")    val data: T?,
+    @SerializedName("message") val message: String?,
+    @SerializedName("success") val success: Boolean
 )
 
-/** POST /api/auth/refresh — request body. */
-data class RefreshRequest(
-    @SerializedName("refreshToken") val refreshToken: String
+// Nested inside ApiResponse<LoginResponse>
+data class LoginResponse(
+    @SerializedName("token")          val token: String,
+    @SerializedName("userId")         val userId: Int,
+    @SerializedName("userRole")       val userRole: String,     // "Admin" | "Teacher" | "Parent" | "Student"
+    @SerializedName("fullName")       val fullName: String,
+    @SerializedName("linkedChildren") val linkedChildren: List<ChildDto>? = null
+)
+
+data class ChildDto(
+    @SerializedName("studentId") val studentId: Int,
+    @SerializedName("fullName")  val fullName: String,
+    @SerializedName("gradeName") val gradeName: String
 )
