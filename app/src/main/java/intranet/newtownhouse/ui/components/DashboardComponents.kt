@@ -1,4 +1,4 @@
-package com.example.nhsentranet.ui.components
+package intranet.newtownhouse.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -15,7 +15,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.nhsentranet.model.RoleSectionView
+import intranet.newtownhouse.model.RoleSectionView
 
 @Composable
 fun KpiSummaryCard(

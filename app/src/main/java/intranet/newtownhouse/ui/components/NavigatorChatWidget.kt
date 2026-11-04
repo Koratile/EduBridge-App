@@ -1,4 +1,4 @@
-package com.example.nhsentranet.ui.components
+package intranet.newtownhouse.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -22,12 +22,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.nhsentranet.R
-import com.example.nhsentranet.model.ChatMessage
-import com.example.nhsentranet.model.UserSession
-import com.example.nhsentranet.network.AzureApiClient
-import com.example.nhsentranet.network.ChatRequest
-import com.example.nhsentranet.ui.theme.*
+import intranet.newtownhouse.R
+import intranet.newtownhouse.model.ChatMessage
+import intranet.newtownhouse.model.UserSession
+import intranet.newtownhouse.network.AzureApiClient
+import intranet.newtownhouse.network.ChatRequest
+import intranet.newtownhouse.ui.theme.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
