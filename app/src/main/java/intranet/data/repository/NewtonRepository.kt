@@ -1,7 +1,12 @@
 package com.example.nhsentranet.data.repository
 
-import com.example.nhsentranet.model.*
 import com.example.nhsentranet.network.*
+import intranet.model.ClassTeacherAssignmentDto
+import intranet.model.ConsentReceiptDto
+import intranet.model.MarkRecordDto
+import intranet.model.ReportCardSummaryDto
+import intranet.model.SignConsentRequest
+import intranet.model.TeacherStudentDto
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
@@ -36,7 +41,7 @@ open class NewtonRepository(private val apiService: ApiService) {
         }
     }
 
-    open suspend fun getTeacherStudents(token: String, teacherId: Int): Result<List<com.example.nhsentranet.model.TeacherStudentDto>> {
+    open suspend fun getTeacherStudents(token: String, teacherId: Int): Result<List<TeacherStudentDto>> {
         return try {
             val res = apiService.getTeacherStudents("Bearer $token", teacherId)
             if (res.isSuccessful && res.body()?.success == true) {
@@ -49,7 +54,7 @@ open class NewtonRepository(private val apiService: ApiService) {
         }
     }
 
-    open suspend fun getReportCards(token: String, studentId: Int): Result<List<com.example.nhsentranet.model.ReportCardSummaryDto>> {
+    open suspend fun getReportCards(token: String, studentId: Int): Result<List<ReportCardSummaryDto>> {
         return try {
             val res = apiService.getReportCards("Bearer $token", studentId)
             if (res.isSuccessful && res.body()?.success == true) {
@@ -103,7 +108,9 @@ open class NewtonRepository(private val apiService: ApiService) {
 
     open suspend fun signConsent(token: String, studentId: Int, consentTypeId: Int, notes: String?): Result<ConsentReceiptDto> {
         return try {
-            val res = apiService.signConsent("Bearer $token", SignConsentRequest(studentId, consentTypeId, notes))
+            val res = apiService.signConsent("Bearer $token",
+                SignConsentRequest(studentId, consentTypeId, notes)
+            )
             if (res.isSuccessful && res.body()?.success == true) {
                 Result.success(res.body()!!.data!!)
             } else {
@@ -116,7 +123,9 @@ open class NewtonRepository(private val apiService: ApiService) {
 
     open suspend fun assignClassTeacher(token: String, staffId: Int, gradeId: Int): Result<String> {
         return try {
-            val res = apiService.assignClassTeacher("Bearer $token", ClassTeacherAssignmentDto(staffId, gradeId))
+            val res = apiService.assignClassTeacher("Bearer $token",
+                ClassTeacherAssignmentDto(staffId, gradeId)
+            )
             if (res.isSuccessful && res.body()?.success == true) {
                 Result.success("Class Teacher assigned successfully.")
             } else {

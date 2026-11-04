@@ -1,6 +1,13 @@
 package com.example.nhsentranet.network
 
-import com.example.nhsentranet.model.*
+import intranet.model.ApiResponse
+import intranet.model.ClassTeacherAssignmentDto
+import intranet.model.ConsentReceiptDto
+import intranet.model.MarkRecordDto
+import intranet.model.NoticeDto
+import intranet.model.ReportCardSummaryDto
+import intranet.model.SignConsentRequest
+import intranet.model.TeacherStudentDto
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import retrofit2.Response

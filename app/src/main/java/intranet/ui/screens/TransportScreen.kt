@@ -11,7 +11,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.nhsentranet.data.NewtonFirebaseRepository
-import com.example.nhsentranet.model.TransportRouteDto
+import intranet.model.TransportRouteDto
 import com.example.nhsentranet.ui.theme.*
 
 @Composable

@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -15,11 +14,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.nhsentranet.model.ConsentCurrentDto
-import com.example.nhsentranet.model.FormFieldDto
-import com.example.nhsentranet.model.LinkedChildDto
-import com.example.nhsentranet.model.LocalConsentFormDto
-import com.example.nhsentranet.model.SignConsentRequest
+import intranet.model.ConsentCurrentDto
+import intranet.model.FormFieldDto
+import intranet.model.LinkedChildDto
+import intranet.model.LocalConsentFormDto
+import intranet.model.SignConsentRequest
 import com.example.nhsentranet.network.AzureApiClient
 import com.example.nhsentranet.ui.theme.*
 import kotlinx.coroutines.Dispatchers

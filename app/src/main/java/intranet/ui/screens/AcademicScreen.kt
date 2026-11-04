@@ -13,8 +13,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.nhsentranet.R
-import com.example.nhsentranet.model.UserRoles
-import com.example.nhsentranet.model.UserSession
+import intranet.model.UserRoles
+import intranet.model.UserSession
 import com.example.nhsentranet.ui.theme.*
 import com.example.nhsentranet.ui.viewmodels.AcademicViewModel
 

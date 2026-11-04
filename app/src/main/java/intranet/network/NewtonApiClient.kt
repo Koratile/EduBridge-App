@@ -1,7 +1,6 @@
 package com.example.nhsentranet.network
 
-import com.example.nhsentranet.model.LinkedChildDto
-import com.example.nhsentranet.model.UserSession
+import intranet.model.UserSession
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject

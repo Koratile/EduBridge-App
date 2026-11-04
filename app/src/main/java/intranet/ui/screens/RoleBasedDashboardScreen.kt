@@ -27,10 +27,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.nhsentranet.model.LinkedChildDto
-import com.example.nhsentranet.model.PortalTile
-import com.example.nhsentranet.model.RoleSectionView
-import com.example.nhsentranet.model.UserSession
+import intranet.model.LinkedChildDto
+import intranet.model.PortalTile
+import intranet.model.RoleSectionView
+import intranet.model.UserSession
 import com.example.nhsentranet.ui.components.DashboardTile
 import com.example.nhsentranet.ui.components.EventScheduleRow
 import com.example.nhsentranet.ui.components.KpiSummaryCard

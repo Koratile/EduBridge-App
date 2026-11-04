@@ -1,6 +1,7 @@
 package com.example.nhsentranet.network
 
-import com.example.nhsentranet.model.*
+import intranet.model.LinkedChildDto
+import intranet.model.UserSession
 import kotlinx.coroutines.delay
 
 object UserRoles {
@@ -105,7 +106,16 @@ object NewtonOfflineDatabase {
                     LinkedChildDto(2, "Emily Johnson", "Grade 8B")
                 )
             } else emptyList()
-            return Result.success(UserSession(1, cleanUser, match.third, match.second, token = "offline-token", linkedChildren = children))
+            return Result.success(
+                UserSession(
+                    1,
+                    cleanUser,
+                    match.third,
+                    match.second,
+                    token = "offline-token",
+                    linkedChildren = children
+                )
+            )
         }
         return Result.failure(Exception("Invalid username or password."))
     }

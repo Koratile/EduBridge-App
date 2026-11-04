@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.nhsentranet.R
 import com.example.nhsentranet.data.NewtonFirebaseRepository
-import com.example.nhsentranet.model.MediaDto
+import intranet.model.MediaDto
 import com.example.nhsentranet.ui.theme.*
 
 @Composable

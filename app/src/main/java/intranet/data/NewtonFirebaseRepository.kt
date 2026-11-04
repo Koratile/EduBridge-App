@@ -1,18 +1,18 @@
 package com.example.nhsentranet.data
 
-import android.net.Uri
-import com.example.nhsentranet.model.IncidentDto
-import com.example.nhsentranet.model.InvoiceSummaryModel
-import com.example.nhsentranet.model.LinkedChildDto
-import com.example.nhsentranet.model.MarkRecordModel
-import com.example.nhsentranet.model.NoticeModel
-import com.example.nhsentranet.model.TransportRouteDto
-import com.example.nhsentranet.model.UserRoles
-import com.example.nhsentranet.model.UserSession
+import intranet.model.IncidentDto
+import intranet.model.InvoiceSummaryModel
+import intranet.model.LinkedChildDto
+import intranet.model.MarkRecordModel
+import intranet.model.NoticeModel
+import intranet.model.TransportRouteDto
+import intranet.model.UserRoles
+import intranet.model.UserSession
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.SetOptions
 import com.google.firebase.storage.FirebaseStorage
+import intranet.model.MediaDto
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
@@ -280,11 +280,11 @@ class NewtonFirebaseRepository private constructor() {
         }
     }
 
-    suspend fun getMedia(): List<com.example.nhsentranet.model.MediaDto> = withContext(Dispatchers.IO) {
+    suspend fun getMedia(): List<MediaDto> = withContext(Dispatchers.IO) {
         listOf(
-            com.example.nhsentranet.model.MediaDto(1, "Inter-House Athletics", "Photo", "azure_blob_url_1"),
-            com.example.nhsentranet.model.MediaDto(2, "Grease Production Trailer", "Video", "azure_blob_url_2"),
-            com.example.nhsentranet.model.MediaDto(3, "Student Wellness Ep 1", "Podcast", "azure_blob_url_3")
+            MediaDto(1, "Inter-House Athletics", "Photo", "azure_blob_url_1"),
+            MediaDto(2, "Grease Production Trailer", "Video", "azure_blob_url_2"),
+            MediaDto(3, "Student Wellness Ep 1", "Podcast", "azure_blob_url_3")
         )
     }
 

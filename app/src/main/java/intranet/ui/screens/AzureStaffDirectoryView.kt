@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.nhsentranet.model.StaffDto
+import intranet.model.StaffDto
 import com.example.nhsentranet.network.AzureApiClient
 import com.example.nhsentranet.ui.theme.WebCharcoalText
 import com.example.nhsentranet.ui.theme.WebDivider

@@ -18,9 +18,9 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.nhsentranet.model.LinkedChildDto
-import com.example.nhsentranet.model.UserRoles
-import com.example.nhsentranet.model.UserSession
+import intranet.model.LinkedChildDto
+import intranet.model.UserRoles
+import intranet.model.UserSession
 import com.example.nhsentranet.network.AzureApiClient
 import com.example.nhsentranet.ui.components.NewtonHouseBrandHeader
 import com.example.nhsentranet.ui.theme.*

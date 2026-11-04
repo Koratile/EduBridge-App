@@ -1,4 +1,4 @@
-package com.example.nhsentranet.model
+package intranet.model
 
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.google.gson.annotations.SerializedName

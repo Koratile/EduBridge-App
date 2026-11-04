@@ -4,7 +4,6 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material3.*
@@ -15,11 +14,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.nhsentranet.model.CreateEventDto
-import com.example.nhsentranet.model.EventDto
-import com.example.nhsentranet.model.LinkedChildDto
-import com.example.nhsentranet.model.UserRoles
-import com.example.nhsentranet.model.UserSession
+import intranet.model.CreateEventDto
+import intranet.model.EventDto
+import intranet.model.LinkedChildDto
+import intranet.model.UserRoles
+import intranet.model.UserSession
 import com.example.nhsentranet.network.AzureApiClient
 import com.example.nhsentranet.ui.theme.*
 import kotlinx.coroutines.Dispatchers

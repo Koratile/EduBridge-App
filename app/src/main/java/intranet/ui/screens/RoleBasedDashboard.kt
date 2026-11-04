@@ -1,9 +1,9 @@
 package com.example.nhsentranet.ui.screens
 
 import androidx.compose.runtime.Composable
-import com.example.nhsentranet.model.LinkedChildDto
-import com.example.nhsentranet.model.PortalTile
-import com.example.nhsentranet.model.UserSession
+import intranet.model.LinkedChildDto
+import intranet.model.PortalTile
+import intranet.model.UserSession
 
 @Composable
 fun RoleBasedDashboard(

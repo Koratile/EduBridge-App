@@ -3,11 +3,11 @@ package com.example.nhsentranet.ui.viewmodels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.nhsentranet.data.NewtonFirebaseRepository
-import com.example.nhsentranet.model.InvoiceSummaryModel
-import com.example.nhsentranet.model.LinkedChildDto
-import com.example.nhsentranet.model.MarkRecordModel
-import com.example.nhsentranet.model.NoticeModel
-import com.example.nhsentranet.model.UserSession
+import intranet.model.InvoiceSummaryModel
+import intranet.model.LinkedChildDto
+import intranet.model.MarkRecordModel
+import intranet.model.NoticeModel
+import intranet.model.UserSession
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

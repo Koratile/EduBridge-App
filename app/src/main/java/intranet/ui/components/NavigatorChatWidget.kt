@@ -23,8 +23,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.nhsentranet.R
-import com.example.nhsentranet.model.ChatMessage
-import com.example.nhsentranet.model.UserSession
+import intranet.model.ChatMessage
+import intranet.model.UserSession
 import com.example.nhsentranet.network.AzureApiClient
 import com.example.nhsentranet.network.ChatRequest
 import com.example.nhsentranet.ui.theme.*

@@ -15,9 +15,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.nhsentranet.model.*
 import com.example.nhsentranet.network.AzureApiClient
 import com.example.nhsentranet.ui.theme.*
+import intranet.model.LearningSupportUpdateDto
+import intranet.model.LinkedChildDto
+import intranet.model.MarkRecordDto
+import intranet.model.ReportCardSummaryDto
+import intranet.model.SubjectSummaryDto
+import intranet.model.TeacherSummaryDto
+import intranet.model.UserSession
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -62,17 +68,45 @@ fun AzureAcademicView(session: UserSession, studentId: Int) {
         if (marks.isEmpty()) {
             marks = if (studentId == 2) {
                 listOf(
-                    MarkRecordDto(10, "English Home Language", "Term 1 Essay", "Assignment", 88.0, 100.0),
+                    MarkRecordDto(
+                        10,
+                        "English Home Language",
+                        "Term 1 Essay",
+                        "Assignment",
+                        88.0,
+                        100.0
+                    ),
                     MarkRecordDto(11, "Natural Sciences", "Term 1 Test", "Test", 91.0, 100.0),
                     MarkRecordDto(12, "Mathematics", "Term 1 Test", "Test", 82.0, 100.0),
-                    MarkRecordDto(13, "Economic Management Sci.", "Financial Literacy", "Practical", 86.0, 100.0)
+                    MarkRecordDto(
+                        13,
+                        "Economic Management Sci.",
+                        "Financial Literacy",
+                        "Practical",
+                        86.0,
+                        100.0
+                    )
                 )
             } else {
                 listOf(
                     MarkRecordDto(1, "Mathematics", "Term 1 Test", "Test", 85.0, 100.0),
-                    MarkRecordDto(2, "Physical Sciences", "Practical Lab", "Practical", 78.0, 100.0),
+                    MarkRecordDto(
+                        2,
+                        "Physical Sciences",
+                        "Practical Lab",
+                        "Practical",
+                        78.0,
+                        100.0
+                    ),
                     MarkRecordDto(3, "Life Sciences", "Cellular Biology Test", "Test", 82.0, 100.0),
-                    MarkRecordDto(4, "Accounting", "General Ledger Assessment", "Assignment", 74.0, 100.0)
+                    MarkRecordDto(
+                        4,
+                        "Accounting",
+                        "General Ledger Assessment",
+                        "Assignment",
+                        74.0,
+                        100.0
+                    )
                 )
             }
         }

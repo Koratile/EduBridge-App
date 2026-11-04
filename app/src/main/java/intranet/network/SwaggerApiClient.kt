@@ -1,8 +1,8 @@
 package com.example.nhsentranet.network
 
-import com.example.nhsentranet.model.*
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
+import intranet.model.UserSession
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
