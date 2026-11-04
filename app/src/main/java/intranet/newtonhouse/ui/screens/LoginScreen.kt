@@ -18,8 +18,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import intranet.newtonhouse.model.LinkedChildDto
-import intranet.newtonhouse.model.UserRoles
+import intranet.newtonhouse.data.remote.dto.LinkedChildDto
+import intranet.newtonhouse.data.model.Role
 import intranet.newtonhouse.model.UserSession
 import intranet.newtonhouse.network.AzureApiClient
 import intranet.newtonhouse.ui.components.NewtonHouseBrandHeader
@@ -141,10 +141,11 @@ fun LoginScreen(onLoginSuccess: (UserSession) -> Unit) {
 private fun checkFallbackDemoUsers(user: String, pass: String): UserSession? {
     val clean = user.trim().lowercase()
     return when {
-        clean == "admin" && pass == "Admin@123" -> UserSession(1, "admin", "System Administrator", UserRoles.Admin)
-        clean == "jsmith" && pass == "Teacher@123" -> UserSession(2, "jsmith", "Jane Smith", UserRoles.Teacher)
-        clean == "sjohnson" && pass == "Parent@123" -> UserSession(4, "sjohnson", "Sarah Johnson", UserRoles.Parent, listOf(LinkedChildDto(1, "John Johnson", "Grade 10A"), LinkedChildDto(2, "Emily Johnson", "Grade 8B")))
-        clean == "john.johnson" && pass == "Student@123" -> UserSession(3, "john.johnson", "John Johnson", UserRoles.Student, listOf(LinkedChildDto(1, "John Johnson", "Grade 10A")))
+        clean == "admin" && pass == "Admin@123" -> UserSession(1, "admin", "System Administrator",
+            Role.ADMIN)
+        clean == "jsmith" && pass == "Teacher@123" -> UserSession(2, "jsmith", "Jane Smith", Role.TEACHER)
+        clean == "sjohnson" && pass == "Parent@123" -> UserSession(4, "sjohnson", "Sarah Johnson", Role.PARENT, listOf(LinkedChildDto(1, "John Johnson", "Grade 10A"), LinkedChildDto(2, "Emily Johnson", "Grade 8B")))
+        clean == "john.johnson" && pass == "Student@123" -> UserSession(3, "john.johnson", "John Johnson", Role.STUDENT, listOf(LinkedChildDto(1, "John Johnson", "Grade 10A")))
         else -> null
     }
 }
