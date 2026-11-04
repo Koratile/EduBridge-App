@@ -6,7 +6,7 @@ import java.time.LocalTime
 import intranet.newtonhouse.data.model.Role
 import intranet.newtonhouse.data.model.AttendanceStatus
 import intranet.newtonhouse.data.model.NoticePriority
-import intranet.newtonhouse.data.SyncStatus
+import intranet.newtonhouse.data.model.SyncStatus
 
 class Converters {
 
