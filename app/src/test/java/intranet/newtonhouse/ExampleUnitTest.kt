@@ -1,4 +1,4 @@
-package intranet.newtownhouse
+package intranet.newtonhouse
 
 import org.junit.Test
 
