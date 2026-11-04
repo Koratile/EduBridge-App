@@ -1,4 +1,4 @@
-package com.example.nhsintranet
+package newtownhouse
 
 import org.junit.Test
 

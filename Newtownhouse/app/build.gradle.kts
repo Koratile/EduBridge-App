@@ -3,13 +3,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.nhsintranet"
+    namespace = "newtownhouse"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.nhsintranet"
+        applicationId = "newtownhouse"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
@@ -21,7 +21,8 @@ android {
     buildTypes {
         release {
             optimization {
-                enable = false
+                enable = true
+                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
         }
     }
