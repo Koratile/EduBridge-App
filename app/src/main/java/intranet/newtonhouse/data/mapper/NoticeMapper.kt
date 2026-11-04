@@ -2,7 +2,6 @@ package intranet.newtonhouse.data.mapper
 
 import intranet.newtonhouse.data.local.entity.NoticeEntity
 import intranet.newtonhouse.data.model.Notice
-import intranet.newtonhouse.data.remote.dto.NoticeDto
 import java.time.Instant
 
 fun NoticeEntity.toDomain() = Notice(

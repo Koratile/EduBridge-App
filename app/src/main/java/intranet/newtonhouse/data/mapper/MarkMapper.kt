@@ -2,7 +2,6 @@ package intranet.newtonhouse.data.mapper
 
 import intranet.newtonhouse.data.local.entity.MarkEntity
 import intranet.newtonhouse.data.model.Mark
-import intranet.newtonhouse.data.remote.dto.MarkRecordDto
 import java.time.Instant
 
 fun MarkEntity.toDomain() = Mark(
