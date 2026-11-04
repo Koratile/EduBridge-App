@@ -2,8 +2,13 @@ package intranet.newtonhouse.data.mapper
 
 import intranet.newtonhouse.data.local.entity.TimetableEntity
 import intranet.newtonhouse.data.model.Timetable
+<<<<<<< Updated upstream
+=======
+import intranet.newtonhouse.data.remote.dto.TimetableDto
+import intranet.newtonhouse.data.model.ClassPeriod
+>>>>>>> Stashed changes
 
-fun TimetableEntity.toDomain(periods: List<intranet.newtonhouse.data.model.ClassPeriod>) = Timetable(
+fun TimetableEntity.toTimetableDomain(periods: List<ClassPeriod>) = Timetable(
     id = timetableId,
     studentId = studentId,
     academicYear = academicYear,
@@ -11,14 +16,14 @@ fun TimetableEntity.toDomain(periods: List<intranet.newtonhouse.data.model.Class
     periods = periods
 )
 
-fun TimetableDto.toEntity() = TimetableEntity(
+fun TimetableDto.toTimetableEntity() = TimetableEntity(
     timetableId = timetableId,
     studentId = studentId,
     academicYear = academicYear,
     term = term
 )
 
-fun TimetableDto.toDomain(periods: List<intranet.newtonhouse.data.model.ClassPeriod>) = Timetable(
+fun TimetableDto.toTimetableDomain(periods: List<ClassPeriod>) = Timetable(
     id = timetableId,
     studentId = studentId,
     academicYear = academicYear,
