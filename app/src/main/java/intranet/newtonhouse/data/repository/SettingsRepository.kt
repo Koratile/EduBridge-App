@@ -13,10 +13,8 @@ import intranet.newtonhouse.util.*
 import kotlinx.coroutines.flow.*
 import intranet.newtonhouse.data.UserPreferences
 import java.io.IOException
-import javax.inject.*
 
-@Singleton
-class SettingsRepository @Inject constructor(
+class SettingsRepository (
     private val api: EduBridgeApi,
     private val dao: SettingsDao,
     private val prefs: UserPreferences

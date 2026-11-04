@@ -2,10 +2,10 @@ package intranet.newtonhouse.data.local.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import androidx.room3.Entity
 import intranet.newtonhouse.data.model.AttendanceStatus
 import intranet.newtonhouse.data.model.NoticePriority
 import intranet.newtonhouse.data.model.Role
+import intranet.newtonhouse.data.model.SyncStatus
 import java.time.Instant
 
 @Entity(tableName = "attendance")
@@ -76,7 +76,7 @@ data class SettingsEntity(
     val biometricEnabled: Boolean,
     val darkModeEnabled: Boolean,
     val weatherCity: String,
-    val updatedAt: Long // Mappers expect Long for settings
+    val updatedAt: Long
 )
 
 @Entity(tableName = "students")
@@ -108,4 +108,16 @@ data class UserEntity(
     val language: String,
     val createdAt: Instant,
     val updatedAt: Instant
+)
+
+@Entity(tableName = "sync_operations")
+data class SyncOperationEntity(
+    @PrimaryKey val operationId: String,
+    val userId: String,
+    val entityType: String,
+    val entityId: String,
+    val operationType: String,
+    val payloadJson: String,
+    val clientTimestamp: Instant,
+    val syncStatus: SyncStatus
 )

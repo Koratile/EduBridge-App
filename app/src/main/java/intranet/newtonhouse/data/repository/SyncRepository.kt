@@ -14,8 +14,6 @@ import kotlinx.coroutines.flow.Flow
 import java.io.IOException
 import java.time.Instant
 import java.util.UUID
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Owns the offline-first synchronisation queue.
@@ -26,8 +24,8 @@ import javax.inject.Singleton
  *  - Track per-operation status (PENDING → SUCCESS | FAILED).
  *  - Expose pending count so the UI can show a sync badge.
  */
-@Singleton
-class SyncRepository @Inject constructor(
+
+class SyncRepository (
     private val api: EduBridgeApi,
     private val dao: SyncOperationDao,
     private val prefs: UserPreferences

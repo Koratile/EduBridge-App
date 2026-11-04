@@ -10,10 +10,9 @@ import intranet.newtonhouse.util.Resource
 import kotlinx.coroutines.flow.*
 import java.io.IOException
 import java.time.Instant
-import javax.inject.*
 
-@Singleton
-class WeatherRepository @Inject constructor(
+
+class WeatherRepository (
     private val api: WeatherApi,
     private val apiKey: String
 ) {

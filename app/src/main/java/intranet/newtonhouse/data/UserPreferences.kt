@@ -18,4 +18,12 @@ class UserPreferences(context: Context) {
     fun clear() {
         prefs.edit().clear().apply()
     }
+
+    fun saveRefreshToken(token: String) { /* prefs.edit().putString("refresh_token", token).apply() */ }
+    fun getRefreshToken(): String? { return null } // Or actual implementation
+    fun clearSession() { /* prefs.edit().clear().apply() */ }
+    fun setLanguage(lang: String) { /* ... */ }
+    fun setBiometricEnabled(enabled: Boolean) { /* ... */ }
+    fun setLastSyncAt(time: String) { /* ... */ }
+    val lastSyncFlow: Flow<String?> // You can return an empty flow for now
 }

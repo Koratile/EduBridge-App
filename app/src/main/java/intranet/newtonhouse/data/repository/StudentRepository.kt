@@ -10,10 +10,8 @@ import intranet.newtonhouse.data.model.*
 import intranet.newtonhouse.util.*
 import kotlinx.coroutines.flow.*
 import java.io.IOException
-import javax.inject.*
 
-@Singleton
-class StudentRepository @Inject constructor(
+class StudentRepository (
     private val api: EduBridgeApi,
     private val dao: StudentDao
 ) {

@@ -12,11 +12,8 @@ import kotlinx.coroutines.flow.*
 import intranet.newtonhouse.data.*
 import intranet.newtonhouse.data.model.*
 import java.io.IOException
-import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
-class AuthRepository @Inject constructor(
+class AuthRepository (
     private val api: EduBridgeApi,
     private val userDao: UserDao,
     private val prefs: UserPreferences

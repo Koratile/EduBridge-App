@@ -6,15 +6,13 @@ import intranet.newtonhouse.data.remote.dto.*
 import intranet.newtonhouse.data.remote.*
 import intranet.newtonhouse.util.*
 import java.io.IOException
-import javax.inject.*
 
 /**
  * Provides school metadata (name, address, lat/lng) for the Google Maps screen.
  * School data is not cached in Room — it changes rarely and is small enough
  * to fetch on demand.
  */
-@Singleton
-class SchoolRepository @Inject constructor(
+class SchoolRepository (
     private val api: EduBridgeApi,
     private val studentDao: StudentDao
 ) {

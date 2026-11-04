@@ -14,10 +14,8 @@ import intranet.newtonhouse.util.Resource
 import kotlinx.coroutines.flow.*
 import java.io.*
 import java.time.Instant.*
-import javax.inject.*
 
-@Singleton
-class CommunicationRepository @Inject constructor(
+class CommunicationRepository (
     private val api: EduBridgeApi,
     private val noticeDao: NoticeDao,
     private val messageDao: MessageDao

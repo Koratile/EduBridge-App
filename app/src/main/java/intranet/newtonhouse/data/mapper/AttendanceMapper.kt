@@ -6,7 +6,7 @@ import intranet.newtonhouse.data.model.AttendanceStatus
 import intranet.newtonhouse.data.remote.dto.AttendanceDto
 import java.time.Instant
 
-fun AttendanceEntity.toDomain() = Attendance(
+fun AttendanceEntity.toAttendanceDomain() = Attendance(
     id = attendanceId.hashCode(),
     studentId = studentId,
     date = date,
@@ -14,7 +14,7 @@ fun AttendanceEntity.toDomain() = Attendance(
     notes = notes
 )
 
-fun Attendance.toEntity() = AttendanceEntity(
+fun Attendance.toAttendanceEntity() = AttendanceEntity(
     attendanceId = id.toString(),
     studentId = studentId,
     date = date,
@@ -23,7 +23,7 @@ fun Attendance.toEntity() = AttendanceEntity(
     updatedAt = Instant.now()
 )
 
-fun AttendanceDto.toDomain() = Attendance(
+fun AttendanceDto.toAttendanceDomain() = Attendance(
     id = attendanceId.hashCode(),
     studentId = studentId,
     date = date,
@@ -31,7 +31,7 @@ fun AttendanceDto.toDomain() = Attendance(
     notes = notes
 )
 
-fun AttendanceDto.toEntity() = AttendanceEntity(
+fun AttendanceDto.toAttendanceEntity() = AttendanceEntity(
     attendanceId = attendanceId,
     studentId = studentId,
     date = date,

@@ -5,7 +5,7 @@ import intranet.newtonhouse.data.model.ClassPeriod
 import intranet.newtonhouse.data.remote.dto.ClassPeriodDto
 import java.time.LocalTime
 
-fun ClassPeriodEntity.toDomain() = ClassPeriod(
+fun ClassPeriodEntity.toClassPeriodDomain() = ClassPeriod(
     id = periodId,
     subjectName = subjectName,
     teacherName = teacherName,
@@ -15,7 +15,7 @@ fun ClassPeriodEntity.toDomain() = ClassPeriod(
     endTime = runCatching { LocalTime.parse(endTime) }.getOrDefault(LocalTime.MAX)
 )
 
-fun ClassPeriodDto.toEntity() = ClassPeriodEntity(
+fun ClassPeriodDto.toClassPeriodEntity() = ClassPeriodEntity(
     periodId = periodId,
     timetableId = timetableId,
     subjectId = subjectId,
@@ -27,7 +27,7 @@ fun ClassPeriodDto.toEntity() = ClassPeriodEntity(
     endTime = endTime
 )
 
-fun ClassPeriodDto.toDomain() = ClassPeriod(
+fun ClassPeriodDto.toClassPeriodDomain() = ClassPeriod(
     id = periodId,
     subjectName = subjectName,
     teacherName = teacherName,
