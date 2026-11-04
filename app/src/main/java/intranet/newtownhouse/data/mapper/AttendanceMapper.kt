@@ -1,9 +1,9 @@
-package prog7314.poe.edubridge.data.mapper
+package intranet.newtownhouse.data.mapper
 
-import prog7314.poe.edubridge.data.AttendanceStatus
-import prog7314.poe.edubridge.data.local.entity.AttendanceEntity
-import prog7314.poe.edubridge.data.model.Attendance
-import prog7314.poe.edubridge.data.remote.dto.AttendanceDto
+import intranet.newtonhouse.AttendanceStatus
+import intranet.newtonhouse.local.entity.AttendanceEntity
+import intranet.newtonhouse.data.model.Attendance
+import intranet.newtonhouse.data.remote.dto.AttendanceDto
 import java.time.Instant
 
 fun AttendanceEntity.toDomain() = Attendance(
