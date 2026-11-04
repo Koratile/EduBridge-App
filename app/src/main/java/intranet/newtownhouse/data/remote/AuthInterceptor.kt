@@ -1,10 +1,10 @@
-package prog7314.poe.edubridge.data.remote
+package intranet.newtownhouse.data.remote
 
 import android.util.Log
 import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
 import okhttp3.Response
-import prog7314.poe.edubridge.data.UserPreferences
+import intranet.newtownhouse.data.UserPreferences
 import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton

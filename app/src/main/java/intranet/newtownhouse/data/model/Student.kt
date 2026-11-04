@@ -1,4 +1,4 @@
-package prog7314.poe.edubridge.data.model
+package intranet.newtownhouse.data.model
 
 data class Student(val id: String,
                    val name: String,

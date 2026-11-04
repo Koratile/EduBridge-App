@@ -1,4 +1,4 @@
-package prog7314.poe.edubridge.data.model
+package intranet.newtownhouse.data.model
 /**
  * Weekly timetable container for one student within an academic context.
  */

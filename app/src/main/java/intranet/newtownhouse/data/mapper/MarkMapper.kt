@@ -1,8 +1,8 @@
-package prog7314.poe.edubridge.data.mapper
+package intranet.newtownhouse.data.mapper
 
-import prog7314.poe.edubridge.data.local.entity.MarkEntity
-import prog7314.poe.edubridge.data.model.Mark
-import prog7314.poe.edubridge.data.remote.dto.ResultDto
+import intranet.newtownhouse.data.local.entity.MarkEntity
+import intranet.newtownhouse.data.model.Mark
+import intranet.newtownhouse.data.remote.dto.ResultDto
 import java.time.Instant
 
 fun MarkEntity.toDomain() = Mark(

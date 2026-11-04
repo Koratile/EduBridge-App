@@ -1,10 +1,10 @@
-package prog7314.poe.edubridge.data.mapper
+package intranet.newtownhouse.data.mapper
 
-import prog7314.poe.edubridge.data.local.entity.TimetableEntity
-import prog7314.poe.edubridge.data.model.Timetable
-import prog7314.poe.edubridge.data.remote.dto.TimetableDto
+import intranet.newtownhouse.data.local.entity.TimetableEntity
+import intranet.newtownhouse.data.model.Timetable
+import intranet.newtownhouse.data.remote.dto.TimetableDto
 
-fun TimetableEntity.toDomain(periods: List<prog7314.poe.edubridge.data.model.ClassPeriod>) = Timetable(
+fun TimetableEntity.toDomain(periods: List<intranet.newtownhouse.data.model.ClassPeriod>) = Timetable(
     id = timetableId,
     studentId = studentId,
     academicYear = academicYear,
@@ -19,7 +19,7 @@ fun TimetableDto.toEntity() = TimetableEntity(
     term = term
 )
 
-fun TimetableDto.toDomain(periods: List<prog7314.poe.edubridge.data.model.ClassPeriod>) = Timetable(
+fun TimetableDto.toDomain(periods: List<intranet.newtownhouse.data.model.ClassPeriod>) = Timetable(
     id = timetableId,
     studentId = studentId,
     academicYear = academicYear,

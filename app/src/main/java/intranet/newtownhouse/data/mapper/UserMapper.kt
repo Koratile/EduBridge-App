@@ -1,9 +1,9 @@
-package prog7314.poe.edubridge.data.mapper
+package intranet.newtownhouse.data.mapper
 
-import prog7314.poe.edubridge.data.Role
-import prog7314.poe.edubridge.data.local.entity.UserEntity
-import prog7314.poe.edubridge.data.model.User
-import prog7314.poe.edubridge.data.remote.dto.UserProfileDto
+import intranet.newtownhouse.data.Role
+import intranet.newtownhouse.data.local.entity.UserEntity
+import intranet.newtownhouse.data.model.User
+import intranet.newtownhouse.data.remote.dto.UserProfileDto
 import java.time.Instant
 
 fun UserEntity.toDomain() = User(

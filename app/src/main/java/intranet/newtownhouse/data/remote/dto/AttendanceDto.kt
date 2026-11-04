@@ -1,4 +1,4 @@
-package prog7314.poe.edubridge.data.remote.dto
+package intranet.newtownhouse.data.remote.dto
 
 import com.google.gson.annotations.SerializedName
 

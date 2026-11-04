@@ -1,15 +1,15 @@
-package prog7314.poe.edubridge.data.repository
+package intranet.newtownhouse.data.repository
 
 import android.util.Log
-import prog7314.poe.edubridge.data.SyncStatus
-import prog7314.poe.edubridge.data.local.dao.SyncOperationDao
-import prog7314.poe.edubridge.data.local.entity.SyncOperationEntity
-import prog7314.poe.edubridge.data.UserPreferences
-import prog7314.poe.edubridge.data.remote.EduBridgeApi
-import prog7314.poe.edubridge.data.remote.dto.SyncBatchDto
-import prog7314.poe.edubridge.data.remote.dto.SyncOperationDto
-import prog7314.poe.edubridge.data.remote.dto.SyncStatusDto
-import prog7314.poe.edubridge.util.Resource
+import intranet.newtownhouse.data.SyncStatus
+import intranet.newtownhouse.data.local.dao.SyncOperationDao
+import intranet.newtownhouse.data.local.entity.SyncOperationEntity
+import intranet.newtownhouse.data.UserPreferences
+import intranet.newtownhouse.data.remote.EduBridgeApi
+import intranet.newtownhouse.data.remote.dto.SyncBatchDto
+import intranet.newtownhouse.data.remote.dto.SyncOperationDto
+import intranet.newtownhouse.data.remote.dto.SyncStatusDto
+import intranet.newtownhouse.util.Resource
 import kotlinx.coroutines.flow.Flow
 import java.io.IOException
 import java.time.Instant

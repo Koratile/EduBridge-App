@@ -1,8 +1,8 @@
-package prog7314.poe.edubridge.data.mapper
+package intranet.newtownhouse.data.mapper
 
-import prog7314.poe.edubridge.data.local.entity.MessageEntity
-import prog7314.poe.edubridge.data.model.Message
-import prog7314.poe.edubridge.data.remote.dto.MessageDto
+import intranet.newtownhouse.data.local.entity.MessageEntity
+import intranet.newtownhouse.data.model.Message
+import intranet.newtownhouse.data.remote.dto.MessageDto
 import java.time.Instant
 
 fun MessageEntity.toDomain() = Message(

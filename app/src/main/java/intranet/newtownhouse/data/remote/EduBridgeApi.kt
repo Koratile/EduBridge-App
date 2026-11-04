@@ -1,6 +1,6 @@
-package prog7314.poe.edubridge.data.remote
+package intranet.newtownhouse.data.remote
 
-import prog7314.poe.edubridge.data.remote.dto.*
+import intranet.newtownhouse.data.remote.dto.*
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST

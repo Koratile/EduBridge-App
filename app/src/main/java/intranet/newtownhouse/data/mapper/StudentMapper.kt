@@ -1,8 +1,8 @@
-package prog7314.poe.edubridge.data.mapper
+package intranet.newtownhouse.data.mapper
 
-import prog7314.poe.edubridge.data.local.entity.StudentEntity
-import prog7314.poe.edubridge.data.model.Student
-import prog7314.poe.edubridge.data.remote.dto.StudentDto
+import intranet.newtownhouse.data.local.entity.StudentEntity
+import intranet.newtownhouse.data.model.Student
+import intranet.newtownhouse.data.remote.dto.StudentDto
 
 fun StudentEntity.toDomain() = Student(
     id = studentId,

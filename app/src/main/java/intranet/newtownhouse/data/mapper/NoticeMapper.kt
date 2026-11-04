@@ -1,8 +1,8 @@
-package prog7314.poe.edubridge.data.mapper
+package intranet.newtownhouse.data.mapper
 
-import prog7314.poe.edubridge.data.local.entity.NoticeEntity
-import prog7314.poe.edubridge.data.model.Notice
-import prog7314.poe.edubridge.data.remote.dto.NoticeDto
+import intranet.newtownhouse.data.local.entity.NoticeEntity
+import intranet.newtownhouse.data.model.Notice
+import intranet.newtownhouse.data.remote.dto.NoticeDto
 import java.time.Instant
 
 fun NoticeEntity.toDomain() = Notice(
@@ -22,7 +22,7 @@ fun Notice.toEntity() = NoticeEntity(
     body = body,
     audienceRole = audienceRole,
     gradeId = gradeId,
-    priority = prog7314.poe.edubridge.data.NoticePriority.MEDIUM,
+    priority = intranet.newtownhouse.data.NoticePriority.MEDIUM,
     publishedAt = publishedAt,
     expiresAt = expiresAt,
     isRead = isRead
@@ -45,7 +45,7 @@ fun NoticeDto.toEntity() = NoticeEntity(
     body = body,
     audienceRole = audienceRole,
     gradeId = gradeId,
-    priority = prog7314.poe.edubridge.data.NoticePriority.fromString(priority),
+    priority = intranet.newtownhouse.data.NoticePriority.fromString(priority),
     publishedAt = runCatching { Instant.parse(publishedAt) }.getOrDefault(Instant.now()),
     expiresAt = expiresAt?.let { runCatching { Instant.parse(it) }.getOrNull() },
     isRead = isRead

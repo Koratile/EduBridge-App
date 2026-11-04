@@ -1,6 +1,6 @@
-package prog7314.poe.edubridge.data.model
+package intranet.newtownhouse.data.model
 
-import prog7314.poe.edubridge.data.Role
+import intranet.newtownhouse.data.Role
 
 data class User(
     val id: String,

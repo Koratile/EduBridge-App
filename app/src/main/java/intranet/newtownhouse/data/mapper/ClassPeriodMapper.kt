@@ -1,8 +1,8 @@
-package prog7314.poe.edubridge.data.mapper
+package intranet.newtownhouse.data.mapper
 
-import prog7314.poe.edubridge.data.local.entity.ClassPeriodEntity
-import prog7314.poe.edubridge.data.model.ClassPeriod
-import prog7314.poe.edubridge.data.remote.dto.ClassPeriodDto
+import intranet.newtownhouse.data.local.entity.ClassPeriodEntity
+import intranet.newtownhouse.data.model.ClassPeriod
+import intranet.newtownhouse.data.remote.dto.ClassPeriodDto
 import java.time.LocalTime
 
 fun ClassPeriodEntity.toDomain() = ClassPeriod(

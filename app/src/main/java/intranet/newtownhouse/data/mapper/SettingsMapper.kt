@@ -1,8 +1,8 @@
-package prog7314.poe.edubridge.data.mapper
+package intranet.newtownhouse.data.mapper
 
-import prog7314.poe.edubridge.data.local.entity.SettingsEntity
-import prog7314.poe.edubridge.data.model.Settings
-import prog7314.poe.edubridge.data.remote.dto.SettingsDto
+import intranet.newtownhouse.local.entity.SettingsEntity
+import intranet.newtownhouse.data.model.Settings
+import intranet.newtownhouse.data.remote.dto.SettingsDto
 
 fun SettingsEntity.toDomain() = Settings(
     userId = userId,

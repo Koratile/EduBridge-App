@@ -1,11 +1,13 @@
-package prog7314.poe.edubridge.data.repository
+package intranet.newtownhouse.data.repository
 
 import android.util.Log
-import prog7314.poe.edubridge.data.local.dao.*
-import prog7314.poe.edubridge.data.mapper.*
-import prog7314.poe.edubridge.data.remote.*
-import prog7314.poe.edubridge.data.model.*
-import prog7314.poe.edubridge.util.*
+import intranet.newtownhouse.data.mapper.toDomain
+import intranet.newtownhouse.data.mapper.toEntity
+import intranet.newtownhouse.data.local.dao.*
+import intranet.newtownhouse.data.mapper.*
+import intranet.newtownhouse.data.remote.*
+import intranet.newtownhouse.data.model.*
+import intranet.newtownhouse.util.*
 import kotlinx.coroutines.flow.*
 import java.io.IOException
 import javax.inject.*
