@@ -1,6 +1,6 @@
 package intranet.newtonhouse.data.mapper
 
-import intranet.newtonhouse.local.entity.SettingsEntity
+import intranet.newtonhouse.data.local.entity.SettingsEntity
 import intranet.newtonhouse.data.model.Settings
 import intranet.newtonhouse.data.remote.dto.SettingsDto
 
