@@ -15,11 +15,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.google.android.gms.maps3d.model.Spacer
 import intranet.newtownhouse.model.RoleSectionView
+import java.nio.file.WatchEvent
 
 @Composable
 fun KpiSummaryCard(
-    modifier: Modifier = Modifier,
+    modifier: WatchEvent.Modifier = Modifier,
     title: String,
     value: String,
     subtext: String,
