@@ -3,13 +3,13 @@ plugins {
 }
 
 android {
-    namespace = "newtownhouse"
+    namespace = "intranet.newtownhouse"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "newtownhouse"
+        applicationId = "intranet.newtownhouse"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
