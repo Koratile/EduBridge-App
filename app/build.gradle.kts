@@ -1,5 +1,3 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
     alias(libs.plugins.android.application)
     // Keep your existing Kotlin plugin alias if you have one, e.g.:
@@ -47,12 +45,9 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-
-
 }
 
 dependencies {
-    // ── Existing UI Dependencies ──
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
@@ -67,14 +62,18 @@ dependencies {
     ksp("androidx.room3:room3-compiler:$roomVersion")
     // Note: There is NO room3-ktx. Flow/Coroutine support is built into room3-runtime.
 
-    // ── Retrofit & Networking ──
+    // Retrofit (network layer)
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+
+    // OkHttp (HTTP client + logging interceptor)
     implementation("com.squareup.okhttp3:okhttp:4.11.0")
     implementation("com.squareup.okhttp3:logging-interceptor:4.11.0")
+
+    // Gson (JSON parsing — used by converter-gson)
     implementation("com.google.code.gson:gson:2.10.1")
 
-    // ── Coroutines ──
+    // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
 
     // ── HILT (If you are using it) ──
