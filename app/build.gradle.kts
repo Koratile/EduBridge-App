@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.android.application)
     id("com.google.devtools.ksp")
@@ -15,7 +17,6 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -33,7 +34,16 @@ android {
     }
 }
 
+
+// Kotlin compiler options (new AGP 9 style)
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_11)
+    }
+}
+
 dependencies {
+    // ── Existing UI Dependencies ──
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
@@ -45,21 +55,24 @@ dependencies {
     implementation(libs.play.services.maps3d)
 
 
-    // Retrofit (network layer)
+    // ── Retrofit & Networking ──
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
-
-    // OkHttp (HTTP client + logging interceptor)
     implementation("com.squareup.okhttp3:okhttp:4.11.0")
     implementation("com.squareup.okhttp3:logging-interceptor:4.11.0")
-
-    // Gson (JSON parsing — used by converter-gson)
     implementation("com.google.code.gson:gson:2.10.1")
 
-    // Coroutines
+    // ── Coroutines ──
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
 
-    //---------TEST DEPENDENCIES---------//
+    // ── HILT (Uncomment these when you are ready to set up Hilt) ──
+    // implementation("com.google.dagger:hilt-android:2.51.1")
+    // ksp("com.google.dagger:hilt-compiler:2.51.1")
+
+    // ── Biometrics ──
+    implementation("androidx.biometric:biometric:1.1.0")
+
+    // ── TEST DEPENDENCIES ──
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
