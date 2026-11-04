@@ -2,10 +2,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.application)
-    // KSP Plugin
-    id("com.google.devtools.ksp") version "2.3.12"
-    id("androidx.room3") version "3.0.3" // Add this line
-
+    id("com.google.devtools.ksp")
 }
 
 android {
@@ -31,7 +28,6 @@ android {
             }
         }
     }
-
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -52,11 +48,11 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.room3.common)
     implementation(libs.androidx.ui)
     implementation(libs.material)
     implementation(libs.play.services.maps3d)
 
-    // ── ROOM 3 (KSP-based) ──
 
     // ── Retrofit & Networking ──
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
@@ -79,4 +75,10 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+
+    // Room
+    val roomVersion = "2.6.1"
+    implementation("androidx.room:room-runtime:$roomVersion")
+    implementation("androidx.room:room-ktx:$roomVersion")
+    ksp("androidx.room:room-compiler:$roomVersion")
 }
