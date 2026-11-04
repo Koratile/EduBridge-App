@@ -30,7 +30,7 @@ interface EduBridgeApi {
 
     // ── Academic ────────────────────────────────────────
     @GET("api/students/{id}/results")
-    suspend fun getResults(@Path("id") studentId: String): List<MarkRecordDto>
+    suspend fun getResults(@Path("id") studentId: String): List<ResultDto>
 
     @GET("api/students/{id}/attendance")
     suspend fun getAttendance(

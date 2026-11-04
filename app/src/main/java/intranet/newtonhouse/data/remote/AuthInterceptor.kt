@@ -6,15 +6,12 @@ import okhttp3.Interceptor
 import okhttp3.Response
 import intranet.newtonhouse.data.UserPreferences
 import java.io.IOException
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Injects the Bearer token into every outgoing request.
  * Skips auth for the SSO endpoint (login does not require a token yet).
  */
-@Singleton
-class AuthInterceptor @Inject constructor(
+class AuthInterceptor(
     private val prefs: UserPreferences
 ) : Interceptor {
 
