@@ -10,7 +10,8 @@ activityKtx = "1.13.0"
 constraintlayout = "2.2.2"
 ui = "1.12.1"
 playServicesMaps3d = "16.0.1"
-room3Common = "3.0.3"
+# Room 3.x version
+roomVersion = "3.0.3"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -23,8 +24,11 @@ androidx-activity-ktx = { group = "androidx.activity", name = "activity-ktx", ve
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
 androidx-ui = { group = "androidx.compose.ui", name = "ui", version.ref = "ui" }
 play-services-maps3d = { group = "com.google.android.gms", name = "play-services-maps3d", version.ref = "playServicesMaps3d" }
-androidx-room3-common = { group = "androidx.room3", name = "room3-common", version.ref = "room3Common" }
+
+# Room 3 artifacts (note the "room3" group and artifact names)
+androidx-room3-runtime = { group = "androidx.room3", name = "room3-runtime", version.ref = "roomVersion" }
+androidx-room3-compiler = { group = "androidx.room3", name = "room3-compiler", version.ref = "roomVersion" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-
+ksp = { id = "com.google.devtools.ksp", version = "2.3.12" }
