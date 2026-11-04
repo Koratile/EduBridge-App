@@ -1,4 +1,4 @@
-package com.example.nhsentranet.ui.screens
+package intranet.newtownhouse.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
@@ -15,13 +15,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.nhsentranet.model.ConsentCurrentDto
-import com.example.nhsentranet.model.FormFieldDto
-import com.example.nhsentranet.model.LinkedChildDto
-import com.example.nhsentranet.model.LocalConsentFormDto
-import com.example.nhsentranet.model.SignConsentRequest
-import com.example.nhsentranet.network.AzureApiClient
-import com.example.nhsentranet.ui.theme.*
+import intranet.newtownhouse.model.ConsentCurrentDto
+import intranet.newtownhouse.model.FormFieldDto
+import intranet.newtownhouse.model.LinkedChildDto
+import intranet.newtownhouse.model.LocalConsentFormDto
+import intranet.newtownhouse.model.SignConsentRequest
+import intranet.newtownhouse.network.AzureApiClient
+import intranet.newtownhouse.ui.theme.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

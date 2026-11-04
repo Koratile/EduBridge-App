@@ -1,4 +1,4 @@
-package com.example.nhsentranet.ui.screens
+package intranet.newtownhouse.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -22,8 +22,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.nhsentranet.model.UserSession
-import com.example.nhsentranet.ui.theme.*
+import intranet.newtownhouse.model.UserSession
+import intranet.newtownhouse.ui.theme.*
 
 @Composable
 fun SettingsScreen(

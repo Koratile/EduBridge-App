@@ -1,4 +1,4 @@
-package com.example.nhsentranet.ui.screens
+package intranet.newtownhouse.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
@@ -11,12 +11,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.nhsentranet.model.StaffDto
-import com.example.nhsentranet.network.AzureApiClient
-import com.example.nhsentranet.ui.theme.WebCharcoalText
-import com.example.nhsentranet.ui.theme.WebDivider
-import com.example.nhsentranet.ui.theme.WebSlateIcon
-import com.example.nhsentranet.ui.theme.WebTealBrand
+import intranet.newtownhouse.model.StaffDto
+import intranet.newtownhouse.network.AzureApiClient
+import intranet.newtownhouse.ui.theme.WebCharcoalText
+import intranet.newtownhouse.ui.theme.WebDivider
+import intranet.newtownhouse.ui.theme.WebSlateIcon
+import intranet.newtownhouse.ui.theme.WebTealBrand
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

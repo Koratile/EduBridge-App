@@ -1,4 +1,4 @@
-package com.example.nhsentranet.ui.screens
+package intranet.newtownhouse.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -27,16 +27,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.nhsentranet.model.LinkedChildDto
-import com.example.nhsentranet.model.PortalTile
-import com.example.nhsentranet.model.RoleSectionView
-import com.example.nhsentranet.model.UserSession
-import com.example.nhsentranet.ui.components.DashboardTile
-import com.example.nhsentranet.ui.components.EventScheduleRow
-import com.example.nhsentranet.ui.components.KpiSummaryCard
-import com.example.nhsentranet.ui.components.SubjectGradeRow
-import com.example.nhsentranet.ui.theme.NewtonNavy
-import com.example.nhsentranet.ui.theme.NewtonTealPrimary
+import intranet.newtownhouse.model.LinkedChildDto
+import intranet.newtownhouse.model.PortalTile
+import intranet.newtownhouse.model.RoleSectionView
+import intranet.newtownhouse.model.UserSession
+import intranet.newtownhouse.ui.components.DashboardTile
+import intranet.newtownhouse.ui.components.EventScheduleRow
+import intranet.newtownhouse.ui.components.KpiSummaryCard
+import intranet.newtownhouse.ui.components.SubjectGradeRow
+import intranet.newtownhouse.ui.theme.NewtonNavy
+import intranet.newtownhouse.ui.theme.NewtonTealPrimary
 
 @Composable
 fun RoleBasedDashboardScreen(

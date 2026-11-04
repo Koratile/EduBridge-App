@@ -1,4 +1,4 @@
-package com.example.nhsentranet.ui.screens
+package intranet.newtownhouse.ui.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -15,14 +15,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.nhsentranet.model.LinkedChildDto
-import com.example.nhsentranet.model.SidebarItem
-import com.example.nhsentranet.model.UserRoles
-import com.example.nhsentranet.model.UserSession
-import com.example.nhsentranet.network.AzureApiClient
-import com.example.nhsentranet.ui.components.NewtonHouseBrandHeader
-import com.example.nhsentranet.ui.components.WebsiteSidebarRow
-import com.example.nhsentranet.ui.theme.*
+import intranet.newtownhouse.model.LinkedChildDto
+import intranet.newtownhouse.model.SidebarItem
+import intranet.newtownhouse.model.UserRoles
+import intranet.newtownhouse.model.UserSession
+import intranet.newtownhouse.network.AzureApiClient
+import intranet.newtownhouse.ui.components.NewtonHouseBrandHeader
+import intranet.newtownhouse.ui.components.WebsiteSidebarRow
+import intranet.newtownhouse.ui.theme.*
 import kotlinx.coroutines.launch
 
 val mainSidebarItems = listOf(

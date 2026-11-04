@@ -1,10 +1,10 @@
-package com.example.nhsentranet.ui.viewmodel
+package intranet.newtownhouse.ui.viewmodel
 
 import androidx.compose.runtime.*
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.nhsentranet.data.repository.NewtonRepository
-import com.example.nhsentranet.network.UserSessionDto
+import intranet.newtownhouse.data.repository.NewtonRepository
+import intranet.newtownhouse.network.UserSessionDto
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch

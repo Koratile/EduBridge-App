@@ -1,4 +1,4 @@
-package com.example.nhsentranet.ui.screens
+package intranet.newtownhouse.ui.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
@@ -11,11 +11,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.nhsentranet.R
-import com.example.nhsentranet.data.NewtonFirebaseRepository
-import com.example.nhsentranet.model.UserRoles
-import com.example.nhsentranet.model.UserSession
-import com.example.nhsentranet.ui.theme.*
+import intranet.newtownhouse.R
+import intranet.newtownhouse.data.NewtonFirebaseRepository
+import intranet.newtownhouse.model.UserRoles
+import intranet.newtownhouse.model.UserSession
+import intranet.newtownhouse.ui.theme.*
 import kotlinx.coroutines.launch
 
 @Composable

@@ -1,13 +1,13 @@
-package com.example.nhsentranet.ui.viewmodels
+package intranet.newtownhouse.ui.viewmodels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.nhsentranet.data.NewtonFirebaseRepository
-import com.example.nhsentranet.model.InvoiceSummaryModel
-import com.example.nhsentranet.model.LinkedChildDto
-import com.example.nhsentranet.model.MarkRecordModel
-import com.example.nhsentranet.model.NoticeModel
-import com.example.nhsentranet.model.UserSession
+import intranet.newtownhouse.data.NewtonFirebaseRepository
+import intranet.newtownhouse.model.InvoiceSummaryModel
+import intranet.newtownhouse.model.LinkedChildDto
+import intranet.newtownhouse.model.MarkRecordModel
+import intranet.newtownhouse.model.NoticeModel
+import intranet.newtownhouse.model.UserSession
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

@@ -1,4 +1,4 @@
-package com.example.nhsentranet.ui.screens
+package intranet.newtownhouse.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -19,10 +19,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.example.nhsentranet.R
-import com.example.nhsentranet.data.NewtonFirebaseRepository
-import com.example.nhsentranet.model.MediaDto
-import com.example.nhsentranet.ui.theme.*
+import intranet.newtownhouse.R
+import intranet.newtownhouse.data.NewtonFirebaseRepository
+import intranet.newtownhouse.model.MediaDto
+import intranet.newtownhouse.ui.theme.*
 
 @Composable
 fun GalleryScreen() {

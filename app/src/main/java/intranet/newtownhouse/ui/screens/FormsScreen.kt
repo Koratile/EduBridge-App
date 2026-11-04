@@ -1,4 +1,4 @@
-package com.example.nhsentranet.ui.screens
+package intranet.newtownhouse.ui.screens
 
 import android.content.Context
 import android.content.Intent
@@ -27,7 +27,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
-import com.example.nhsentranet.network.NewtonFirebaseDatabase
+import intranet.newtownhouse.network.NewtonFirebaseDatabase
 import kotlinx.coroutines.launch
 
 @Composable

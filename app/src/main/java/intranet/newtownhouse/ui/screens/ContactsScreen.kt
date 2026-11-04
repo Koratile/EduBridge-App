@@ -1,4 +1,4 @@
-package com.example.nhsentranet.ui.screens
+package intranet.newtownhouse.ui.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -17,11 +17,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.nhsentranet.R
-import com.example.nhsentranet.ui.theme.NewtonNavy
-import com.example.nhsentranet.ui.theme.NewtonTealPrimary
-import com.example.nhsentranet.ui.theme.NewtonTextDark
-import com.example.nhsentranet.ui.theme.NewtonTextMuted
+import intranet.newtownhouse.R
+import intranet.newtownhouse.ui.theme.NewtonNavy
+import intranet.newtownhouse.ui.theme.NewtonTealPrimary
+import intranet.newtownhouse.ui.theme.NewtonTextDark
+import intranet.newtownhouse.ui.theme.NewtonTextMuted
 
 @Composable
 fun ContactsScreen() {

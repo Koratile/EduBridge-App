@@ -1,4 +1,4 @@
-package com.example.nhsentranet.ui.screens
+package intranet.newtownhouse.ui.screens
 
 import android.content.Intent
 import android.net.Uri
@@ -15,9 +15,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.nhsentranet.model.*
-import com.example.nhsentranet.network.AzureApiClient
-import com.example.nhsentranet.ui.theme.*
+import intranet.newtownhouse.model.*
+import intranet.newtownhouse.network.AzureApiClient
+import intranet.newtownhouse.ui.theme.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
