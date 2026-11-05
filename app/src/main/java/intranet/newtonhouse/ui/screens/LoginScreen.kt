@@ -20,8 +20,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import intranet.newtonhouse.R
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.example.nhsentranet.R
 import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.util.BiometricHelper
 import intranet.newtonhouse.ui.theme.*

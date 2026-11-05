@@ -4,7 +4,6 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -18,16 +17,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.*
+import intranet.newtonhouse.R
+
 import intranet.newtonhouse.data.model.Role
-import intranet.newtonhouse.model.UserSession
+import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.ui.theme.*
 import intranet.newtonhouse.ui.viewmodel.NoticesViewModel
 
 @Composable
 fun NoticesScreen(
-    session: UserSession,
+    user: User,
     noticesViewModel: NoticesViewModel
 ) {
     val notices by noticesViewModel.notices.collectAsState()
@@ -42,10 +42,10 @@ fun NoticesScreen(
 
     val categories = listOf("All", "Academic", "Urgent", "General")
 
-    val canPublish = session.role == Role.ADMIN ||
-            session.role == Role.TEACHER ||
-            session.role == Role.HEAD_OF_DEPARTMENT ||
-            session.role.contains("Head", ignoreCase = true)
+    val canPublish = user.role == Role.ADMIN ||
+            user.role == Role.TEACHER ||
+            user.role == Role.HEAD_OF_DEPARTMENT ||
+            user.role.contains("Head", ignoreCase = true)
 
     LaunchedEffect(Unit) {
         noticesViewModel.loadNotices()
@@ -144,7 +144,7 @@ fun NoticesScreen(
                             Button(
                                 onClick = {
                                     if (title.isNotBlank()) {
-                                        noticesViewModel.postNotice(title, desc, session.fullName.ifEmpty { session.username })
+                                        noticesViewModel.postNotice(title, desc, user.fullName.ifEmpty { user.username })
                                         title = ""; desc = ""
                                     }
                                 },
