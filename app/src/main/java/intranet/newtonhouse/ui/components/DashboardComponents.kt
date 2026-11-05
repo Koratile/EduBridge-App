@@ -16,12 +16,12 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun KpiSummaryCard(
-    modifier: Modifier = Modifier,
     title: String,
     value: String,
     subtext: String,
     icon: ImageVector,
-    accentColor: Color
+    accentColor: Color,
+    modifier: Modifier = Modifier
 ) {
     Card(
         modifier = modifier,
