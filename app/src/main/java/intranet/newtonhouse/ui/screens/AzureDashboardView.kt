@@ -29,7 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import intranet.newtonhouse.data.remote.dto.*
-import intranet.newtonhouse.model.UserSession
+import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.network.AzureApiClient
 import intranet.newtonhouse.ui.screens.mainSidebarItems
 import intranet.newtonhouse.ui.theme.*
@@ -38,7 +38,7 @@ import kotlinx.coroutines.withContext
 
 @Composable
 fun AzureDashboardView(
-    session: UserSession,
+    user: User,
     selectedChild: LinkedChildDto,
     onSelectChild: (LinkedChildDto) -> Unit,
     onNavigate: (String) -> Unit
@@ -46,7 +46,7 @@ fun AzureDashboardView(
     var stats by remember { mutableStateOf<DashboardStatsDto?>(null) }
     var isLoading by remember { mutableStateOf(true) }
 
-    LaunchedEffect(session.userId, selectedChild.studentId) {
+    LaunchedEffect(user.id, selectedChild.studentId) {
         isLoading = true
         try {
             val res = withContext(Dispatchers.IO) { AzureApiClient.api.getDashboardStats() }
