@@ -17,9 +17,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.nhsentranet.ui.theme.WebCharcoalText
-import com.example.nhsentranet.ui.theme.WebHeaderCyan
-import com.example.nhsentranet.ui.theme.WebTealBrand
 
 @Composable
 fun NewtonHouseBrandHeader(modifier: Modifier = Modifier) {

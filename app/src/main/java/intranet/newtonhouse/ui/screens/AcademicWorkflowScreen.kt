@@ -16,12 +16,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import intranet.newtonhouse.data.model.Mark
 import intranet.newtonhouse.data.model.Role
 import intranet.newtonhouse.ui.viewmodel.AcademicWorkflowState
 import intranet.newtonhouse.ui.viewmodel.AcademicWorkflowViewModel
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 fun Modifier.shimmerEffect(): Modifier = composed {
     var size by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }

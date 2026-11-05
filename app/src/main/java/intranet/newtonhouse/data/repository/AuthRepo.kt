@@ -5,7 +5,6 @@ import intranet.newtonhouse.data.UserPreferences
 import intranet.newtonhouse.data.local.dao.UserDao
 import intranet.newtonhouse.data.local.entity.UserEntity
 import intranet.newtonhouse.data.model.Role
-import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.LoginRequest
 import intranet.newtonhouse.util.Resource

@@ -3,7 +3,6 @@ package intranet.newtonhouse.ui.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.data.repository.AuthRepo
 import intranet.newtonhouse.util.Resource
 import kotlinx.coroutines.flow.MutableStateFlow

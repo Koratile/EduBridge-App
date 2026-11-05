@@ -22,11 +22,11 @@ fun Student.toEntity() = StudentEntity(
     active = true
 )
 
-fun StudentDto.toDomain() = Student(
+fun StudentEntity.toDomain() = Student(
     id = studentId,
     name = "$firstName $lastName".trim(),
-    grade = gradeName ?: gradeId,
-    school = schoolName ?: schoolId
+    grade = gradeId ?: "",
+    school = schoolId ?: ""
 )
 fun StudentDto.toEntity() = StudentEntity(
     studentId = studentId,
@@ -37,4 +37,12 @@ fun StudentDto.toEntity() = StudentEntity(
     lastName = lastName,
     studentNumber = studentNumber,
     active = active
+)// StudentMapper.kt — verify this is what you have
+
+
+fun StudentDto.toDomain() = Student(
+    id = studentID,                       // ← Int (matches C# StudentID)
+    name = fullname ?: "${firstname ?: ""} ${lastname ?: ""}".trim(),
+    grade = gradeLevel ?: "",
+    school = ""   // C# StudentDto doesn't have school; use classSymbol or leave blank
 )

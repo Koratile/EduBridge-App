@@ -21,7 +21,6 @@ import androidx.compose.ui.unit.*
 import intranet.newtonhouse.R
 
 import intranet.newtonhouse.data.model.Role
-import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.ui.theme.*
 import intranet.newtonhouse.ui.viewmodel.NoticesViewModel
 

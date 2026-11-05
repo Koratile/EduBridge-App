@@ -12,7 +12,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import dagger.hilt.android.AndroidEntryPoint
-import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.ui.screens.LoginScreen
 import intranet.newtonhouse.ui.theme.NewtonHouseTheme
 

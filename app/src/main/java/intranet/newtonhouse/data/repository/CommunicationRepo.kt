@@ -3,7 +3,6 @@ package intranet.newtonhouse.data.repository
 import android.util.Log
 import intranet.newtonhouse.data.local.dao.NoticeDao
 import intranet.newtonhouse.data.local.entity.NoticeEntity
-import intranet.newtonhouse.data.model.Notice
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.CreateNoticeRequest
 import intranet.newtonhouse.data.remote.dto.EmptyRequest
