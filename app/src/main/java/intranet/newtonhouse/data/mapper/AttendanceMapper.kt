@@ -25,7 +25,7 @@ fun Attendance.toAttendanceEntity() = AttendanceEntity(
 
 fun AttendanceDto.toAttendanceDomain() = Attendance(
     id = attendanceID,
-    studentId = studentID.toString(),
+    studentId = studentID,
     date = date,
     status = AttendanceStatus.fromString(status),
     notes = comment ?: ""

@@ -13,8 +13,8 @@ fun MarkEntity.toMarkDomain() = Mark(
     term = academicPeriod
 )
 
-fun Mark.toMarkEntity(subjectId: String) = MarkEntity(
-    markId = id.toString(),
+fun Mark.toMarkEntity(subjectId: Int) = MarkEntity(
+    markId = id,
     studentId = studentId,
     subjectId = subjectId,
     subjectName = subject,
@@ -24,7 +24,7 @@ fun Mark.toMarkEntity(subjectId: String) = MarkEntity(
     updatedAt = Instant.now()
 )
 
-fun ResultDto.toMarkDomain(studentId: String = "") = Mark(
+fun ResultDto.toMarkDomain(studentId: Int) = Mark(
     id = resultID,
     studentId = studentId,
     subject = subject,
@@ -32,7 +32,7 @@ fun ResultDto.toMarkDomain(studentId: String = "") = Mark(
     term = assessmentName
 )
 
-fun ResultDto.toMarkEntity(studentId: String = "") = MarkEntity(
+fun ResultDto.toMarkEntity(studentId: Int, subjectId: Int) = MarkEntity(
     markId = resultID,
     studentId = studentId,
     subjectId = subjectId,

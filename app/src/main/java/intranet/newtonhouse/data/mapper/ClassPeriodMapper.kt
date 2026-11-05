@@ -28,7 +28,7 @@ fun TimetableDto.toClassPeriodEntity() = ClassPeriodEntity(
 )
 
 fun TimetableDto.toClassPeriodDomain() = ClassPeriod(
-    id = timetableID.toString(),
+    id = timetableID,
     subjectName = subjectName,
     teacherName = staffName ?: "",
     location = locationName ?: "",
