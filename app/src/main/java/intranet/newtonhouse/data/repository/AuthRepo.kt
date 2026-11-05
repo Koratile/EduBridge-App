@@ -41,7 +41,7 @@ class AuthRepo @Inject constructor(
             prefs.saveAccessToken(loginData.token)
 
             val entity = UserEntity(
-                userId = loginData.user.userID.toString(),
+                userId = loginData.user.userID,
                 name = loginData.user.fullName,
                 email = loginData.user.email,
                 role = Role.fromString(loginData.user.userRole),
