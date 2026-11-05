@@ -41,8 +41,9 @@ fun AzureMapsView() {
             locations = listOf(
                 LocationDto(1, "Main Parking", "CampusPoint", "https://maps.google.com/?q=-26.123,28.456"),
                 LocationDto(2, "Drop-off/Pick-up Zone", "CampusPoint", "https://maps.google.com/?q=-26.124,28.457"),
-                LocationDto(3, "Sports Fields", "CampusPoint", "https://maps.google.com/?q=-26.125,28.458"),
-                LocationDto(4, "Prep School", "CampusPoint", "https://maps.google.com/?q=-26.126,28.459")
+                LocationDto(3, "Sports Fields", "CampusPoint", "https://maps.app.goo.gl/yDqasktmn7HrrWJU9"),
+                LocationDto(4, "Prep School", "CampusPoint", "https://maps.google.com/?q=-26.126,28.459"),
+                LocationDto(5, "College", "CampusPoint", "https://maps.app.goo.gl/RTSVxo9zZKXtDMo66")
             )
         }
     }
