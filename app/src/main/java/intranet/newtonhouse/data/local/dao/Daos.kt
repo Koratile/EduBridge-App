@@ -11,14 +11,17 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface MarkDao {
-    @Query("SELECT * FROM marks WHERE studentId = :studentId")
-    fun observeByStudent(studentId: Int): Flow<List<MarkEntity>>
-
-    @Query("DELETE FROM marks WHERE studentId = :studentId")
-    suspend fun clearForStudent(studentId: Int)
+    @Query("SELECT * FROM marks WHERE studentId = :studentId ORDER BY assessmentName ASC")
+    fun observeByStudent(studentId: Int): Flow<List<MarkEntity>>   // ← Int
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAll(marks: List<MarkEntity>)
+
+    @Query("DELETE FROM marks WHERE studentId = :studentId")
+    suspend fun clearForStudent(studentId: Int)                    // ← Int
+
+    @Query("DELETE FROM marks")
+    suspend fun clear()
 }
 
 @Dao

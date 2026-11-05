@@ -33,9 +33,9 @@ data class ClassPeriodEntity(
 
 @Entity(tableName = "marks")
 data class MarkEntity(
-    @PrimaryKey val markId: Int,
+    @PrimaryKey val markId: String,
     val studentId: Int,
-    val subjectId: Int,
+    val subjectId: String,
     val subjectName: String,
     val assessmentName: String,
     val score: Double,

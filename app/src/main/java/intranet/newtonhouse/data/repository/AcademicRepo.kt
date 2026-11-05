@@ -3,8 +3,7 @@ package intranet.newtonhouse.data.repository
 import android.util.Log
 import intranet.newtonhouse.data.local.dao.AttendanceDao
 import intranet.newtonhouse.data.local.dao.MarkDao
-import intranet.newtonhouse.data.local.entity.AttendanceEntity
-import intranet.newtonhouse.data.local.entity.MarkEntity
+import intranet.newtonhouse.data.local.entity.*
 import intranet.newtonhouse.data.model.Attendance
 import intranet.newtonhouse.data.model.AttendanceStatus
 import intranet.newtonhouse.data.model.Mark
