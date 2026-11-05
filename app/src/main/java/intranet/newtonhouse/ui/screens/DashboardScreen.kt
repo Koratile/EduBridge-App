@@ -31,8 +31,6 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import intranet.newtonhouse.data.remote.dto.*
 import intranet.newtonhouse.data.model.User
-import intranet.newtonhouse.network.AzureApiClient
-import intranet.newtonhouse.ui.screens.mainSidebarItems
 import intranet.newtonhouse.ui.theme.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
