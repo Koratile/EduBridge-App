@@ -9,6 +9,8 @@ import intranet.newtonhouse.util.Resource
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -18,9 +20,11 @@ class AcademicViewModel @Inject constructor(
     private val repository: AcademicRepo
 ) : ViewModel() {
 
-    // Live marks list (backed by Room — updates automatically when cache changes)
-    val marks: StateFlow<List<Mark>> = repository
-        .observeMarks("") // we'll see the studentId issue below
+    private val _studentId = MutableStateFlow<Int?>(null)
+
+    val marks: StateFlow<List<Mark>> = _studentId
+        .filterNotNull()
+        .flatMapLatest { id -> repository.observeMarks(id) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     private val _isLoading = MutableStateFlow(false)
@@ -32,11 +36,9 @@ class AcademicViewModel @Inject constructor(
     private val _selectedTab = MutableStateFlow(0)
     val selectedTab: StateFlow<Int> = _selectedTab
 
-    private var loadedStudentId: String? = null
-
-    fun loadMarks(studentId: String) {
-        if (loadedStudentId == studentId) return
-        loadedStudentId = studentId
+    fun loadMarks(studentId: Int) {
+        if (_studentId.value == studentId) return
+        _studentId.value = studentId
         _isLoading.value = true
         _error.value = null
 
