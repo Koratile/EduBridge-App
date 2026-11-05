@@ -15,7 +15,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class AcademicViewModel @Inject constructor(
-    private val repository: AcademicRepository
+    private val repository: AcademicRepo
 ) : ViewModel() {
 
     // Live marks list (backed by Room — updates automatically when cache changes)
