@@ -1,9 +1,12 @@
 package intranet.newtonhouse.data.local.dao
 
-import androidx.room.*
+import androidx.room3.Dao
+import androidx.room3.Insert
+import androidx.room3.OnConflictStrategy
 import intranet.newtonhouse.data.local.entity.*
 import kotlinx.coroutines.flow.Flow
 import intranet.newtonhouse.data.model.SyncStatus
+import retrofit2.http.Query
 
 @Dao
 interface MarkDao {

@@ -1,8 +1,8 @@
 package intranet.newtonhouse.data.local
 
-import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import androidx.room3.Database
+import androidx.room3.RoomDatabase
 import intranet.newtonhouse.data.local.dao.*
 import intranet.newtonhouse.data.local.entity.*
 

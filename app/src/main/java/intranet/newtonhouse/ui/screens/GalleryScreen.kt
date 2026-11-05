@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import intranet.newtonhouse.R
-import intranet.newtonhouse.data.NewtonFirebaseRepository
+import intranet.newtonhouse.data.NewtonFirebaseRepo
 import intranet.newtonhouse.model.MediaDto
 import intranet.newtonhouse.ui.theme.*
 
@@ -29,7 +29,7 @@ fun GalleryScreen() {
     var mediaList by remember { mutableStateOf<List<MediaDto>>(emptyList()) }
 
     LaunchedEffect(Unit) {
-        mediaList = NewtonFirebaseRepository.getInstance().getMedia()
+        mediaList = NewtonFirebaseRepo.getInstance().getMedia()
     }
 
     LazyColumn(

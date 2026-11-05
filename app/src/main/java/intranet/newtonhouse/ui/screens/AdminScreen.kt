@@ -12,7 +12,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import intranet.newtonhouse.R
-import intranet.newtonhouse.data.NewtonFirebaseRepository
+import intranet.newtonhouse.data.NewtonFirebaseRepo
 import intranet.newtonhouse.ui.theme.*
 import kotlinx.coroutines.launch
 
@@ -72,7 +72,7 @@ fun AdminScreen() {
                     onClick = {
                         if (teacherName.isNotBlank()) {
                             scope.launch {
-                                val res = NewtonFirebaseRepository.getInstance().assignClassTeacher(teacherGrade, teacherName)
+                                val res = NewtonFirebaseRepo.getInstance().assignClassTeacher(teacherGrade, teacherName)
                                 teacherMsg = res.getOrElse { it.message }
                                 teacherName = ""
                             }

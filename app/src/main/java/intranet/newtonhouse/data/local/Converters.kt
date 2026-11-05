@@ -1,6 +1,7 @@
 package intranet.newtonhouse.data.local
 
 import androidx.room.TypeConverter
+import androidx.room.solver.types.TypeConverter
 import java.time.Instant
 import java.time.LocalTime
 import intranet.newtonhouse.data.model.Role

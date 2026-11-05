@@ -1,58 +1,64 @@
 package intranet.newtonhouse.data.repository
 
 import android.util.Log
-import intranet.newtonhouse.data.mapper.toDomain
-import intranet.newtonhouse.data.mapper.toEntity
-import intranet.newtonhouse.data.mapper.*
-import intranet.newtonhouse.data.local.dao.*
-import intranet.newtonhouse.data.remote.*
-import intranet.newtonhouse.data.remote.dto.*
-import intranet.newtonhouse.util.*
-import kotlinx.coroutines.flow.*
-import intranet.newtonhouse.data.*
-import intranet.newtonhouse.data.model.*
+import intranet.newtonhouse.data.local.dao.UserDao
+import intranet.newtonhouse.data.local.entity.UserEntity
+import intranet.newtonhouse.data.model.Role
+import intranet.newtonhouse.data.model.User
+import intranet.newtonhouse.data.remote.EduBridgeApi
+import intranet.newtonhouse.data.remote.dto.LoginRequest
+import intranet.newtonhouse.data.session.UserPreferences
+import intranet.newtonhouse.util.Resource
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import java.io.IOException
+import java.time.Instant
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class AuthRepository (
+@Singleton
+class AuthRepo @Inject constructor(
     private val api: EduBridgeApi,
     private val userDao: UserDao,
     private val prefs: UserPreferences
 ) {
-    private companion object { const val TAG = "EduBridge-Repo-Auth" }
+    private companion object { const val TAG = "AuthRepo" }
 
     fun observeCurrentUser(): Flow<User?> =
         userDao.observeCurrent().map { it?.toDomain() }
 
-    suspend fun login(provider: String, identityToken: String, deviceId: String): Resource<User> {
-        Log.d(TAG, "Login attempt via provider=$provider")
+    suspend fun login(username: String, password: String): Resource<User> {
+        Log.d(TAG, "Login attempt for $username")
         return try {
-            val response = api.authenticateSso(
-                AuthRequest(provider = provider, identityToken = identityToken, deviceId = deviceId)
+            val response = api.login(LoginRequest(username.trim(), password))
+            val body = response.body()
+
+            if (!response.isSuccessful || body?.success != true || body.data == null) {
+                return Resource.Error(body?.message ?: "Login failed (HTTP ${response.code()})")
+            }
+
+            val loginData = body.data!!
+            prefs.saveAccessToken(loginData.token)
+
+            val entity = UserEntity(
+                userId = loginData.userId.toString(),
+                name = loginData.fullName,
+                email = username,
+                role = Role.fromString(loginData.userRole),
+                language = "en",
+                createdAt = Instant.now(),
+                updatedAt = Instant.now()
             )
-            prefs.saveAccessToken(response.accessToken)
-            response.refreshToken?.let { prefs.saveRefreshToken(it) }
-            val entity = response.user.toDomain().toEntity()
             userDao.upsert(entity)
-            Log.d(TAG, "Login succeeded userId=${entity.userId}")
+            Log.i(TAG, "Login success: userId=${loginData.userId}")
             Resource.Success(entity.toDomain())
         } catch (e: IOException) {
-            Log.e(TAG, "Network failure during login", e)
-            Resource.Error("Network unavailable. Please try again.", e)
+            Log.e(TAG, "Network failure", e)
+            Resource.Error("Cannot reach server. Check connection.", e)
         } catch (e: Exception) {
-            Log.e(TAG, "Unexpected error during login", e)
+            Log.e(TAG, "Unexpected login error", e)
             Resource.Error("Login failed: ${e.message}", e)
         }
-    }
-
-    suspend fun refresh(): Resource<Unit> = try {
-        val token = prefs.getRefreshToken() ?: return Resource.Error("No refresh token")
-        val response = api.refresh(RefreshRequest(token))
-        prefs.saveAccessToken(response.accessToken)
-        Log.d(TAG, "Token refreshed")
-        Resource.Success(Unit)
-    } catch (e: Exception) {
-        Log.e(TAG, "Token refresh failed", e)
-        Resource.Error("Session expired", e)
     }
 
     suspend fun logout() {
@@ -60,4 +66,12 @@ class AuthRepository (
         prefs.clearSession()
         userDao.clear()
     }
+
+    private fun UserEntity.toDomain() = User(
+        id = userId,
+        name = name,
+        email = email,
+        role = role,
+        language = language
+    )
 }

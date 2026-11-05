@@ -3,7 +3,7 @@ package intranet.newtonhouse.ui.viewmodel
 import androidx.compose.runtime.*
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import intranet.newtonhouse.data.repository.NewtonRepository
+import intranet.newtonhouse.data.Repo.NewtonRepo
 import intranet.newtonhouse.network.UserSessionDto
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -21,7 +21,7 @@ sealed interface ScreenState {
 // -------------------------------------------------------------------------
 // AUTHENTICATION VIEWMODEL
 // -------------------------------------------------------------------------
-class AuthViewModel(private val repository: NewtonRepository) : ViewModel() {
+class AuthViewModel(private val Repo: NewtonRepo) : ViewModel() {
     var username by mutableStateOf("")
     var password by mutableStateOf("")
     
@@ -39,7 +39,7 @@ class AuthViewModel(private val repository: NewtonRepository) : ViewModel() {
 
         _authState.value = ScreenState.Loading
         viewModelScope.launch {
-            repository.login(username, password)
+            Repo.login(username, password)
                 .onSuccess { activeSession ->
                     _session.value = activeSession
                     _authState.value = ScreenState.Success("Welcome, ${activeSession.fullName}!")
@@ -61,7 +61,7 @@ class AuthViewModel(private val repository: NewtonRepository) : ViewModel() {
 // -------------------------------------------------------------------------
 // BILLING / PAYMENT VIEWMODEL
 // -------------------------------------------------------------------------
-class InvoicesViewModel(private val repository: NewtonRepository) : ViewModel() {
+class InvoicesViewModel(private val Repo: NewtonRepo) : ViewModel() {
     private val _uploadState = MutableStateFlow<ScreenState>(ScreenState.Idle)
     val uploadState: StateFlow<ScreenState> get() = _uploadState
 
@@ -77,7 +77,7 @@ class InvoicesViewModel(private val repository: NewtonRepository) : ViewModel() 
 
         _uploadState.value = ScreenState.Loading
         viewModelScope.launch {
-            repository.uploadProofOfPayment(token, invoiceId, amount, file)
+            Repo.uploadProofOfPayment(token, invoiceId, amount, file)
                 .onSuccess { msg -> _uploadState.value = ScreenState.Success(msg) }
                 .onFailure { t -> _uploadState.value = ScreenState.Failure(t.message ?: "Network Upload Error") }
         }

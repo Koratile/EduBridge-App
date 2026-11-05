@@ -1,7 +1,7 @@
 package intranet.newtonhouse.util
 
-sealed class Resource<T>(val data: T? = null, val message: String? = null) {
-    class Success<T>(data: T) : Resource<T>(data)
-    class Error<T>(message: String, data: T? = null) : Resource<T>(data, message)
-    class Empty<T>(message: String) : Resource<T>(null, message)
+sealed class Resource<out T> {
+    data class Success<T>(val data: T) : Resource<T>()
+    data class Error(val message: String, val throwable: Throwable? = null) : Resource<Nothing>()
+    data class Empty(val message: String) : Resource<Nothing>()
 }

@@ -12,7 +12,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import intranet.newtonhouse.R
-import intranet.newtonhouse.data.NewtonFirebaseRepository
+import intranet.newtonhouse.data.NewtonFirebaseRepo
 import intranet.newtonhouse.model.UserRoles
 import intranet.newtonhouse.model.UserSession
 import intranet.newtonhouse.ui.theme.*
@@ -51,7 +51,7 @@ fun AssessmentsScreen(session: UserSession, studentId: Int) {
                             return@Button
                         }
                         scope.launch {
-                            val res = NewtonFirebaseRepository.getInstance().uploadMark(studentId, m, isHod)
+                            val res = NewtonFirebaseRepo.getInstance().uploadMark(studentId, m, isHod)
                             feedback = res.getOrElse { it.message }
                             markValue = ""
                         }

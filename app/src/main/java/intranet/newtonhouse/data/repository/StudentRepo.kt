@@ -11,7 +11,7 @@ import intranet.newtonhouse.util.*
 import kotlinx.coroutines.flow.*
 import java.io.IOException
 
-class StudentRepository (
+class StudentRepo (
     private val api: EduBridgeApi,
     private val dao: StudentDao
 ) {
