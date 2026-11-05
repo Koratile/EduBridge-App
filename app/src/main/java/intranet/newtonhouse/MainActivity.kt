@@ -6,29 +6,16 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-<<<<<<< Updated upstream
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.material3.Button
-=======
->>>>>>> Stashed changes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-<<<<<<< Updated upstream
-import androidx.compose.ui.unit.dp
-import androidx.fragment.app.FragmentActivity
-import dagger.hilt.android.AndroidEntryPoint
-import intranet.newtonhouse.data.model.User
-=======
 import androidx.fragment.app.FragmentActivity
 import dagger.hilt.android.AndroidEntryPoint
 import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.ui.navigation.AppNavHost
->>>>>>> Stashed changes
 import intranet.newtonhouse.ui.screens.LoginScreen
 import intranet.newtonhouse.ui.theme.NewtonHouseTheme
 
@@ -53,13 +40,8 @@ class MainActivity : FragmentActivity() {
                             onLoginSuccess = { loggedInUser -> currentUser = loggedInUser }
                         )
                     } else {
-<<<<<<< Updated upstream
-                        PostLoginScreen(
-                            user = user,
-=======
                         AppNavHost(
                             user = currentUser!!,
->>>>>>> Stashed changes
                             onLogout = { currentUser = null }
                         )
                     }
@@ -67,7 +49,6 @@ class MainActivity : FragmentActivity() {
             }
         }
     }
-<<<<<<< Updated upstream
 }
 
 @Composable
@@ -85,6 +66,4 @@ private fun PostLoginScreen(user: User, onLogout: () -> Unit) {
             Text("Log out")
         }
     }
-=======
->>>>>>> Stashed changes
 }

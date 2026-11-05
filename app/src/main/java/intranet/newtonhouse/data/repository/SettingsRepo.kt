@@ -21,10 +21,10 @@ class SettingsRepo (
 ) {
     private companion object { const val TAG = "EduBridge-Repo-Settings" }
 
-    fun observe(userId: String): Flow<Settings> =
+    fun observe(userId: Int): Flow<Settings> =
         dao.observe(userId).map { it?.toDomain() ?: Settings.default(userId) }
 
-    suspend fun get(userId: String): Settings =
+    suspend fun get(userId: Int): Settings =
         dao.get(userId)?.toDomain() ?: Settings.default(userId)
 
     suspend fun update(settings: Settings): Resource<Settings> = try {

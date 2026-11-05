@@ -33,7 +33,7 @@ interface AttendanceDao {
     fun observeByRange(studentId: Int, from: String, to: String): Flow<List<AttendanceEntity>>
 
     @Query("DELETE FROM attendance WHERE studentId = :studentId")
-    suspend fun clearForStudent(studentId: String)
+    suspend fun clearForStudent(studentId: Int)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAll(attendance: List<AttendanceEntity>)
@@ -122,7 +122,7 @@ interface StudentDao {
 @Dao
 interface SettingsDao {
     @Query("SELECT * FROM settings WHERE userId = :userId")
-    fun observe(userId: String): Flow<SettingsEntity?>
+    fun observe(userId: Int): Flow<SettingsEntity?>
 
     @Query("SELECT * FROM settings WHERE userId = :userId")
     suspend fun get(userId: Int): SettingsEntity?
