@@ -2,7 +2,6 @@ package intranet.newtonhouse.ui.navigation
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -58,9 +57,7 @@ fun AppNavHost(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(currentTitle) }
-            )
+            TopAppBar(title = { Text(currentTitle) })
         },
         bottomBar = {
             NavigationBar {
@@ -104,7 +101,10 @@ fun AppNavHost(
             }
 
             composable("notices") {
-                NoticesScreen(user = user)
+                NoticesScreen(
+                    user = user,
+                    noticesViewModel = hiltViewModel()          // ← FIXED
+                )
             }
 
             composable("contacts") {
@@ -112,7 +112,7 @@ fun AppNavHost(
             }
 
             composable("payments") {
-                (PaymentsScreen(studentId = selectedChild?.id ?: 0))
+                PaymentsScreen(studentId = selectedChild?.id ?: 0)
             }
 
             composable("settings") {
@@ -126,3 +126,9 @@ fun AppNavHost(
         }
     }
 }
+
+@Composable
+fun PaymentsScreen(studentId: Int) {
+    TODO("Not yet implemented")
+}
+

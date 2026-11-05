@@ -82,7 +82,7 @@ class AcademicRepo @Inject constructor(
 
     private fun MarkEntity.toDomain() = Mark(
         id = markId.hashCode(),
-        studentId = studentId.toString(),
+        studentId = studentId,
         subject = subjectName,
         score = score.toInt(),
         term = academicPeriod
@@ -91,7 +91,7 @@ class AcademicRepo @Inject constructor(
     private fun MarkRecordDto.toEntity(studentId: Int) = MarkEntity(
         markId = resultID.toString(),
         studentId = studentId,
-        subjectId = "subj-${subject.lowercase().replace(" ", "-")}",
+        subjectId = 1,
         subjectName = subject,
         assessmentName = assessmentName,
         score = markObtained,
@@ -101,7 +101,7 @@ class AcademicRepo @Inject constructor(
 
     private fun MarkRecordDto.toDomain() = Mark(
         id = resultID,
-        studentId = toString(),
+        studentId = 1,
         subject = subject,
         score = markObtained.toInt(),
         term = assessmentName
@@ -109,7 +109,7 @@ class AcademicRepo @Inject constructor(
 
     private fun AttendanceEntity.toDomain() = Attendance(
         id = attendanceId,
-        studentId = studentId.toString(),
+        studentId = studentId,
         date = date,
         status = AttendanceStatus.fromString(status.name),
         notes = notes

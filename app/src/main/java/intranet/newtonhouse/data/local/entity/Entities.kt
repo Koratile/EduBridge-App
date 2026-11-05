@@ -22,7 +22,7 @@ data class AttendanceEntity(
 data class ClassPeriodEntity(
     @PrimaryKey val periodId: Int,
     val timetableId: Int,
-    val subjectId: String,
+    val subjectId: Int,
     val subjectName: String,
     val teacherName: String,
     val location: String?,
@@ -35,7 +35,7 @@ data class ClassPeriodEntity(
 data class MarkEntity(
     @PrimaryKey val markId: String,
     val studentId: Int,
-    val subjectId: String,
+    val subjectId: Int,
     val subjectName: String,
     val assessmentName: String,
     val score: Double,

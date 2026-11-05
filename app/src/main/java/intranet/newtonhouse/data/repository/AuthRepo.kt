@@ -5,6 +5,7 @@ import intranet.newtonhouse.data.UserPreferences
 import intranet.newtonhouse.data.local.dao.UserDao
 import intranet.newtonhouse.data.local.entity.UserEntity
 import intranet.newtonhouse.data.model.Role
+import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.LoginRequest
 import intranet.newtonhouse.util.Resource
@@ -27,7 +28,7 @@ class AuthRepo @Inject constructor(
     fun observeCurrentUser(): Flow<User?> =
         userDao.observeCurrent().map { it?.toDomain() }
 
-    suspend fun login(usernameOrEmail: String, password: String): Resource<User> {
+        suspend fun login(usernameOrEmail: String, password: String): Resource<User> {
         Log.d(TAG, "Login attempt for $usernameOrEmail")
         return try {
             val response = api.login(LoginRequest(usernameOrEmail.trim(), password))
@@ -44,6 +45,7 @@ class AuthRepo @Inject constructor(
                 userId = loginData.user.userID,
                 name = loginData.user.fullName,
                 email = loginData.user.email,
+                username = loginData.user.username,
                 role = Role.fromString(loginData.user.userRole),
                 language = "en",
                 createdAt = Instant.now(),
@@ -88,6 +90,7 @@ class AuthRepo @Inject constructor(
     private fun UserEntity.toDomain() = User(
         id = userId,
         name = name,
+        username = username,
         email = email,
         role = role,
         language = language

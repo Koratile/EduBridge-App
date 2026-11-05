@@ -1,10 +1,10 @@
   package intranet.newtonhouse.data.mapper
 
 import intranet.newtonhouse.data.local.entity.SettingsEntity
-import intranet.newtonhouse.data.model.Settings
+import intranet.newtonhouse.data.model.Message
 import intranet.newtonhouse.data.remote.dto.SettingsDto
 
-fun SettingsEntity.toDomain() = Settings(
+fun SettingsEntity.toDomain() = Message.Settings(
     userId = userId,
     language = language,
     notificationEnabled = notificationEnabled,
@@ -14,7 +14,7 @@ fun SettingsEntity.toDomain() = Settings(
     updatedAt = updatedAt
 )
 
-fun Settings.toEntity() = SettingsEntity(
+fun Message.Settings.toEntity() = SettingsEntity(
     userId = userId,
     language = language,
     notificationEnabled = notificationEnabled,
@@ -34,7 +34,7 @@ fun SettingsDto.toEntity(userId: Int) = SettingsEntity(
     updatedAt = System.currentTimeMillis()
 )
 
-fun Settings.toDto() = SettingsDto(
+fun Message.Settings.toDto() = SettingsDto(
     language = language,
     notificationEnabled = notificationEnabled,
     biometricEnabled = biometricEnabled,

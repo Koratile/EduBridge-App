@@ -18,8 +18,8 @@ import intranet.newtonhouse.ui.theme.*
 fun WellnessScreen(user: User) {
     val incidents = remember {
         listOf(
-            IncidentItem(
-                id = "1",
+            Message.IncidentItem(
+                id = 1,
                 studentName = "Student Wellness Record",
                 severity = "Normal",
                 description = "Regular health & wellness check-up completed.",

@@ -79,7 +79,7 @@ data class Student(
 
 data class Mark(
     val id: Int,
-    val studentId: String,
+    val studentId: Int,
     val subject: String,
     val score: Int,
     val term: String
@@ -87,7 +87,7 @@ data class Mark(
 
 data class Attendance(
     val id: Int,
-    val studentId: String,
+    val studentId: Int,
     val date: String,
     val status: AttendanceStatus,
     val notes: String? = null
@@ -151,59 +151,56 @@ data class Notice(
 // ============================================================
 
 data class Message(
-    val id: String,
+    val id: Int,
     val senderName: String,
     val subject: String,
     val body: String,
     val sentAt: Instant,
     val readAt: Instant? = null
 ) {
-    val isUnread: Boolean
-        get() = readAt == null
-
-    val preview: String
-        get() = body.take(80).let { if (body.length > 80) "$it…" else it }
-}
 
 // ============================================================
 // SETTINGS
 // ============================================================
 
-data class Settings(
-    val userId: Int,
-    val language: String = "en",
-    val notificationEnabled: Boolean = true,
-    val biometricEnabled: Boolean = false,
-    val darkModeEnabled: Boolean = false,
-    val weatherCity: String = "Johannesburg",
-    val updatedAt: Long = System.currentTimeMillis()
-) {
-    val isCustomised: Boolean
-        get() = language != "en" ||
-                !notificationEnabled ||
-                biometricEnabled ||
-                darkModeEnabled ||
-                weatherCity != "Johannesburg"
+    data class Settings(
+        val userId: Int,
+        val language: String = "en",
+        val notificationEnabled: Boolean = true,
+        val biometricEnabled: Boolean = false,
+        val darkModeEnabled: Boolean = false,
+        val weatherCity: String = "Johannesburg",
+        val updatedAt: Long = System.currentTimeMillis()
+    ) {
+        val isCustomised: Boolean
+            get() = language != "en" ||
+                    !notificationEnabled ||
+                    biometricEnabled ||
+                    darkModeEnabled ||
+                    weatherCity != "Johannesburg"
 
-    companion object {
-        fun default(userId: Int): Settings = Settings(userId = userId)
+        companion object {
+            fun default(userId: Int): Settings = Settings(userId = userId)
 
-        val SUPPORTED_LANGUAGES: List<LanguageOption> = listOf(
-            LanguageOption("en", "English"),
-            LanguageOption("af", "Afrikaans"),
-            LanguageOption("zu", "isiZulu")
-        )
+            val SUPPORTED_LANGUAGES: List<LanguageOption> = listOf(
+                LanguageOption("en", "English"),
+                LanguageOption("af", "Afrikaans"),
+                LanguageOption("zu", "isiZulu")
+            )
+        }
     }
+
+    data class IncidentItem(
+        val id: Int,
+        val studentName: String,
+        val severity: String,
+        val description: String,
+        val category: String,
+        val occurredAt: String
+    )
+
+    data class LanguageOption(
+        val code: String,
+        val displayName: String
+    )
 }
-data class IncidentItem(
-    val id: String,
-    val studentName: String,
-    val severity: String,
-    val description: String,
-    val category: String,
-    val occurredAt: String
-)
-data class LanguageOption(
-    val code: String,
-    val displayName: String
-)

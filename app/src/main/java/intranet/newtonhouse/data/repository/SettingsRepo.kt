@@ -21,13 +21,13 @@ class SettingsRepo (
 ) {
     private companion object { const val TAG = "EduBridge-Repo-Settings" }
 
-    fun observe(userId: Int): Flow<Settings> =
-        dao.observe(userId).map { it?.toDomain() ?: Settings.default(userId) }
+    fun observe(userId: Int): Flow<Message.Settings> =
+        dao.observe(userId).map { it?.toDomain() ?: Message.Settings.default(userId) }
 
-    suspend fun get(userId: Int): Settings =
-        dao.get(userId)?.toDomain() ?: Settings.default(userId)
+    suspend fun get(userId: Int): Message.Settings =
+        dao.get(userId)?.toDomain() ?: Message.Settings.default(userId)
 
-    suspend fun update(settings: Settings) {
+    suspend fun update(settings: Message.Settings) {
         dao.upsert(settings.toEntity())
         prefs.setLanguage(settings.language)
         prefs.setBiometricEnabled(settings.biometricEnabled)

@@ -21,7 +21,7 @@ fun MarkRecordDto.toMarkDomain(studentId: Int) = Mark(
     term = assessmentName
 )
 
-fun MarkRecordDto.toMarkEntity(studentId: Int, subjectId: String) = MarkEntity(
+fun MarkRecordDto.toMarkEntity(studentId: Int, subjectId: Int) = MarkEntity(
     markId = resultID.toString(),
     studentId = studentId,
     subjectId = subjectId,
