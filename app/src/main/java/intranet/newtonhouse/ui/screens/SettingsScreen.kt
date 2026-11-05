@@ -29,6 +29,7 @@ import intranet.newtonhouse.R
 import intranet.newtonhouse.ui.viewmodel.BiometricViewModel
 import intranet.newtonhouse.util.BiometricHelper
 import intranet.newtonhouse.ui.theme.*
+import intranet.newtonhouse.data.model.*
 
 @Composable
 fun SettingsScreen(
