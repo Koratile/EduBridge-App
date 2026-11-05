@@ -14,9 +14,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import intranet.newtonhouse.model.CreateNoticeDto
-import intranet.newtonhouse.model.NoticeDto
-import intranet.newtonhouse.model.UserRoles
+import intranet.newtonhouse.data.remote.dto.*
+import intranet.newtonhouse.data.model.Role
 import intranet.newtonhouse.model.UserSession
 import intranet.newtonhouse.network.AzureApiClient
 import intranet.newtonhouse.ui.theme.*
@@ -46,7 +45,7 @@ fun AzureNoticesView(session: UserSession) {
     LaunchedEffect(Unit) { loadNotices() }
 
     LazyColumn(modifier = Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (session.userRole in listOf(UserRoles.Admin, UserRoles.Teacher, UserRoles.HeadOfDepartment)) {
+        if (session.userRole in listOf(Role.ADMIN, Role.TEACHER, Role.HEAD_OF_DEPARTMENT)) {
             item {
                 Card(colors = CardDefaults.cardColors(containerColor = Color.White), border = BorderStroke(1.dp, WebDivider)) {
                     Column(modifier = Modifier.padding(16.dp)) {
@@ -61,7 +60,7 @@ fun AzureNoticesView(session: UserSession) {
                                 if (title.isNotBlank() && desc.isNotBlank()) {
                                     scope.launch {
                                         try {
-                                            withContext(Dispatchers.IO) { AzureApiClient.api.createNotice(CreateNoticeDto(noticeName = title, noticeType = "General", description = desc, isPinned = false)) }
+                                            withContext(Dispatchers.IO) { AzureApiClient.api.createNotice(CreateNoticeRequest(noticeName = title, noticeType = "General", description = desc, isPinned = false)) }
                                         } catch (_: Exception) {}
                                         title = ""; desc = ""
                                         loadNotices()
@@ -79,7 +78,7 @@ fun AzureNoticesView(session: UserSession) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
                         Text(n.noticeName, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = WebCharcoalText, modifier = Modifier.weight(1f))
-                        if (session.userRole in listOf(UserRoles.Admin, UserRoles.Teacher)) {
+                        if (session.userRole in listOf(Role.ADMIN, Role.TEACHER)) {
                             IconButton(onClick = {
                                 scope.launch {
                                     try { withContext(Dispatchers.IO) { AzureApiClient.api.deleteNotice(n.noticeID) } } catch (_: Exception) {}
