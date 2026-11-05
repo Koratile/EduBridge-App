@@ -2,16 +2,23 @@ package intranet.newtonhouse
 
 import android.os.Bundle
 import androidx.activity.compose.setContent
-import androidx.fragment.app.FragmentActivity
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.fragment.app.FragmentActivity
 import dagger.hilt.android.AndroidEntryPoint
+import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.ui.screens.LoginScreen
 import intranet.newtonhouse.ui.theme.NewtonHouseTheme
 
@@ -28,14 +35,14 @@ class MainActivity : FragmentActivity() {
                 ) {
                     var currentUser by remember { mutableStateOf<User?>(null) }
 
-                    if (currentUser == null) {
+                    val user = currentUser
+                    if (user == null) {
                         LoginScreen(
-                            onLoginSuccess = { user -> currentUser = user }
+                            onLoginSuccess = { loggedInUser -> currentUser = loggedInUser }
                         )
                     } else {
-                        // Temporary post-login screen
                         PostLoginScreen(
-                            user = currentUser!!,
+                            user = user,
                             onLogout = { currentUser = null }
                         )
                     }
@@ -47,19 +54,17 @@ class MainActivity : FragmentActivity() {
 
 @Composable
 private fun PostLoginScreen(user: User, onLogout: () -> Unit) {
-    androidx.compose.foundation.layout.Column(
+    Column(
         modifier = Modifier.fillMaxSize(),
-        verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
-        horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        androidx.compose.material3.Text("Welcome, ${user.name}")
-        androidx.compose.material3.Text("Role: ${user.role.name}")
-        androidx.compose.material3.Text("Email: ${user.email}")
-        androidx.compose.foundation.layout.Spacer(
-            modifier = Modifier.height(16.dp)
-        )
-        androidx.compose.material3.Button(onClick = onLogout) {
-            androidx.compose.material3.Text("Log out")
+        Text("Welcome, ${user.name}")
+        Text("Role: ${user.role.name}")
+        Text("Email: ${user.email}")
+        Spacer(modifier = Modifier.height(16.dp))
+        Button(onClick = onLogout) {
+            Text("Log out")
         }
     }
 }
