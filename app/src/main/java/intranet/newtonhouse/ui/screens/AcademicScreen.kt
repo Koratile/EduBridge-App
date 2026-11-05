@@ -2,6 +2,7 @@ package intranet.newtonhouse.ui.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -116,7 +117,7 @@ fun StudentAcademicView(
                                     Text("• $subj (Core / Elective)", fontSize = 13.sp, color = NewtonTextDark, modifier = Modifier.padding(vertical = 2.dp))
                                 }
                                 Spacer(modifier = Modifier.height(12.dp))
-                                if (session.role == Role.PARENT) {
+                                if (user.role == Role.PARENT) {
                                     Button(onClick = {}, colors = ButtonDefaults.buttonColors(containerColor = NewtonNavy)) {
                                         Text("Modify Child Subject Selections")
                                     }
