@@ -114,4 +114,17 @@ interface EduBridgeApi {
         @Header("Authorization") token: String,
         @Body request: SignConsentRequest
     ): Response<ApiResponse<ConsentReceiptDto>>
+
+    //Admin actions
+    @POST("api/Admin/students/with-parent")
+    suspend fun createStudentWithParent(
+        @Header("Authorization") token: String,
+        @Body request: CreateStudentWithParentRequest
+    ): Response<ApiResponse<Boolean>>
+
+    @POST("api/Admin/allocations/class-teacher")
+    suspend fun assignClassTeacher(
+        @Header("Authorization") token: String,
+        @Body request: ClassTeacherAssignmentRequest
+    ): Response<ApiResponse<Boolean>>
 }

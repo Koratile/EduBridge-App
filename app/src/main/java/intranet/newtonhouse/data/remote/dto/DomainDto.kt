@@ -282,3 +282,36 @@ data class ConsentReceiptDto(
     @SerializedName("studentName")    val studentName: String?,
     @SerializedName("parentName")     val parentName: String?
 )
+
+// ================= CREATESTUDENTWITHPARENT=================
+data class CreateStudentWithParentRequest(
+    @SerializedName("firstname")            val firstname: String,
+    @SerializedName("lastname")             val lastname: String,
+    @SerializedName("email")                val email: String,
+    @SerializedName("password")             val password: String = "Student@123",
+    @SerializedName("dob")                  val dob: String = "2010-01-01",
+    @SerializedName("enrolmentDate")        val enrolmentDate: String = "2026-01-15",
+    @SerializedName("classID")              val classID: Int,
+    @SerializedName("gradeID")              val gradeID: Int?,
+    @SerializedName("idNumber")             val idNumber: String?,
+    @SerializedName("gender")               val gender: String? = null,
+    @SerializedName("ethnicity")            val ethnicity: String? = null,
+    @SerializedName("homeLanguage")         val homeLanguage: String? = null,
+    @SerializedName("subjectIDs")           val subjectIDs: List<Int> = emptyList(),
+    @SerializedName("parentFirstname")      val parentFirstname: String,
+    @SerializedName("parentLastname")       val parentLastname: String,
+    @SerializedName("parentEmail")          val parentEmail: String,
+    @SerializedName("parentPassword")       val parentPassword: String = "Parent@123",
+    @SerializedName("parentPhone")          val parentPhone: String,
+    @SerializedName("parentRelationship")   val parentRelationship: String = "Guardian",
+    @SerializedName("parentAddressLine1")   val parentAddressLine1: String,
+    @SerializedName("parentAddressSuburb")  val parentAddressSuburb: String,
+    @SerializedName("parentAddressCity")    val parentAddressCity: String,
+    @SerializedName("parentAddressProvince") val parentAddressProvince: String,
+    @SerializedName("parentAddressPostalCode") val parentAddressPostalCode: String
+)
+
+data class ClassTeacherAssignmentRequest(
+    @SerializedName("staffID") val staffId: Int,
+    @SerializedName("classID") val classId: Int
+)
