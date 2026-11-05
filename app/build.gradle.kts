@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.nhsentranet"
+    namespace = "intranet.newtonhouse"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.nhsentranet"
+        applicationId = "intranet.newtonhouse"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
