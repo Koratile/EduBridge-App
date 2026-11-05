@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.datastore.preferences.protobuf.LazyStringArrayList.emptyList
 import intranet.newtonhouse.data.remote.dto.*
 import intranet.newtonhouse.model.SignConsentRequest
 import intranet.newtonhouse.AzureApiClient
