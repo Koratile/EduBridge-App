@@ -57,3 +57,11 @@ enum class SyncStatus { PENDING, SUCCESS, FAILED;
             entries.firstOrNull { it.name.equals(value, ignoreCase = true) } ?: PENDING
     }
 }
+data class IncidentItem(
+    val id: String,
+    val studentName: String,
+    val severity: String,
+    val description: String,
+    val category: String,
+    val occurredAt: String
+)

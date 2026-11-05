@@ -27,10 +27,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import intranet.newtonhouse.data.model.*
 import intranet.newtonhouse.data.remote.dto.*
 import intranet.newtonhouse.model.PortalTile
 import intranet.newtonhouse.model.RoleSectionView
-import intranet.newtonhouse.model.UserSession
 import intranet.newtonhouse.ui.components.DashboardTile
 import intranet.newtonhouse.ui.components.EventScheduleRow
 import intranet.newtonhouse.ui.components.KpiSummaryCard
@@ -40,13 +40,13 @@ import intranet.newtonhouse.ui.theme.NewtonTealPrimary
 
 @Composable
 fun RoleBasedDashboardScreen(
-    session: UserSession,
+    user: User,
     selectedChild: LinkedChildDto,
     onSelectChild: (LinkedChildDto) -> Unit,
     sections: List<PortalTile>,
     onNavigate: (String) -> Unit
 ) {
-    val role = session.role
+    val role = user.role
     val isParent = role.equals("Parent", ignoreCase = true)
     val isTeacher = role.equals("Teacher", ignoreCase = true)
     val isHead = role.equals("Head of Academics", ignoreCase = true) || role.equals("HeadOfDepartment", ignoreCase = true)
@@ -110,7 +110,7 @@ fun RoleBasedDashboardScreen(
 
                         Column {
                             Text(
-                                text = "Welcome, ${session.fullName.ifEmpty { session.username }}",
+                                text = "Welcome, ${user.fullName.ifEmpty { user.username }}",
                                 color = Color.White,
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Bold
@@ -152,7 +152,7 @@ fun RoleBasedDashboardScreen(
                 }
 
                 // Parent Multi-Child Switcher
-                if (isParent && session.linkedChildren.isNotEmpty()) {
+                if (isParent && user.linkedChildren.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(14.dp))
                     Box {
                         OutlinedButton(
@@ -170,7 +170,7 @@ fun RoleBasedDashboardScreen(
                             expanded = showChildDropdown,
                             onDismissRequest = { showChildDropdown = false }
                         ) {
-                            session.linkedChildren.forEach { child ->
+                            user.linkedChildren.forEach { child ->
                                 DropdownMenuItem(
                                     text = { Text("${child.fullName} (${child.gradeName})") },
                                     onClick = {
