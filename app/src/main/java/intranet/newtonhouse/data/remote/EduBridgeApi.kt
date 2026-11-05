@@ -1,14 +1,6 @@
 package intranet.newtonhouse.data.remote
 
-import intranet.newtonhouse.data.remote.dto.ApiResponse
-import intranet.newtonhouse.data.remote.dto.CreateNoticeRequest
-import intranet.newtonhouse.data.remote.dto.EmptyRequest
-import intranet.newtonhouse.data.remote.dto.InvoiceDto
-import intranet.newtonhouse.data.remote.dto.LoginRequest
-import intranet.newtonhouse.data.remote.dto.LoginResponse
-import intranet.newtonhouse.data.remote.dto.MarkRecordDto
-import intranet.newtonhouse.data.remote.dto.NoticeDto
-import intranet.newtonhouse.data.remote.dto.StudentIdRequest
+import intranet.newtonhouse.data.remote.dto.*
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.Header
@@ -16,18 +8,30 @@ import retrofit2.http.POST
 
 interface EduBridgeApi {
 
-    // ── AUTH ──
+    // Auth
     @POST("api/Auth/login")
     suspend fun login(@Body request: LoginRequest): Response<ApiResponse<LoginResponse>>
 
-    // ── ACADEMIC ──
+    // Academic
     @POST("api/Academic/student/marks")
     suspend fun getStudentMarks(
         @Header("Authorization") token: String,
         @Body request: StudentIdRequest
     ): Response<ApiResponse<List<MarkRecordDto>>>
 
-    // ── NOTICES ──
+    @POST("api/Academic/student/assessments")
+    suspend fun getStudentAssessments(
+        @Header("Authorization") token: String,
+        @Body request: StudentIdRequest
+    ): Response<ApiResponse<List<AssessmentItemDto>>>
+
+    @POST("api/Academic/student/report-cards")
+    suspend fun getStudentReportCards(
+        @Header("Authorization") token: String,
+        @Body request: StudentIdRequest
+    ): Response<ApiResponse<List<ReportCardSummaryDto>>>
+
+    // Notices
     @POST("api/Operations/notices")
     suspend fun getNotices(
         @Header("Authorization") token: String,
@@ -40,10 +44,62 @@ interface EduBridgeApi {
         @Body request: CreateNoticeRequest
     ): Response<ApiResponse<Unit>>
 
-    // ── PAYMENTS ──
+    // Events
+    @POST("api/Operations/events")
+    suspend fun getEvents(
+        @Header("Authorization") token: String,
+        @Body request: EmptyRequest = EmptyRequest()
+    ): Response<ApiResponse<List<EventDto>>>
+
+    // Payments
     @POST("api/Payments/student/invoices")
     suspend fun getStudentInvoices(
         @Header("Authorization") token: String,
         @Body request: StudentIdRequest
     ): Response<ApiResponse<List<InvoiceDto>>>
+
+    // People
+    @POST("api/People/student/by-user")
+    suspend fun getStudentIdByUserId(
+        @Header("Authorization") token: String,
+        @Body request: UserIdRequest
+    ): Response<ApiResponse<Int?>>
+
+    @POST("api/People/students")
+    suspend fun getStudents(
+        @Header("Authorization") token: String,
+        @Body request: EmptyRequest = EmptyRequest()
+    ): Response<ApiResponse<List<StudentDto>>>
+
+    @POST("api/People/staff")
+    suspend fun getStaff(
+        @Header("Authorization") token: String,
+        @Body request: EmptyRequest = EmptyRequest()
+    ): Response<ApiResponse<List<StaffDto>>>
+
+    @POST("api/People/contacts")
+    suspend fun getContacts(
+        @Header("Authorization") token: String,
+        @Body request: EmptyRequest = EmptyRequest()
+    ): Response<ApiResponse<List<TeacherContactDto>>>
+
+    // Locations & Media
+    @POST("api/Operations/locations")
+    suspend fun getLocations(
+        @Header("Authorization") token: String,
+        @Body request: EmptyRequest = EmptyRequest()
+    ): Response<ApiResponse<List<LocationDto>>>
+
+    @POST("api/Operations")
+    suspend fun getMedia(
+        @Header("Authorization") token: String,
+        @Body request: EmptyRequest = EmptyRequest()
+    ): Response<ApiResponse<List<MediaDto>>>
+
+    // Transport
+    @POST("api/Transport/routes")
+    suspend fun getTransportRoutes(
+        @Header("Authorization") token: String,
+        @Body request: EmptyRequest = EmptyRequest()
+    ): Response<ApiResponse<List<TransportRouteDto>>>
 }

@@ -1,13 +1,13 @@
 package intranet.newtonhouse.data.repository
 
 import android.util.Log
+import intranet.newtonhouse.data.UserPreferences
 import intranet.newtonhouse.data.local.dao.UserDao
 import intranet.newtonhouse.data.local.entity.UserEntity
 import intranet.newtonhouse.data.model.Role
 import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.LoginRequest
-import intranet.newtonhouse.data.UserPreferences
 import intranet.newtonhouse.util.Resource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -27,10 +27,10 @@ class AuthRepo @Inject constructor(
     fun observeCurrentUser(): Flow<User?> =
         userDao.observeCurrent().map { it?.toDomain() }
 
-    suspend fun login(username: String, password: String): Resource<User> {
-        Log.d(TAG, "Login attempt for $username")
+    suspend fun login(usernameOrEmail: String, password: String): Resource<User> {
+        Log.d(TAG, "Login attempt for $usernameOrEmail")
         return try {
-            val response = api.login(LoginRequest(username.trim(), password))
+            val response = api.login(LoginRequest(usernameOrEmail.trim(), password))
             val body = response.body()
 
             if (!response.isSuccessful || body?.success != true || body.data == null) {
@@ -41,16 +41,16 @@ class AuthRepo @Inject constructor(
             prefs.saveAccessToken(loginData.token)
 
             val entity = UserEntity(
-                userId = loginData.userId.toString(),
-                name = loginData.fullName,
-                email = username,
-                role = Role.fromString(loginData.userRole),
+                userId = loginData.user.userID.toString(),
+                name = loginData.user.fullName,
+                email = loginData.user.email,
+                role = Role.fromString(loginData.user.userRole),
                 language = "en",
                 createdAt = Instant.now(),
                 updatedAt = Instant.now()
             )
             userDao.upsert(entity)
-            Log.i(TAG, "Login success: userId=${loginData.userId}")
+            Log.i(TAG, "Login success: userID=${loginData.user.userID} role=${loginData.user.userRole}")
             Resource.Success(entity.toDomain())
         } catch (e: IOException) {
             Log.e(TAG, "Network failure", e)

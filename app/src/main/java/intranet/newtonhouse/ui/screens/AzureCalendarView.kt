@@ -48,7 +48,7 @@ fun AzureCalendarView(user: User) {
     LaunchedEffect(Unit) { loadEvents() }
 
     LazyColumn(modifier = Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        if (session.userRole in listOf(Role.ADMIN, Role.HEAD_OF_DEPARTMENT, Role.TEACHER)) {
+        if (user.role in listOf(Role.ADMIN, Role.HEAD_OF_DEPARTMENT, Role.TEACHER)) {
             item {
                 Card(colors = CardDefaults.cardColors(containerColor = Color.White), border = BorderStroke(1.dp, WebDivider)) {
                     Column(modifier = Modifier.padding(16.dp)) {

@@ -2,10 +2,6 @@ package intranet.newtonhouse.data.remote.dto
 
 import com.google.gson.annotations.SerializedName
 
-// ============================================================
-// GENERIC RESPONSE WRAPPER
-// Every C# controller returns ApiResponse<T>
-// ============================================================
 data class ApiResponse<T>(
     @SerializedName("success") val success: Boolean,
     @SerializedName("message") val message: String?,
@@ -13,29 +9,30 @@ data class ApiResponse<T>(
     @SerializedName("errors")  val errors: List<String>? = null
 )
 
-// ============================================================
-// AUTH — C# AuthController.cs
-// POST /api/Auth/login
-// POST /api/Auth/register/parent
-// ============================================================
-
 data class LoginRequest(
-    @SerializedName("username") val username: String,
-    @SerializedName("password") val password: String
+    @SerializedName("usernameOrEmail") val usernameOrEmail: String,
+    @SerializedName("password")        val password: String
 )
 
+// Matches C# AuthResultDto
 data class LoginResponse(
-    @SerializedName("token")          val token: String,
-    @SerializedName("userId")         val userId: Int,
-    @SerializedName("userRole")       val userRole: String,
-    @SerializedName("fullName")       val fullName: String,
-    @SerializedName("linkedChildren") val linkedChildren: List<LinkedChildDto>? = null
+    @SerializedName("user")      val user: AppUserDto,
+    @SerializedName("token")     val token: String,
+    @SerializedName("expiresAt") val expiresAt: String
 )
 
-data class LinkedChildDto(
-    @SerializedName("studentId") val studentId: Int,
-    @SerializedName("fullName")  val fullName: String,
-    @SerializedName("gradeName") val gradeName: String
+// Matches C# AppUserDto
+data class AppUserDto(
+    @SerializedName("userID")      val userID: Int,
+    @SerializedName("username")    val username: String,
+    @SerializedName("firstname")   val firstname: String,
+    @SerializedName("lastname")    val lastname: String,
+    @SerializedName("fullName")    val fullName: String,
+    @SerializedName("email")       val email: String,
+    @SerializedName("userRole")    val userRole: String,
+    @SerializedName("isActive")    val isActive: Boolean,
+    @SerializedName("dateCreated") val dateCreated: String,
+    @SerializedName("modifiedAt")  val modifiedAt: String? = null
 )
 
 data class RegisterParentRequest(
