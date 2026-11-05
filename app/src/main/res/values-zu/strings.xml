@@ -168,4 +168,27 @@
     <string name="role_admin">Umlawuli</string>
     <string name="sync_just_now">Khona manje</string>
     <string name="sync_minutes_ago">Emizuzwini engu-%1$d edlule</string>
+
+	<string name="biometric_sign_in">Ngena ngezigxivizo zeminwe</string>
+	<string name="biometric_use_password">Sebenzisa iphasiwedi</string>
+	<string name="biometric_not_available">Ukuvula ngezigxivizo zeminwe noma ngobuso akusethiwe kule divayisi.</string>
+	<string name="biometric_turned_on">Ukukhiya nge-biometric kuvuliwe. Manje ungangena ngezigxivizo zeminwe yakho.</string>
+	<string name="biometric_turned_off">Ukukhiya nge-biometric kuvaliwe.</string>
+
+	<string name="nav_open_menu">Vula imenyu</string>
+	<string name="nav_coming_soon">Leli khasi lisakhiwa.</string>
+	<string name="nav_signed_in_as">Ungene njengo-%1$s</string>
+	<string name="contacts_directory">Uhlu Loxhumana</string>
+	<string name="academic_centre">Isikhungo Semfundo</string>
+	<string name="notice_board">Ibhodi Lezaziso</string>
+	<string name="media_gallery">Igalari Yemidiya</string>
+	<string name="invoices_and_fees">Ama-invoyisi E Izimali</string>
+	<string name="campus_maps">Amabalazwe Ekhampasi</string>
+	<string name="admin_console">Ikhonsoli Yomlawuli</string>
+	<string name="marks_moderation">Ukulinganisa Amamaki</string>
+	<string name="students_list">Abafundi</string>
+	<string name="forms_title">Amafomu</string>
+	<string name="calendar_title">Ikhalenda</string>
+	<string name="wellness_title">Inhlalakahle</string>
+	<string name="settings_title_intranet">Izilungiselelo</string>
 </resources>
