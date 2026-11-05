@@ -12,7 +12,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import intranet.newtonhouse.data.model.Role
-import intranet.newtonhouse.model.UserSession
+import intranet.newtonhouse.UserSession
 import intranet.newtonhouse.ui.theme.*
 import intranet.newtonhouse.ui.viewmodel.AcademicViewModel
 
