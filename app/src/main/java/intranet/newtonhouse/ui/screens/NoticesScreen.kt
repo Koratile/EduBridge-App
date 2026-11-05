@@ -4,6 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -19,8 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
 import intranet.newtonhouse.R
-
-import intranet.newtonhouse.data.model.Role
+import intranet.newtonhouse.data.model.*
 import intranet.newtonhouse.ui.theme.*
 import intranet.newtonhouse.ui.viewmodel.NoticesViewModel
 
@@ -43,8 +43,7 @@ fun NoticesScreen(
 
     val canPublish = user.role == Role.ADMIN ||
             user.role == Role.TEACHER ||
-            user.role == Role.HEAD_OF_DEPARTMENT ||
-            user.role.contains("Head", ignoreCase = true)
+            user.role == Role.HEAD_OF_DEPARTMENT
 
     LaunchedEffect(Unit) {
         noticesViewModel.loadNotices()
@@ -143,7 +142,7 @@ fun NoticesScreen(
                             Button(
                                 onClick = {
                                     if (title.isNotBlank()) {
-                                        noticesViewModel.postNotice(title, desc, user.fullName.ifEmpty { user.username })
+                                        noticesViewModel.postNotice(title, desc, user.name.ifEmpty { user.username })
                                         title = ""; desc = ""
                                     }
                                 },
@@ -240,7 +239,7 @@ fun NoticesScreen(
                         }
 
                         Spacer(modifier = Modifier.height(8.dp))
-                        Text(n.description, fontSize = 13.sp, color = NewtonTextDark, lineHeight = 18.sp)
+                        Text(n.description ?: "", fontSize = 13.sp, color = NewtonTextDark, lineHeight = 18.sp)
                         Spacer(modifier = Modifier.height(8.dp))
 
                         Row(
