@@ -112,12 +112,14 @@ fun AppNavHost(
             }
 
             composable("payments") {
-                (studentId = selectedChild?.id ?: 0)
+                (PaymentsScreen(studentId = selectedChild?.id ?: 0))
             }
 
             composable("settings") {
                 SettingsScreen(
                     user = user,
+                    ttsEnabled = false,
+                    onToggleTts = {},
                     onLogout = onLogout
                 )
             }

@@ -152,4 +152,18 @@ interface EduBridgeApi {
         @Body request: EmptyRequest = EmptyRequest()
     ): Response<ApiResponse<List<TransportRouteDto>>>
 
+    // ============================================================
+    // CONSENT — ConsentController.cs
+    // ============================================================
+    @POST("api/Consent/student")
+    suspend fun getStudentConsents(
+        @Header("Authorization") token: String,
+        @Body request: StudentIdRequest
+    ): Response<ApiResponse<List<ConsentCurrentDto>>>
+
+    @POST("api/Consent/sign")
+    suspend fun signConsent(
+        @Header("Authorization") token: String,
+        @Body request: SignConsentRequest
+    ): Response<ApiResponse<ConsentReceiptDto>>
 }

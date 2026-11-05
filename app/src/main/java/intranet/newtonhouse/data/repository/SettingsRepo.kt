@@ -27,20 +27,9 @@ class SettingsRepo (
     suspend fun get(userId: Int): Settings =
         dao.get(userId)?.toDomain() ?: Settings.default(userId)
 
-    suspend fun update(settings: Settings): Resource<Settings> = try {
-        Log.d(TAG, "Updating settings for userId=${settings.userId}")
-        val dto = api.updateSettings(settings.toDto())
-        val entity = dto.toEntity(settings.userId)
-        dao.upsert(entity)
+    suspend fun update(settings: Settings) {
+        dao.upsert(settings.toEntity())
         prefs.setLanguage(settings.language)
         prefs.setBiometricEnabled(settings.biometricEnabled)
-        Log.d(TAG, "Settings updated")
-        Resource.Success(entity.toDomain())
-    } catch (e: IOException) {
-        Log.e(TAG, "Network failure updating settings", e)
-        Resource.Error("Could not save — check connection", e)
-    } catch (e: Exception) {
-        Log.e(TAG, "Unexpected error updating settings", e)
-        Resource.Error("Failed to save settings", e)
     }
 }
