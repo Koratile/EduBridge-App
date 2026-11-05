@@ -7,7 +7,7 @@ import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.ConsentCurrentDto
 import intranet.newtonhouse.data.remote.dto.SignConsentRequest
 import intranet.newtonhouse.data.remote.dto.StudentIdRequest
-import intranet.newtonhouse.data.session.UserPreferences
+import intranet.newtonhouse.data.UserPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
