@@ -51,6 +51,12 @@ interface EduBridgeApi {
         @Body request: EmptyRequest = EmptyRequest()
     ): Response<ApiResponse<List<EventDto>>>
 
+    @POST("api/Operations/events/create")
+    suspend fun createEvent(
+        @Header("Authorization") token: String,
+        @Body request: CreateEventRequest
+    ): Response<ApiResponse<EventDto>>
+
     // Payments
     @POST("api/Payments/student/invoices")
     suspend fun getStudentInvoices(
