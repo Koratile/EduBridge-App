@@ -29,7 +29,7 @@ fun AzureSettingsView(
             Column(modifier = Modifier.padding(20.dp)) {
                 Text("Account & App Settings", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.onBackground)
                 Spacer(modifier = Modifier.height(8.dp))
-                Text("Signed in as: ${user.fullName} (@${user.username})", fontSize = 13.sp, color = WebSlateIcon)
+                Text("Signed in as: ${user.name} (@${user.username})", fontSize = 13.sp, color = WebSlateIcon)
                 Text("Role: ${user.role}", fontSize = 13.sp, color = WebSlateIcon)
                 Spacer(modifier = Modifier.height(4.dp))
                 Text("Server: Connected to Azure App Service", fontSize = 13.sp, color = WebSlateIcon)
