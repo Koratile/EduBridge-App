@@ -10,7 +10,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
 import intranet.newtonhouse.data.model.*
-import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.ui.theme.*
 
 

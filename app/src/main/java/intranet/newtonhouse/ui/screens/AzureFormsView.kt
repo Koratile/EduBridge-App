@@ -10,6 +10,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import intranet.newtonhouse.data.model.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -18,13 +19,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.datastore.preferences.protobuf.LazyStringArrayList.emptyList
 import intranet.newtonhouse.data.remote.dto.*
-import intranet.newtonhouse.model.SignConsentRequest
-import intranet.newtonhouse.AzureApiClient
 import intranet.newtonhouse.ui.theme.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlin.collections.emptyList
 
 @Composable
 fun AzureFormsView(selectedChild: LinkedChildDto, isAdminMode: Boolean) {

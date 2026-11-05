@@ -16,15 +16,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import intranet.newtonhouse.data.remote.dto.*
 import intranet.newtonhouse.data.model.Role
-import intranet.newtonhouse.model.UserSession
-import intranet.newtonhouse.network.AzureApiClient
+import intranet.newtonhouse.data.model.*
 import intranet.newtonhouse.ui.theme.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 @Composable
-fun AzureNoticesView(session: UserSession) {
+fun AzureNoticesView(user: User) {
     val scope = rememberCoroutineScope()
     var notices by remember { mutableStateOf<List<NoticeDto>>(emptyList()) }
     var title by remember { mutableStateOf("") }
@@ -45,7 +44,7 @@ fun AzureNoticesView(session: UserSession) {
     LaunchedEffect(Unit) { loadNotices() }
 
     LazyColumn(modifier = Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (session.userRole in listOf(Role.ADMIN, Role.TEACHER, Role.HEAD_OF_DEPARTMENT)) {
+        if (user.userRole in listOf(Role.ADMIN, Role.TEACHER, Role.HEAD_OF_DEPARTMENT)) {
             item {
                 Card(colors = CardDefaults.cardColors(containerColor = Color.White), border = BorderStroke(1.dp, WebDivider)) {
                     Column(modifier = Modifier.padding(16.dp)) {
@@ -78,7 +77,7 @@ fun AzureNoticesView(session: UserSession) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
                         Text(n.noticeName, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = WebCharcoalText, modifier = Modifier.weight(1f))
-                        if (session.userRole in listOf(Role.ADMIN, Role.TEACHER)) {
+                        if (user.role in listOf(Role.ADMIN, Role.TEACHER)) {
                             IconButton(onClick = {
                                 scope.launch {
                                     try { withContext(Dispatchers.IO) { AzureApiClient.api.deleteNotice(n.noticeID) } } catch (_: Exception) {}

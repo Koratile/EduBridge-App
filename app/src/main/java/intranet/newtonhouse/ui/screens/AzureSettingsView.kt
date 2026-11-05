@@ -10,12 +10,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import intranet.newtonhouse.model.UserSession
+import intranet.newtonhouse.data.model.*
 import intranet.newtonhouse.ui.theme.*
 
 @Composable
 fun AzureSettingsView(
-    session: UserSession,
+    user: User,
     isDarkTheme: Boolean = false,
     onToggleDarkTheme: () -> Unit = {},
     onLogout: () -> Unit
@@ -29,8 +29,8 @@ fun AzureSettingsView(
             Column(modifier = Modifier.padding(20.dp)) {
                 Text("Account & App Settings", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.onBackground)
                 Spacer(modifier = Modifier.height(8.dp))
-                Text("Signed in as: ${session.fullName} (@${session.username})", fontSize = 13.sp, color = WebSlateIcon)
-                Text("Role: ${session.userRole}", fontSize = 13.sp, color = WebSlateIcon)
+                Text("Signed in as: ${user.fullName} (@${user.username})", fontSize = 13.sp, color = WebSlateIcon)
+                Text("Role: ${user.role}", fontSize = 13.sp, color = WebSlateIcon)
                 Spacer(modifier = Modifier.height(4.dp))
                 Text("Server: Connected to Azure App Service", fontSize = 13.sp, color = WebSlateIcon)
 

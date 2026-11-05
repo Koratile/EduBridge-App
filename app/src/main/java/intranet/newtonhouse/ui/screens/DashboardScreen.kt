@@ -30,10 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import intranet.newtonhouse.data.remote.dto.*
-import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.ui.theme.*
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import intranet.newtonhouse.ui.viewmodel.DashboardViewModel
 
 @Composable

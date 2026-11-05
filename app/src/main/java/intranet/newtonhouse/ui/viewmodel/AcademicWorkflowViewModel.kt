@@ -3,7 +3,6 @@ package intranet.newtonhouse.ui.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import intranet.newtonhouse.data.model.Mark
 import intranet.newtonhouse.data.model.Role
 import intranet.newtonhouse.data.repository.AcademicRepo
 import intranet.newtonhouse.util.Resource
