@@ -13,8 +13,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.nhsentranet.ui.theme.NewtonTealPrimary
-
+import intranet.newtonhouse.ui.theme.NewtonTealPrimary
 @Composable
 fun DemoRow(label: String, user: String, pass: String, onSelect: (String, String) -> Unit) {
     Row(
