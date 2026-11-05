@@ -6,6 +6,8 @@ import intranet.newtonhouse.data.local.dao.MarkDao
 import intranet.newtonhouse.data.local.entity.AttendanceEntity
 import intranet.newtonhouse.data.local.entity.MarkEntity
 import intranet.newtonhouse.data.model.AttendanceStatus
+import intranet.newtonhouse.data.model.Mark
+import intranet.newtonhouse.data.model.Attendance
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.MarkRecordDto
 import intranet.newtonhouse.data.remote.dto.StudentIdRequest
@@ -80,7 +82,7 @@ class AcademicRepo @Inject constructor(
 
     private fun MarkEntity.toDomain() = Mark(
         id = markId.hashCode(),
-        studentId = studentId,
+        studentId = studentId.toString(),
         subject = subjectName,
         score = score.toInt(),
         term = academicPeriod
@@ -99,7 +101,7 @@ class AcademicRepo @Inject constructor(
 
     private fun MarkRecordDto.toDomain() = Mark(
         id = resultID,
-        studentId = 0,
+        studentId = toString(),
         subject = subject,
         score = markObtained.toInt(),
         term = assessmentName
@@ -107,7 +109,7 @@ class AcademicRepo @Inject constructor(
 
     private fun AttendanceEntity.toDomain() = Attendance(
         id = attendanceId,
-        studentId = studentId,
+        studentId = studentId.toString(),
         date = date,
         status = AttendanceStatus.fromString(status.name),
         notes = notes

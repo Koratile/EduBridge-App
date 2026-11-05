@@ -137,6 +137,12 @@ interface EduBridgeApi {
         @Body request: EmptyRequest = EmptyRequest()
     ): Response<ApiResponse<List<TeacherContactDto>>>
 
+    @POST("api/People/assign-class-teacher")
+    suspend fun assignClassTeacher(
+        @Header("Authorization") token: String,
+        @Body request: ClassTeacherAssignmentRequest
+    ): Response<ApiResponse<Unit>>
+
     // ============================================================
     // TRANSPORT — TransportController.cs
     // ============================================================
