@@ -20,7 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import intranet.newtonhouse.model.UserRoles
+import intranet.newtonhouse.data.model.Role
 import intranet.newtonhouse.model.UserSession
 import intranet.newtonhouse.ui.theme.*
 import intranet.newtonhouse.ui.viewmodel.NoticesViewModel
@@ -42,9 +42,9 @@ fun NoticesScreen(
 
     val categories = listOf("All", "Academic", "Urgent", "General")
 
-    val canPublish = session.role == UserRoles.Admin ||
-            session.role == UserRoles.Teacher ||
-            session.role == UserRoles.HeadOfDepartment ||
+    val canPublish = session.role == Role.ADMIN ||
+            session.role == Role.TEACHER ||
+            session.role == Role.HEAD_OF_DEPARTMENT ||
             session.role.contains("Head", ignoreCase = true)
 
     LaunchedEffect(Unit) {
