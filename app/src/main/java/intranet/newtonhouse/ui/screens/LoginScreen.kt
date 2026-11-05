@@ -26,6 +26,7 @@ import intranet.newtonhouse.util.BiometricHelper
 import intranet.newtonhouse.ui.theme.*
 import intranet.newtonhouse.ui.viewmodel.AuthUiState
 import intranet.newtonhouse.ui.viewmodel.AuthViewModel
+import intranet.newtonhouse.data.model.*
 
 @JvmOverloads
 @Composable
