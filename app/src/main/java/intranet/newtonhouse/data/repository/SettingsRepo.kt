@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.*
 import intranet.newtonhouse.data.UserPreferences
 import java.io.IOException
 
-class SettingsRepository (
+class SettingsRepo (
     private val api: EduBridgeApi,
     private val dao: SettingsDao,
     private val prefs: UserPreferences

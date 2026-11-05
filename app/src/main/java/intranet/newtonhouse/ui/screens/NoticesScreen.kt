@@ -20,11 +20,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import intranet.newtonhouse.R
 import intranet.newtonhouse.model.UserRoles
 import intranet.newtonhouse.model.UserSession
 import intranet.newtonhouse.ui.theme.*
-import intranet.newtonhouse.ui.viewmodels.NoticesViewModel
+import intranet.newtonhouse.ui.viewmodel.NoticesViewModel
 
 @Composable
 fun NoticesScreen(

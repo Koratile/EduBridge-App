@@ -10,7 +10,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import intranet.newtonhouse.data.NewtonFirebaseRepository
+import intranet.newtonhouse.data.NewtonFirebaseRepo
 import intranet.newtonhouse.model.IncidentDto
 import intranet.newtonhouse.model.UserSession
 import intranet.newtonhouse.ui.theme.*
@@ -19,7 +19,7 @@ import intranet.newtonhouse.ui.theme.*
 fun WellnessScreen(session: UserSession) {
     var incidents by remember { mutableStateOf<List<IncidentDto>>(emptyList()) }
     LaunchedEffect(Unit) {
-        incidents = NewtonFirebaseRepository.getInstance().getOpenIncidents()
+        incidents = NewtonFirebaseRepo.getInstance().getOpenIncidents()
     }
 
     LazyColumn(

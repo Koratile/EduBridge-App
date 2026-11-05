@@ -51,7 +51,7 @@ fun AssessmentsScreen(session: UserSession, studentId: Int) {
                             return@Button
                         }
                         scope.launch {
-                            val res = NewtonFirebaseRepository.getInstance().uploadMark(studentId, m, isHod)
+                            val res = NewtonFirebaseRepo.getInstance().uploadMark(studentId, m, isHod)
                             feedback = res.getOrElse { it.message }
                             markValue = ""
                         }

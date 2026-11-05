@@ -2,7 +2,6 @@ package intranet.newtonhouse.ui.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.UploadFile
 import androidx.compose.material3.*
@@ -13,9 +12,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import intranet.newtonhouse.R
 import intranet.newtonhouse.ui.theme.*
-import intranet.newtonhouse.ui.viewmodels.InvoicesViewModel
+import intranet.newtonhouse.ui.viewmodel.InvoicesViewModel
 
 @Composable
 fun InvoicesScreen(

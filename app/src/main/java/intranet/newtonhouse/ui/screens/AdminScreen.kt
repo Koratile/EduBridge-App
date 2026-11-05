@@ -71,7 +71,7 @@ fun AdminScreen() {
                     onClick = {
                         if (teacherName.isNotBlank()) {
                             scope.launch {
-                                val res = NewtonFirebaseRepository.getInstance().assignClassTeacher(teacherGrade, teacherName)
+                                val res = NewtonFirebaseRepo.getInstance().assignClassTeacher(teacherGrade, teacherName)
                                 teacherMsg = res.getOrElse { it.message }
                                 teacherName = ""
                             }

@@ -1,29 +1,42 @@
 package intranet.newtonhouse.data
 
 import android.content.Context
-import android.content.SharedPreferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class UserPreferences(context: Context) {
-    private val prefs: SharedPreferences =
-        context.getSharedPreferences("newtonhouse_prefs", Context.MODE_PRIVATE)
+private val Context.dataStore by preferencesDataStore("user_prefs")
 
-    fun saveAccessToken(token: String) {
-        prefs.edit().putString("access_token", token).apply()
+@Singleton
+class UserPreferences @Inject constructor(
+    @ApplicationContext private val context: Context
+) {
+    private val TOKEN = stringPreferencesKey("access_token")
+    private val LANG = stringPreferencesKey("language")
+    private val BIOMETRIC = booleanPreferencesKey("biometric_enabled")
+
+    suspend fun saveAccessToken(token: String) {
+        context.dataStore.edit { it[TOKEN] = token }
     }
 
-    fun getAccessToken(): String? {
-        return prefs.getString("access_token", null)
+    suspend fun getAccessToken(): String? =
+        context.dataStore.data.map { it[TOKEN] }.first()
+
+    suspend fun setLanguage(lang: String) {
+        context.dataStore.edit { it[LANG] = lang }
     }
 
-    fun clear() {
-        prefs.edit().clear().apply()
+    suspend fun setBiometricEnabled(enabled: Boolean) {
+        context.dataStore.edit { it[BIOMETRIC] = enabled }
     }
 
-    fun saveRefreshToken(token: String) { /* prefs.edit().putString("refresh_token", token).apply() */ }
-    fun getRefreshToken(): String? { return null } // Or actual implementation
-    fun clearSession() { /* prefs.edit().clear().apply() */ }
-    fun setLanguage(lang: String) { /* ... */ }
-    fun setBiometricEnabled(enabled: Boolean) { /* ... */ }
-    fun setLastSyncAt(time: String) { /* ... */ }
-    val lastSyncFlow: Flow<String?> // You can return an empty flow for now
+    suspend fun clearSession() {
+        context.dataStore.edit { it.remove(TOKEN) }
+    }
 }
