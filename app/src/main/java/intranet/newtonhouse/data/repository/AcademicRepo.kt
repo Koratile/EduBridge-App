@@ -24,10 +24,10 @@ class AcademicRepo @Inject constructor(
 ) {
     private companion object { const val TAG = "AcademicRepo" }
 
-    fun observeMarks(studentId: String): Flow<List<Mark>> =
+    fun observeMarks(studentId: Int): Flow<List<Mark>> =
         markDao.observeByStudent(studentId).map { list -> list.map { it.toDomain() } }
 
-    suspend fun refreshMarks(studentId: String): Resource<List<Mark>> {
+    suspend fun refreshMarks(studentId: Int): Resource<List<Mark>> {
         val token = prefs.getAccessToken() ?: return Resource.Error("Not logged in")
         return try {
             val response = api.getStudentMarks(token, StudentIdRequest(studentId.toIntOrNull() ?: 0))
@@ -45,7 +45,7 @@ class AcademicRepo @Inject constructor(
         }
     }
 
-    fun observeAttendance(studentId: String): Flow<List<Attendance>> =
+    fun observeAttendance(studentId: Int): Flow<List<Attendance>> =
         attendanceDao.observeByStudent(studentId).map { list -> list.map { it.toDomain() } }
 
     suspend fun refreshAttendance(studentId: String): Resource<List<Attendance>> {
@@ -65,7 +65,7 @@ class AcademicRepo @Inject constructor(
         term = academicPeriod
     )
 
-    private fun intranet.newtonhouse.data.remote.dto.MarkRecordDto.toEntity(studentId: String) = MarkEntity(
+    private fun intranet.newtonhouse.data.remote.dto.MarkRecordDto.toEntity(studentId: Int) = MarkEntity(
         markId = resultID,
         studentId = studentId,
         subjectId = "subj-${subject.lowercase().replace(" ", "-")}",
@@ -76,7 +76,7 @@ class AcademicRepo @Inject constructor(
         updatedAt = Instant.now()
     )
 
-    private fun intranet.newtonhouse.data.remote.dto.MarkRecordDto.toDomain(studentId: String) = Mark(
+    private fun intranet.newtonhouse.data.remote.dto.MarkRecordDto.toDomain(studentId: Int) = Mark(
         id = resultID,
         studentId = studentId,
         subject = subject,

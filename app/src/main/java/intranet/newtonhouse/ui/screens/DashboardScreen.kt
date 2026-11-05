@@ -34,49 +34,26 @@ import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.network.AzureApiClient
 import intranet.newtonhouse.ui.screens.mainSidebarItems
 import intranet.newtonhouse.ui.theme.*
-import intranet.newtonhouse.ui.viewmodel.DashboardViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import intranet.newtonhouse.ui.viewmodel.DashboardViewModel
 
 @Composable
-fun AzureDashboardView(
+fun DashboardScreen(
     user: User,
-    selectedChild: LinkedChildDto,
-    onSelectChild: (LinkedChildDto) -> Unit,
-    onNavigate: (String) -> Unit
+    onNavigate: (String) -> Unit,
+    viewModel: DashboardViewModel = hiltViewModel()
 ) {
-    var stats by remember { mutableStateOf<DashboardStatsDto?>(null) }
-    var isLoading by remember { mutableStateOf(true) }
+    val state by viewModel.state.collectAsState()
 
-    LaunchedEffect(user.id, selectedChild.studentId) {
-        isLoading = true
-        try {
-            val res = withContext(Dispatchers.IO) { AzureApiClient.api.getDashboardStats() }
-            if (res.isSuccessful && res.body()?.data != null) {
-                stats = res.body()!!.data
-            }
-        } catch (_: Exception) {}
-        if (stats == null) {
-            stats = DashboardStatsDto(
-                fullName = session.fullName,
-                userRole = session.userRole,
-                totalUsers = 48, students = 30, parents = 25, pendingApprovals = 3,
-                attendanceRate = 96.4, classesToday = 5, pendingMarking = 3,
-                upcomingAssessments = listOf(UpcomingAssessmentDto("Mathematics Test 1", "Mathematics", "2026-11-10")),
-                timetable = listOf(
-                    DashboardTimetableDto("08:00 - 08:50", "Mathematics", "Jane Smith"),
-                    DashboardTimetableDto("09:00 - 09:50", "Physical Sciences", "Dr. Adams")
-                )
-            )
-        }
-        isLoading = false
+    LaunchedEffect(user.id) {
+        viewModel.loadDashboard(user.id)
     }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // --- 1. WELCOME BANNER & CHILD SELECTOR ---
         item {
             Card(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -91,53 +68,51 @@ fun AzureDashboardView(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                "Welcome back, ${session.fullName}",
+                                "Welcome back, ${user.name}",
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Spacer(modifier = Modifier.height(2.dp))
-                            Text("Role: ${session.userRole}", fontSize = 12.sp, color = WebTealBrand, fontWeight = FontWeight.Medium)
-                        }
-
-                        if (session.linkedChildren.isNotEmpty()) {
-                            Surface(
-                                color = WebActiveItemBg,
-                                shape = RoundedCornerShape(20.dp),
-                                border = BorderStroke(1.dp, WebTealBrand)
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Icon(Icons.Outlined.School, contentDescription = null, tint = WebTealBrand, modifier = Modifier.size(16.dp))
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text(
-                                        selectedChild.fullName,
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = WebTealBrand
-                                    )
-                                }
-                            }
+                            Text(
+                                "Role: ${user.role.name}",
+                                fontSize = 12.sp,
+                                color = WebTealBrand,
+                                fontWeight = FontWeight.Medium
+                            )
                         }
                     }
                 }
             }
         }
 
-        if (isLoading) {
-            item { LinearProgressIndicator(color = WebTealBrand, modifier = Modifier.fillMaxWidth()) }
+        if (state.isLoading) {
+            item {
+                LinearProgressIndicator(color = WebTealBrand, modifier = Modifier.fillMaxWidth())
+            }
         }
 
-        // --- 2. KPI METRICS CARDS GRID ---
+        if (state.error != null) {
+            item {
+                Card(colors = CardDefaults.cardColors(containerColor = NewtonRed.copy(alpha = 0.1f))) {
+                    Text(
+                        text = state.error!!,
+                        color = NewtonRed,
+                        modifier = Modifier.padding(12.dp),
+                        fontSize = 13.sp
+                    )
+                }
+            }
+        }
+
+        // --- 2. KPI METRICS ---
         item {
-            val s = stats
+            val s = state.stats
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                     MetricKpiCard(
                         title = "Attendance Rate",
-                        value = "${s?.attendanceRate ?: 96.4}%",
+                        value = "${s?.attendanceRate ?: 0.0}%",
                         subtitle = "Target: 90.0%",
                         badgeText = "Excellent",
                         badgeColor = NewtonGreen,
@@ -146,8 +121,8 @@ fun AzureDashboardView(
                     )
                     MetricKpiCard(
                         title = "Academic Average",
-                        value = "81.5%",
-                        subtitle = "Term 1 Aggregate",
+                        value = "${s?.overallAverage ?: 0.0}%",
+                        subtitle = "This Term",
                         badgeText = "+3.2%",
                         badgeColor = WebTealBrand,
                         icon = Icons.AutoMirrored.Outlined.TrendingUp,
@@ -157,7 +132,7 @@ fun AzureDashboardView(
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                     MetricKpiCard(
                         title = "Total Students",
-                        value = "${s?.students ?: 42}",
+                        value = "${s?.students ?: 0}",
                         subtitle = "Enrolled Pupil Roster",
                         badgeText = "Active",
                         badgeColor = WebTealBrand,
@@ -166,7 +141,7 @@ fun AzureDashboardView(
                     )
                     MetricKpiCard(
                         title = "Pending Consents",
-                        value = "2 Forms",
+                        value = "${s?.pendingConsents ?: 0} Forms",
                         subtitle = "Action Required",
                         badgeText = "Pending",
                         badgeColor = NewtonAmber,
@@ -178,7 +153,7 @@ fun AzureDashboardView(
             }
         }
 
-        // --- 3. GRAPH 1: WEEKLY ATTENDANCE TREND (CANVAS BAR CHART) ---
+        // --- 3. WEEKLY ATTENDANCE BAR CHART (kept UI, fed by state.weeklyAttendance) ---
         item {
             Card(
                 colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -196,14 +171,14 @@ fun AzureDashboardView(
                             Text("Mon – Fri Attendance Percentages", fontSize = 12.sp, color = WebSlateIcon)
                         }
                         Surface(color = WebActiveItemBg, shape = RoundedCornerShape(8.dp)) {
-                            Text("Avg 97%", color = WebTealBrand, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp))
+                            Text("Avg ${state.weeklyAttendance.map { it.second }.average().toInt()}%", color = WebTealBrand, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp))
                         }
                     }
-
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    // Canvas Bar Chart
-                    val dayData = listOf("Mon" to 0.98f, "Tue" to 0.95f, "Wed" to 1.0f, "Thu" to 0.94f, "Fri" to 0.97f)
+                    val dayData = state.weeklyAttendance.ifEmpty {
+                        listOf("Mon" to 0f, "Tue" to 0f, "Wed" to 0f, "Thu" to 0f, "Fri" to 0f)
+                    }
                     val barColor = WebTealBrand
 
                     Box(modifier = Modifier.fillMaxWidth().height(160.dp)) {
@@ -214,42 +189,33 @@ fun AzureDashboardView(
                             val topPadding = 20.dp.toPx()
                             val chartHeight = canvasHeight - bottomLabelSpace - topPadding
 
-                            // Target 90% Line
                             val targetY = topPadding + chartHeight * (1f - 0.90f)
-                            drawLine(
-                                color = Color.LightGray,
-                                start = Offset(0f, targetY),
-                                end = Offset(canvasWidth, targetY),
-                                strokeWidth = 2f
-                            )
+                            drawLine(color = Color.LightGray, start = Offset(0f, targetY), end = Offset(canvasWidth, targetY), strokeWidth = 2f)
 
-                            // Bars
                             val barWidth = 28.dp.toPx()
                             val numBars = dayData.size
                             val spacing = (canvasWidth - (barWidth * numBars)) / (numBars + 1)
 
                             dayData.forEachIndexed { index, pair ->
                                 val x = spacing + index * (barWidth + spacing)
-                                val barHeight = chartHeight * pair.second
+                                val barHeight = chartHeight * (pair.second / 100f)
                                 val y = topPadding + (chartHeight - barHeight)
-
                                 drawRoundRect(
                                     color = barColor,
                                     topLeft = Offset(x, y),
-                                    size = Size(barWidth, barHeight),
+                                    size = Size(barWidth, barHeight.coerceAtLeast(0f)),
                                     cornerRadius = CornerRadius(8f, 8f)
                                 )
                             }
                         }
 
-                        // Labels overlay below chart
                         Row(
                             modifier = Modifier.fillMaxWidth().align(Alignment.BottomCenter),
                             horizontalArrangement = Arrangement.SpaceAround
                         ) {
                             dayData.forEach { pair ->
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Text("${(pair.second * 100).toInt()}%", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = WebTealBrand)
+                                    Text("${pair.second.toInt()}%", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = WebTealBrand)
                                     Text(pair.first, fontSize = 11.sp, color = WebSlateIcon)
                                 }
                             }
@@ -259,7 +225,7 @@ fun AzureDashboardView(
             }
         }
 
-        // --- 4. GRAPH 2: ACADEMIC PERFORMANCE LINE GRAPH (CANVAS) ---
+        // --- 4. TERM PROGRESSION LINE CHART ---
         item {
             Card(
                 colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -276,12 +242,13 @@ fun AzureDashboardView(
                             Text("Term Mark Progression", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = WebCharcoalText)
                             Text("Overall Average per Term", fontSize = 12.sp, color = WebSlateIcon)
                         }
-                        Text("Current: 81.5%", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = WebTealBrand)
+                        Text("Current: ${state.currentTermAverage}%", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = WebTealBrand)
                     }
-
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    val termPoints = listOf("Term 1" to 76f, "Term 2" to 78.5f, "Term 3" to 80f, "Term 4" to 81.5f)
+                    val termPoints = state.termProgression.ifEmpty {
+                        listOf("Term 1" to 0f, "Term 2" to 0f, "Term 3" to 0f, "Term 4" to 0f)
+                    }
 
                     Box(modifier = Modifier.fillMaxWidth().height(150.dp)) {
                         Canvas(modifier = Modifier.fillMaxSize()) {
@@ -290,57 +257,46 @@ fun AzureDashboardView(
                             val padX = 30.dp.toPx()
                             val usableWidth = w - (padX * 2)
 
-                            val minVal = 60f
+                            val minVal = 0f
                             val maxVal = 100f
 
                             val points = termPoints.mapIndexed { i, pair ->
-                                val x = padX + i * (usableWidth / (termPoints.size - 1))
+                                val x = if (termPoints.size > 1) padX + i * (usableWidth / (termPoints.size - 1)) else padX
                                 val y = h - ((pair.second - minVal) / (maxVal - minVal)) * h
                                 Offset(x, y)
                             }
 
-                            // Draw gradient background path
-                            val fillPath = Path().apply {
-                                moveTo(points.first().x, h)
-                                points.forEach { lineTo(it.x, it.y) }
-                                lineTo(points.last().x, h)
-                                close()
-                            }
-
-                            drawPath(
-                                path = fillPath,
-                                brush = Brush.verticalGradient(
+                            if (points.size >= 2) {
+                                val fillPath = Path().apply {
+                                    moveTo(points.first().x, h)
+                                    points.forEach { lineTo(it.x, it.y) }
+                                    lineTo(points.last().x, h)
+                                    close()
+                                }
+                                drawPath(path = fillPath, brush = Brush.verticalGradient(
                                     colors = listOf(WebTealBrand.copy(alpha = 0.25f), Color.Transparent)
-                                )
-                            )
+                                ))
 
-                            // Draw line path
-                            val strokePath = Path().apply {
-                                moveTo(points.first().x, points.first().y)
-                                points.forEach { lineTo(it.x, it.y) }
+                                val strokePath = Path().apply {
+                                    moveTo(points.first().x, points.first().y)
+                                    points.forEach { lineTo(it.x, it.y) }
+                                }
+                                drawPath(path = strokePath, color = WebTealBrand, style = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round))
                             }
 
-                            drawPath(
-                                path = strokePath,
-                                color = WebTealBrand,
-                                style = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round)
-                            )
-
-                            // Draw data dots
                             points.forEach { pt ->
                                 drawCircle(color = Color.White, radius = 6.dp.toPx(), center = pt)
                                 drawCircle(color = WebTealBrand, radius = 4.dp.toPx(), center = pt)
                             }
                         }
 
-                        // Labels below line graph
                         Row(
                             modifier = Modifier.fillMaxWidth().align(Alignment.BottomCenter),
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             termPoints.forEach { pair ->
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Text("${pair.second}%", fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, color = WebTealBrand)
+                                    Text("${pair.second.toInt()}%", fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, color = WebTealBrand)
                                     Text(pair.first, fontSize = 11.sp, color = WebSlateIcon)
                                 }
                             }
@@ -361,35 +317,34 @@ fun AzureDashboardView(
                     Text("Subject Performance Overview", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = WebCharcoalText)
                     Spacer(modifier = Modifier.height(14.dp))
 
-                    val subjects = listOf(
-                        Triple("Mathematics", "85%", WebTealBrand),
-                        Triple("Physical Sciences", "78%", Color(0xFF2563EB)),
-                        Triple("English Home Lang", "88%", NewtonGreen),
-                        Triple("Life Sciences", "82%", NewtonAmber)
-                    )
-
-                    subjects.forEach { (sub, mark, col) ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Box(modifier = Modifier.size(10.dp).clip(CircleShape).background(col))
-                                Spacer(modifier = Modifier.width(10.dp))
-                                Text(sub, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = WebCharcoalText)
+                    if (state.subjectBreakdown.isEmpty()) {
+                        Text("No subject data yet", fontSize = 13.sp, color = WebSlateIcon, modifier = Modifier.padding(vertical = 8.dp))
+                    } else {
+                        val colors = listOf(WebTealBrand, Color(0xFF2563EB), NewtonGreen, NewtonAmber)
+                        state.subjectBreakdown.forEachIndexed { index, (subject, mark) ->
+                            val col = colors[index % colors.size]
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Box(modifier = Modifier.size(10.dp).clip(CircleShape).background(col))
+                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Text(subject, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = WebCharcoalText)
+                                }
+                                Surface(color = col.copy(alpha = 0.12f), shape = RoundedCornerShape(6.dp)) {
+                                    Text("${mark.toInt()}%", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = col, modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp))
+                                }
                             }
-                            Surface(color = col.copy(alpha = 0.12f), shape = RoundedCornerShape(6.dp)) {
-                                Text(mark, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = col, modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp))
-                            }
+                            HorizontalDivider(color = WebDivider.copy(alpha = 0.5f))
                         }
-                        HorizontalDivider(color = WebDivider.copy(alpha = 0.5f))
                     }
                 }
             }
         }
 
-        // --- 6. UPCOMING ASSESSMENTS & SCHEDULE ---
+        // --- 6. UPCOMING ASSESSMENTS ---
         item {
             Card(
                 colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -407,35 +362,33 @@ fun AzureDashboardView(
                             Text("View All", color = WebTealBrand, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                         }
                     }
-
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    val upcoming = listOf(
-                        Triple("Mathematics Term Test", "10 Nov 2026", "100 Marks"),
-                        Triple("Physical Sciences Practical", "14 Nov 2026", "50 Marks")
-                    )
-
-                    upcoming.forEach { (test, date, marks) ->
-                        Card(
-                            colors = CardDefaults.cardColors(containerColor = WebPageBg),
-                            border = BorderStroke(1.dp, WebDivider),
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(12.dp).fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
+                    if (state.upcomingAssessments.isEmpty()) {
+                        Text("No upcoming assessments", fontSize = 13.sp, color = WebSlateIcon, modifier = Modifier.padding(vertical = 8.dp))
+                    } else {
+                        state.upcomingAssessments.forEach { (title, date, marks) ->
+                            Card(
+                                colors = CardDefaults.cardColors(containerColor = WebPageBg),
+                                border = BorderStroke(1.dp, WebDivider),
+                                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
                             ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(Icons.Outlined.Event, contentDescription = null, tint = WebTealBrand, modifier = Modifier.size(20.dp))
-                                    Spacer(modifier = Modifier.width(10.dp))
-                                    Column {
-                                        Text(test, fontWeight = FontWeight.Bold, fontSize = 13.sp, color = WebCharcoalText)
-                                        Text("Due: $date", fontSize = 11.sp, color = WebSlateIcon)
+                                Row(
+                                    modifier = Modifier.padding(12.dp).fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(Icons.Outlined.Event, contentDescription = null, tint = WebTealBrand, modifier = Modifier.size(20.dp))
+                                        Spacer(modifier = Modifier.width(10.dp))
+                                        Column {
+                                            Text(title, fontWeight = FontWeight.Bold, fontSize = 13.sp, color = WebCharcoalText)
+                                            Text("Due: $date", fontSize = 11.sp, color = WebSlateIcon)
+                                        }
                                     }
-                                }
-                                Surface(color = WebActiveItemBg, shape = RoundedCornerShape(6.dp)) {
-                                    Text(marks, color = WebTealBrand, fontWeight = FontWeight.Bold, fontSize = 11.sp, modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp))
+                                    Surface(color = WebActiveItemBg, shape = RoundedCornerShape(6.dp)) {
+                                        Text(marks, color = WebTealBrand, fontWeight = FontWeight.Bold, fontSize = 11.sp, modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp))
+                                    }
                                 }
                             }
                         }
@@ -444,24 +397,28 @@ fun AzureDashboardView(
             }
         }
 
-        // --- 7. QUICK NAVIGATION TILES ---
-        item {
-            Text("Quick Navigation", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = WebCharcoalText)
-        }
-
-        val quickLinks = mainSidebarItems.filter { it.roles.contains(session.userRole) && it.route != "/Dashboard" }
-        items(quickLinks) { item ->
-            Card(
-                colors = CardDefaults.cardColors(containerColor = Color.White),
-                border = BorderStroke(1.dp, WebDivider),
-                modifier = Modifier.fillMaxWidth().clickable { onNavigate(item.route) }
-            ) {
-                Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Box(modifier = Modifier.size(40.dp).clip(RoundedCornerShape(8.dp)).background(WebActiveItemBg), contentAlignment = Alignment.Center) {
-                        Icon(item.icon, contentDescription = null, tint = WebTealBrand)
+        // --- 7. QUICK NAVIGATION TILES (static list per role) ---
+        val quickLinks = viewModel.quickLinksForRole(user.role.name)
+        if (quickLinks.isNotEmpty()) {
+            item {
+                Text("Quick Navigation", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = WebCharcoalText)
+            }
+            items(quickLinks) { link ->
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = Color.White),
+                    border = BorderStroke(1.dp, WebDivider),
+                    modifier = Modifier.fillMaxWidth().clickable { onNavigate(link.route) }
+                ) {
+                    Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            modifier = Modifier.size(40.dp).clip(RoundedCornerShape(8.dp)).background(WebActiveItemBg),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(link.icon, contentDescription = null, tint = WebTealBrand)
+                        }
+                        Spacer(modifier = Modifier.width(14.dp))
+                        Text(link.label, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = WebCharcoalText)
                     }
-                    Spacer(modifier = Modifier.width(14.dp))
-                    Text(item.label, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = WebCharcoalText)
                 }
             }
         }
