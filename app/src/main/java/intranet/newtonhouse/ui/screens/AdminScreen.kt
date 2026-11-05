@@ -12,7 +12,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import intranet.newtonhouse.R
-import intranet.newtonhouse.data.NewtonFirebaseRepo
 import intranet.newtonhouse.ui.theme.*
 import kotlinx.coroutines.launch
 

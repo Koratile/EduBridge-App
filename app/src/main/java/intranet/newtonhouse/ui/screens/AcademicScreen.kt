@@ -11,7 +11,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import intranet.newtonhouse.model.UserRoles
+import intranet.newtonhouse.data.model.Role
 import intranet.newtonhouse.model.UserSession
 import intranet.newtonhouse.ui.theme.*
 import intranet.newtonhouse.ui.viewmodel.AcademicViewModel
@@ -22,7 +22,7 @@ fun AcademicScreen(
     studentId: Int,
     academicViewModel: AcademicViewModel
 ) {
-    if (session.role == UserRoles.Teacher || session.role == UserRoles.HeadOfDepartment) {
+    if (session.role == Role.TEACHER || session.role == Role.HEAD_OF_DEPARTMENT) {
         TeacherAcademicView(session)
     } else {
         StudentAcademicView(session = session, studentId = studentId, academicViewModel = academicViewModel)
@@ -60,7 +60,7 @@ fun StudentAcademicView(
     val subjectSelection = remember { mutableStateListOf("Mathematics", "Physical Sciences", "Information Technology") }
 
     LaunchedEffect(studentId, session.role) {
-        val isParentOrStudent = session.role == UserRoles.Parent || session.role == UserRoles.Student
+        val isParentOrStudent = session.role == Role.PARENT || session.role == Role.STUDENT
         academicViewModel.loadMarks(studentId, isParentOrStudent)
     }
 
@@ -116,7 +116,7 @@ fun StudentAcademicView(
                                     Text("• $subj (Core / Elective)", fontSize = 13.sp, color = NewtonTextDark, modifier = Modifier.padding(vertical = 2.dp))
                                 }
                                 Spacer(modifier = Modifier.height(12.dp))
-                                if (session.role == UserRoles.Parent) {
+                                if (session.role == Role.PARENT) {
                                     Button(onClick = {}, colors = ButtonDefaults.buttonColors(containerColor = NewtonNavy)) {
                                         Text("Modify Child Subject Selections")
                                     }
