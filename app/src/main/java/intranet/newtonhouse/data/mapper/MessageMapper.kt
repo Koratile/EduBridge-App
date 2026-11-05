@@ -1,6 +1,7 @@
 package intranet.newtonhouse.data.mapper
 
 import intranet.newtonhouse.data.local.entity.MessageEntity
+import intranet.newtonhouse.data.model.Message
 import intranet.newtonhouse.data.remote.dto.MessageDto
 import java.time.Instant
 

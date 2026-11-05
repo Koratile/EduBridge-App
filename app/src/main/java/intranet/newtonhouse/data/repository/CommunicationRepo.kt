@@ -8,6 +8,7 @@ import intranet.newtonhouse.data.remote.dto.CreateNoticeRequest
 import intranet.newtonhouse.data.remote.dto.EmptyRequest
 import intranet.newtonhouse.data.UserPreferences
 import intranet.newtonhouse.data.model.Notice
+import intranet.newtonhouse.data.model.NoticePriority
 import intranet.newtonhouse.data.remote.dto.NoticeDto
 import intranet.newtonhouse.util.Resource
 import kotlinx.coroutines.flow.Flow
@@ -85,7 +86,8 @@ class CommunicationRepo @Inject constructor(
         title = noticeName,
         body = description ?: "",
         audienceRole = noticeType,
-        gradeId = gradeID,
+        gradeId = gradeID.toString(),
+        priority = NoticePriority.fromString(noticeType),
         publishedAt = runCatching { Instant.parse(datePosted) }.getOrDefault(Instant.now()),
         expiresAt = null,
         isRead = false
@@ -96,7 +98,7 @@ class CommunicationRepo @Inject constructor(
         title = noticeName,
         body = description ?: "",
         audienceRole = noticeType,
-        gradeId = gradeID,
+        gradeId = gradeID.toString(),
         publishedAt = runCatching { Instant.parse(datePosted) }.getOrDefault(Instant.now()),
         expiresAt = null,
         isRead = false

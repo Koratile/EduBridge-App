@@ -37,9 +37,6 @@ interface AttendanceDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAll(attendance: List<AttendanceEntity>)
-
-    @Query("DELETE FROM attendance WHERE studentId = :studentId")
-    suspend fun clearForStudent(studentId: Int)
 }
 
 @Dao
