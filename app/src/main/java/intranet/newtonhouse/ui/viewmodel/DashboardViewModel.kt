@@ -1,6 +1,5 @@
 package intranet.newtonhouse.ui.viewmodel
 
-import androidx.datastore.preferences.protobuf.LazyStringArrayList.emptyList
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -68,7 +67,8 @@ class DashboardViewModel @Inject constructor(
 
                 // 3. Load notices
                 val noticesResult = communicationRepository.refreshNotices()
-                val notices = if (noticesResult is Resource.Success) noticesResult.data else emptyList()
+                val notices: List<Notice> =
+                    if (noticesResult is Resource.Success) noticesResult.data else emptyList()
 
                 // 4. Compute stats
                 val overallAverage = if (marks.isNotEmpty()) marks.map { it.score }.average() else 0.0
