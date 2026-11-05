@@ -9,7 +9,7 @@ import java.time.LocalTime
  * One scheduled class period within a timetable.
  */
 data class ClassPeriod(
-    val id: String,
+    val id: Int,
     val subjectName: String,
     val teacherName: String,
     val location: String? = null,

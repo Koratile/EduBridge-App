@@ -7,7 +7,7 @@ import intranet.newtonhouse.data.model.Role
 import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.LoginRequest
-import intranet.newtonhouse.data.session.UserPreferences
+import intranet.newtonhouse.data.UserPreferences
 import intranet.newtonhouse.util.Resource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map

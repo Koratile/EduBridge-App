@@ -1,20 +1,21 @@
 package intranet.newtonhouse.data.local.dao
 
-import androidx.room3.Dao
-import androidx.room3.Insert
-import androidx.room3.OnConflictStrategy
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import androidx.room.Transaction
 import intranet.newtonhouse.data.local.entity.*
-import kotlinx.coroutines.flow.Flow
 import intranet.newtonhouse.data.model.SyncStatus
-import retrofit2.http.Query
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface MarkDao {
     @Query("SELECT * FROM marks WHERE studentId = :studentId")
-    fun observeByStudent(studentId: String): Flow<List<MarkEntity>>
+    fun observeByStudent(studentId: Int): Flow<List<MarkEntity>>
 
     @Query("DELETE FROM marks WHERE studentId = :studentId")
-    suspend fun clearForStudent(studentId: String)
+    suspend fun clearForStudent(studentId: Int)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAll(marks: List<MarkEntity>)
@@ -23,10 +24,10 @@ interface MarkDao {
 @Dao
 interface AttendanceDao {
     @Query("SELECT * FROM attendance WHERE studentId = :studentId ORDER BY date DESC")
-    fun observeByStudent(studentId: String): Flow<List<AttendanceEntity>>
+    fun observeByStudent(studentId: Int): Flow<List<AttendanceEntity>>
 
     @Query("SELECT * FROM attendance WHERE studentId = :studentId AND date BETWEEN :from AND :to")
-    fun observeByRange(studentId: String, from: String, to: String): Flow<List<AttendanceEntity>>
+    fun observeByRange(studentId: Int, from: Int, to: Int): Flow<List<AttendanceEntity>>
 
     @Query("DELETE FROM attendance WHERE studentId = :studentId")
     suspend fun clearForStudent(studentId: String)
@@ -38,10 +39,10 @@ interface AttendanceDao {
 @Dao
 interface TimetableDao {
     @Query("SELECT * FROM timetables WHERE studentId = :studentId LIMIT 1")
-    fun observeTimetable(studentId: String): Flow<TimetableEntity?>
+    fun observeTimetable(studentId: Int): Flow<TimetableEntity?>
 
     @Query("SELECT * FROM class_periods WHERE timetableId = :timetableId")
-    fun observePeriods(timetableId: String): Flow<List<ClassPeriodEntity>>
+    fun observePeriods(timetableId: Int): Flow<List<ClassPeriodEntity>>
 
     @Transaction
     suspend fun replaceTimetable(timetable: TimetableEntity, periods: List<ClassPeriodEntity>) {
@@ -73,7 +74,7 @@ interface NoticeDao {
     suspend fun upsertAll(notices: List<NoticeEntity>)
 
     @Query("UPDATE notices SET isRead = 1 WHERE noticeId = :noticeId")
-    suspend fun markRead(noticeId: String)
+    suspend fun markRead(noticeId: Int)
 }
 
 @Dao
@@ -91,7 +92,7 @@ interface MessageDao {
     suspend fun upsertAll(messages: List<MessageEntity>)
 
     @Query("UPDATE messages SET readAt = :readAt WHERE messageId = :messageId")
-    suspend fun markRead(messageId: String, readAt: String)
+    suspend fun markRead(messageId: Int, readAt: String)
 }
 
 @Dao
@@ -103,7 +104,7 @@ interface StudentDao {
     fun observeById(studentId: String): Flow<StudentEntity?>
 
     @Query("SELECT * FROM students WHERE studentId = :studentId LIMIT 1")
-    suspend fun getById(studentId: String): StudentEntity?
+    suspend fun getById(studentId: Int): StudentEntity?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAll(students: List<StudentEntity>)
@@ -115,7 +116,7 @@ interface SettingsDao {
     fun observe(userId: String): Flow<SettingsEntity?>
 
     @Query("SELECT * FROM settings WHERE userId = :userId")
-    suspend fun get(userId: String): SettingsEntity?
+    suspend fun get(userId: Int): SettingsEntity?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(settings: SettingsEntity)
@@ -136,10 +137,10 @@ interface SyncOperationDao {
     suspend fun upsert(operation: SyncOperationEntity)
 
     @Query("UPDATE sync_operations SET syncStatus = :success WHERE operationId IN (:ids)")
-    suspend fun markSucceeded(ids: List<String>, success: SyncStatus = SyncStatus.SUCCESS)
+    suspend fun markSucceeded(ids: List<Int>, success: SyncStatus = SyncStatus.SUCCESS)
 
     @Query("UPDATE sync_operations SET syncStatus = :failed WHERE operationId IN (:ids)")
-    suspend fun markFailed(ids: List<String>, failed: SyncStatus = SyncStatus.FAILED)
+    suspend fun markFailed(ids: List<Int>, failed: SyncStatus = SyncStatus.FAILED)
 
     @Query("DELETE FROM sync_operations WHERE syncStatus = :success")
     suspend fun clearSucceeded(success: SyncStatus = SyncStatus.SUCCESS)

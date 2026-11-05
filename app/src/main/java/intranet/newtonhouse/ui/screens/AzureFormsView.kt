@@ -1,5 +1,6 @@
 package intranet.newtonhouse.ui.screens
 
+import android.widget.Button
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -17,11 +18,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import intranet.newtonhouse.data.remote.dto.*
 import intranet.newtonhouse.model.SignConsentRequest
-import intranet.newtonhouse.network.AzureApiClient
+import intranet.newtonhouse.AzureApiClient
 import intranet.newtonhouse.ui.theme.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlin.collections.emptyList
 
 @Composable
 fun AzureFormsView(selectedChild: LinkedChildDto, isAdminMode: Boolean) {
@@ -176,22 +178,31 @@ fun AzureFormsView(selectedChild: LinkedChildDto, isAdminMode: Boolean) {
                 }
                 Button(
                     onClick = {
-                        val missingRequired = activeForm!!.fields.any { it.isRequired && (formInputs[it.fieldName].isNullOrBlank() || formInputs[it.fieldName] == "false") }
+                        val missingRequired =
+                            activeForm!!.fields.any { it.isRequired && (formInputs[it.fieldName].isNullOrBlank() || formInputs[it.fieldName] == "false") }
                         if (missingRequired) {
                             statusMsg = "Please complete all required fields."
                         } else {
-                            val notesPayload = formInputs.map { "${it.key}=${it.value}" }.joinToString("; ")
+                            val notesPayload =
+                                formInputs.map { "${it.key}=${it.value}" }.joinToString("; ")
                             scope.launch {
                                 try {
                                     val res = withContext(Dispatchers.IO) {
-                                        AzureApiClient.api.signConsent(SignConsentRequest(selectedChild.studentId, currentFormId, notesPayload))
+                                        AzureApiClient.api.signConsent(
+                                            SignConsentRequest(
+                                                selectedChild.studentId,
+                                                currentFormId,
+                                                notesPayload
+                                            )
+                                        )
                                     }
                                     if (res.isSuccessful) {
                                         statusMsg = "Form successfully signed and submitted."
                                         activeForm = null
                                         loadConsents()
                                     } else {
-                                        statusMsg = "Error HTTP ${res.code()}: ${res.body()?.message ?: ""}"
+                                        statusMsg =
+                                            "Error HTTP ${res.code()}: ${res.body()?.message ?: ""}"
                                     }
                                 } catch (e: Exception) {
                                     statusMsg = "Error: ${e.localizedMessage}"

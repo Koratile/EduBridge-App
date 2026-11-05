@@ -1,11 +1,9 @@
 package intranet.newtonhouse.data.model
 
-import intranet.newtonhouse.data.*
-
 data class Attendance(
     val id: Int,
-    val studentId: String,
+    val studentId: Int,
     val date: String,
-    val status: AttendanceStatus,
+    val status: AttendanceStatus,   // same package, no import needed
     val notes: String? = null
 )

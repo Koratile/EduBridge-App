@@ -1,6 +1,6 @@
 package intranet.newtonhouse.data.model
 data class Settings(
-    val userId: String,
+    val userId: Int,
     val language: String = "en",
     val notificationEnabled: Boolean = true,
     val biometricEnabled: Boolean = false,

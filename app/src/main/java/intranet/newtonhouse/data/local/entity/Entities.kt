@@ -10,8 +10,8 @@ import java.time.Instant
 
 @Entity(tableName = "attendance")
 data class AttendanceEntity(
-    @PrimaryKey val attendanceId: String,
-    val studentId: String,
+    @PrimaryKey val attendanceId: Int,
+    val studentId: Int,
     val date: String,
     val status: AttendanceStatus,
     val notes: String?,
@@ -20,8 +20,8 @@ data class AttendanceEntity(
 
 @Entity(tableName = "class_periods")
 data class ClassPeriodEntity(
-    @PrimaryKey val periodId: String,
-    val timetableId: String,
+    @PrimaryKey val periodId: Int,
+    val timetableId: Int,
     val subjectId: String,
     val subjectName: String,
     val teacherName: String,
@@ -33,9 +33,9 @@ data class ClassPeriodEntity(
 
 @Entity(tableName = "marks")
 data class MarkEntity(
-    @PrimaryKey val markId: String,
-    val studentId: String,
-    val subjectId: String,
+    @PrimaryKey val markId: Int,
+    val studentId: Int,
+    val subjectId: Int,
     val subjectName: String,
     val assessmentName: String,
     val score: Double,
@@ -45,10 +45,10 @@ data class MarkEntity(
 
 @Entity(tableName = "messages")
 data class MessageEntity(
-    @PrimaryKey val messageId: String,
-    val senderId: String,
+    @PrimaryKey val messageId: Int,
+    val senderId: Int,
     val senderName: String,
-    val recipientId: String,
+    val recipientId: Int,
     val subject: String,
     val body: String,
     val sentAt: Instant,
@@ -57,7 +57,7 @@ data class MessageEntity(
 
 @Entity(tableName = "notices")
 data class NoticeEntity(
-    @PrimaryKey val noticeId: String,
+    @PrimaryKey val noticeId: Int,
     val title: String,
     val body: String,
     val audienceRole: String?,
@@ -70,7 +70,7 @@ data class NoticeEntity(
 
 @Entity(tableName = "settings")
 data class SettingsEntity(
-    @PrimaryKey val userId: String,
+    @PrimaryKey val userId: Int,
     val language: String,
     val notificationEnabled: Boolean,
     val biometricEnabled: Boolean,
@@ -81,27 +81,38 @@ data class SettingsEntity(
 
 @Entity(tableName = "students")
 data class StudentEntity(
-    @PrimaryKey val studentId: String,
-    val userId: String?,
-    val schoolId: String,
-    val gradeId: String,
+    @PrimaryKey val studentId: Int,
+    val userId: Int?,
+    val schoolId: Int,
+    val gradeId: Int,
     val firstName: String,
     val lastName: String,
     val studentNumber: String,
     val active: Boolean
-)
+) {
+    constructor(
+        studentId: Int,
+        userId: Int,
+        schoolId: Int,
+        gradeId: Int,
+        firstName: Any,
+        lastName: Any,
+        studentNumber: String?,
+        active: Any
+    ) : this(studentId, userId, schoolId, gradeId, firstName, lastName, studentNumber, active)
+}
 
 @Entity(tableName = "timetables")
 data class TimetableEntity(
-    @PrimaryKey val timetableId: String,
-    val studentId: String,
+    @PrimaryKey val timetableId: Int,
+    val studentId: Int,
     val academicYear: Int,
     val term: Int
 )
 
 @Entity(tableName = "users")
 data class UserEntity(
-    @PrimaryKey val userId: String,
+    @PrimaryKey val userId: Int,
     val name: String,
     val email: String,
     val role: Role,
@@ -112,10 +123,10 @@ data class UserEntity(
 
 @Entity(tableName = "sync_operations")
 data class SyncOperationEntity(
-    @PrimaryKey val operationId: String,
-    val userId: String,
+    @PrimaryKey val operationId: Int,
+    val userId: Int,
     val entityType: String,
-    val entityId: String,
+    val entityId: Int,
     val operationType: String,
     val payloadJson: String,
     val clientTimestamp: Instant,

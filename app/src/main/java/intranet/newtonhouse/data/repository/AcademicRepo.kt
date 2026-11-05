@@ -66,7 +66,7 @@ class AcademicRepo @Inject constructor(
     )
 
     private fun intranet.newtonhouse.data.remote.dto.MarkRecordDto.toEntity(studentId: String) = MarkEntity(
-        markId = resultID.toString(),
+        markId = resultID,
         studentId = studentId,
         subjectId = "subj-${subject.lowercase().replace(" ", "-")}",
         subjectName = subject,

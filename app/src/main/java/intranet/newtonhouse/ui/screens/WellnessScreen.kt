@@ -10,16 +10,31 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import intranet.newtonhouse.data.NewtonFirebaseRepo
-import intranet.newtonhouse.model.IncidentDto
-import intranet.newtonhouse.model.UserSession
+import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.ui.theme.*
 
+data class IncidentItem(
+    val id: String,
+    val studentName: String,
+    val severity: String,
+    val description: String,
+    val category: String,
+    val occurredAt: String
+)
+
 @Composable
-fun WellnessScreen(session: UserSession) {
-    var incidents by remember { mutableStateOf<List<IncidentDto>>(emptyList()) }
-    LaunchedEffect(Unit) {
-        incidents = NewtonFirebaseRepo.getInstance().getOpenIncidents()
+fun WellnessScreen(user: User) {
+    val incidents = remember {
+        listOf(
+            IncidentItem(
+                id = "1",
+                studentName = "Student Wellness Record",
+                severity = "Normal",
+                description = "Regular health & wellness check-up completed.",
+                category = "General",
+                occurredAt = "Today"
+            )
+        )
     }
 
     LazyColumn(

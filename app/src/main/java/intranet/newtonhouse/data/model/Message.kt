@@ -6,7 +6,7 @@ import java.time.Instant
  * An inbox message received by the current user.
  */
 data class Message(
-    val id: String,
+    val id: Int,
     val senderName: String,
     val subject: String,
     val body: String,

@@ -7,7 +7,7 @@ import intranet.newtonhouse.data.model.Notice
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.CreateNoticeRequest
 import intranet.newtonhouse.data.remote.dto.EmptyRequest
-import intranet.newtonhouse.data.session.UserPreferences
+import intranet.newtonhouse.data.UserPreferences
 import intranet.newtonhouse.util.Resource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map

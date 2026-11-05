@@ -9,8 +9,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
-import androidx.compose.material.icons.automirrored.outlined.HelpOutline
-import androidx.compose.material.icons.automirrored.outlined.VolumeUp
+import androidx.compose.material.icons.automirrored.filled.Help
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
@@ -22,12 +22,12 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import intranet.newtonhouse.model.UserSession
+import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.ui.theme.*
 
 @Composable
 fun SettingsScreen(
-    session: UserSession,
+    user: User,
     ttsEnabled: Boolean,
     onToggleTts: () -> Unit,
     onLogout: () -> Unit
@@ -67,7 +67,7 @@ fun SettingsScreen(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Text(
-                            text = session.fullName.take(1).uppercase(),
+                            text = user.name.take(1).uppercase(),
                             color = Color.White,
                             fontWeight = FontWeight.Bold,
                             fontSize = 22.sp
@@ -78,8 +78,8 @@ fun SettingsScreen(
                 Spacer(modifier = Modifier.width(14.dp))
 
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(session.fullName.ifEmpty { session.username }, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = NewtonNavy)
-                    Text("Username: ${session.username} • Role: ${session.role}", fontSize = 12.sp, color = NewtonTextMuted)
+                    Text(user.name.ifEmpty { user.email }, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = NewtonNavy)
+                    Text("Email: ${user.email} • Role: ${user.role.name}", fontSize = 12.sp, color = NewtonTextMuted)
                 }
 
                 Surface(
@@ -87,7 +87,7 @@ fun SettingsScreen(
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Text(
-                        text = session.role,
+                        text = user.role.name,
                         color = NewtonBlue,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
@@ -115,7 +115,7 @@ fun SettingsScreen(
                 SettingsSwitchRow(
                     title = "Newton Navigator Voice (TTS)",
                     subtitle = "Read AI assistant answers aloud using speech synthesis",
-                    icon = Icons.AutoMirrored.Outlined.VolumeUp,
+                    icon = Icons.AutoMirrored.Filled.VolumeUp,
                     checked = ttsEnabled,
                     onCheckedChange = { onToggleTts() }
                 )
@@ -131,7 +131,7 @@ fun SettingsScreen(
                 SettingsSwitchRow(
                     title = "Biometric Lock",
                     subtitle = "Require fingerprint/PIN to open portal",
-                    icon = Icons.Outlined.Fingerprint,
+                    icon = Icons.Default.Lock,
                     checked = biometricLock,
                     onCheckedChange = { biometricLock = it }
                 )
@@ -162,15 +162,15 @@ fun SettingsScreen(
                 HorizontalDivider(color = Color(0xFFF1F5F9))
                 SettingsActionRow(
                     title = "Clear Cache & Re-Sync Database",
-                    subtitle = "Force fresh re-sync from Firebase Cloud Firestore",
-                    icon = Icons.Outlined.Sync,
+                    subtitle = "Force fresh re-sync from Cloud Server",
+                    icon = Icons.Default.Refresh,
                     onClick = { feedbackMsg = "Database cache cleared & re-synced successfully." }
                 )
                 HorizontalDivider(color = Color(0xFFF1F5F9))
                 SettingsActionRow(
                     title = "Helpdesk & Technical Support",
                     subtitle = "Email support@newtonhouse.co.za",
-                    icon = Icons.AutoMirrored.Outlined.HelpOutline,
+                    icon = Icons.AutoMirrored.Filled.Help,
                     onClick = { feedbackMsg = "Contacting support at support@newtonhouse.co.za" }
                 )
             }
@@ -326,6 +326,6 @@ fun SettingsActionRow(
                 Text(subtitle, fontSize = 11.sp, color = NewtonTextMuted)
             }
         }
-        Icon(Icons.Default.ChevronRight, contentDescription = null, tint = NewtonTextMuted, modifier = Modifier.size(20.dp))
+        Text(">", color = NewtonTextMuted, fontWeight = FontWeight.Bold)
     }
 }

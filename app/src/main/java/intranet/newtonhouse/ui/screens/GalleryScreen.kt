@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import intranet.newtonhouse.R
-import intranet.newtonhouse.data.NewtonFirebaseRepo
+import intranet.newtonhouse.data.remote.dto.MediaDto
 import intranet.newtonhouse.model.MediaDto
 import intranet.newtonhouse.ui.theme.*
 

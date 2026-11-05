@@ -2,6 +2,7 @@ package intranet.newtonhouse.data.mapper
 
 import intranet.newtonhouse.data.local.entity.NoticeEntity
 import intranet.newtonhouse.data.model.Notice
+import intranet.newtonhouse.data.remote.dto.NoticeDto
 import java.time.Instant
 
 fun NoticeEntity.toDomain() = Notice(
@@ -28,24 +29,24 @@ fun Notice.toEntity() = NoticeEntity(
 )
 
 fun NoticeDto.toDomain() = Notice(
-    id = noticeId,
-    title = title,
-    body = body,
-    audienceRole = audienceRole,
-    gradeId = gradeId,
-    publishedAt = runCatching { Instant.parse(publishedAt) }.getOrDefault(Instant.now()),
-    expiresAt = expiresAt?.let { runCatching { Instant.parse(it) }.getOrNull() },
-    isRead = isRead
+    id = noticeID.toString(),
+    title = noticeName,
+    body = description ?: "",
+    audienceRole = noticeType,
+    gradeId = gradeID?.toString(),
+    publishedAt = runCatching { Instant.parse(datePosted) }.getOrDefault(Instant.now()),
+    expiresAt = null,
+    isRead = false
 )
 
 fun NoticeDto.toEntity() = NoticeEntity(
-    noticeId = noticeId,
-    title = title,
-    body = body,
-    audienceRole = audienceRole,
-    gradeId = gradeId,
-    priority = intranet.newtonhouse.data.model.NoticePriority.fromString(priority),
-    publishedAt = runCatching { Instant.parse(publishedAt) }.getOrDefault(Instant.now()),
-    expiresAt = expiresAt?.let { runCatching { Instant.parse(it) }.getOrNull() },
-    isRead = isRead
+    noticeId = noticeID.toString(),
+    title = noticeName,
+    body = description ?: "",
+    audienceRole = noticeType,
+    gradeId = gradeID?.toString(),
+    priority = intranet.newtonhouse.data.model.NoticePriority.MEDIUM,
+    publishedAt = runCatching { Instant.parse(datePosted) }.getOrDefault(Instant.now()),
+    expiresAt = null,
+    isRead = false
 )

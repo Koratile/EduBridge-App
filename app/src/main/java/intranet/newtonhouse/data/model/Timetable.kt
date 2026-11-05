@@ -3,8 +3,8 @@ package intranet.newtonhouse.data.model
  * Weekly timetable container for one student within an academic context.
  */
 data class Timetable(
-    val id: String,
-    val studentId: String,
+    val id: Int,
+    val studentId: Int,
     val academicYear: Int,
     val term: Int,
     val periods: List<ClassPeriod> = emptyList()

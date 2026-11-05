@@ -5,11 +5,11 @@ import java.time.Instant
  * A school announcement. Visibility may be scoped by role and/or grade.
  */
 data class Notice(
-    val id: String,
+    val id: Int,
     val title: String,
     val body: String,
     val audienceRole: String? = null,
-    val gradeId: String? = null,
+    val gradeId: Int? = null,
     val publishedAt: Instant,
     val expiresAt: Instant? = null,
     val isRead: Boolean = false

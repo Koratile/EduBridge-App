@@ -2,10 +2,7 @@ package intranet.newtonhouse.data.mapper
 
 import intranet.newtonhouse.data.local.entity.MarkEntity
 import intranet.newtonhouse.data.model.Mark
-<<<<<<< Updated upstream
-=======
 import intranet.newtonhouse.data.remote.dto.ResultDto
->>>>>>> Stashed changes
 import java.time.Instant
 
 fun MarkEntity.toMarkDomain() = Mark(
@@ -27,21 +24,21 @@ fun Mark.toMarkEntity(subjectId: String) = MarkEntity(
     updatedAt = Instant.now()
 )
 
-fun ResultDto.toMarkDomain() = Mark(
-    id = resultId.hashCode(),
+fun ResultDto.toMarkDomain(studentId: String = "") = Mark(
+    id = resultID,
     studentId = studentId,
-    subject = subjectName,
-    score = score.toInt(),
-    term = academicPeriod
+    subject = subject,
+    score = markObtained.toInt(),
+    term = assessmentName
 )
 
-fun ResultDto.toMarkEntity() = MarkEntity(
-    markId = resultId,
+fun ResultDto.toMarkEntity(studentId: String = "") = MarkEntity(
+    markId = resultID,
     studentId = studentId,
     subjectId = subjectId,
-    subjectName = subjectName,
+    subjectName = subject,
     assessmentName = assessmentName,
-    score = score,
-    academicPeriod = academicPeriod,
-    updatedAt = runCatching { Instant.parse(updatedAt) }.getOrDefault(Instant.now())
+    score = markObtained,
+    academicPeriod = assessmentType,
+    updatedAt = runCatching { Instant.parse(dateRecorded) }.getOrDefault(Instant.now())
 )

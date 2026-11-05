@@ -3,7 +3,7 @@ package intranet.newtonhouse.data.repository
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.InvoiceDto
 import intranet.newtonhouse.data.remote.dto.StudentIdRequest
-import intranet.newtonhouse.data.session.UserPreferences
+import intranet.newtonhouse.data.UserPreferences
 import intranet.newtonhouse.util.Resource
 import java.io.IOException
 import javax.inject.Inject

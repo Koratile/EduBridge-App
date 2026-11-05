@@ -3,6 +3,7 @@ package intranet.newtonhouse.data.mapper
 import intranet.newtonhouse.data.local.entity.AttendanceEntity
 import intranet.newtonhouse.data.model.Attendance
 import intranet.newtonhouse.data.model.AttendanceStatus
+import intranet.newtonhouse.data.remote.dto.AttendanceDto
 import java.time.Instant
 
 fun AttendanceEntity.toAttendanceDomain() = Attendance(
@@ -14,7 +15,7 @@ fun AttendanceEntity.toAttendanceDomain() = Attendance(
 )
 
 fun Attendance.toAttendanceEntity() = AttendanceEntity(
-    attendanceId = id.toString(),
+    attendanceId = id,
     studentId = studentId,
     date = date,
     status = status,
@@ -23,18 +24,18 @@ fun Attendance.toAttendanceEntity() = AttendanceEntity(
 )
 
 fun AttendanceDto.toAttendanceDomain() = Attendance(
-    id = attendanceId.hashCode(),
-    studentId = studentId,
+    id = attendanceID,
+    studentId = studentID.toString(),
     date = date,
     status = AttendanceStatus.fromString(status),
-    notes = notes
+    notes = comment ?: ""
 )
 
 fun AttendanceDto.toAttendanceEntity() = AttendanceEntity(
-    attendanceId = attendanceId,
-    studentId = studentId,
+    attendanceId = attendanceID,
+    studentId = studentID,
     date = date,
     status = AttendanceStatus.fromString(status),
-    notes = notes,
-    updatedAt = runCatching { Instant.parse(updatedAt) }.getOrDefault(Instant.now())
+    notes = comment ?: "",
+    updatedAt = Instant.now()
 )
