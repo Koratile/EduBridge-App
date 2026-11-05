@@ -37,6 +37,7 @@ android {
 
 dependencies {
 
+    implementation(libs.androidx.room.common)
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)
     implementation(libs.okhttp)
