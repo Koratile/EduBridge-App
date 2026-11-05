@@ -15,10 +15,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import intranet.newtonhouse.model.CreateEventDto
-import intranet.newtonhouse.model.EventDto
-import intranet.newtonhouse.model.LinkedChildDto
-import intranet.newtonhouse.model.UserRoles
+import intranet.newtonhouse.data.remote.dto.*
+import intranet.newtonhouse.data.model.Role
 import intranet.newtonhouse.model.UserSession
 import intranet.newtonhouse.network.AzureApiClient
 import intranet.newtonhouse.ui.theme.*
@@ -50,7 +48,7 @@ fun AzureCalendarView(session: UserSession = UserSession()) {
     LaunchedEffect(Unit) { loadEvents() }
 
     LazyColumn(modifier = Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        if (session.userRole in listOf(UserRoles.Admin, UserRoles.HeadOfDepartment, UserRoles.Teacher)) {
+        if (session.userRole in listOf(Role.ADMIN, Role.HEAD_OF_DEPARTMENT, Role.TEACHER)) {
             item {
                 Card(colors = CardDefaults.cardColors(containerColor = Color.White), border = BorderStroke(1.dp, WebDivider)) {
                     Column(modifier = Modifier.padding(16.dp)) {

@@ -28,10 +28,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import intranet.newtonhouse.model.DashboardStatsDto
-import intranet.newtonhouse.model.DashboardTimetableDto
-import intranet.newtonhouse.model.LinkedChildDto
-import intranet.newtonhouse.model.UpcomingAssessmentDto
+import intranet.newtonhouse.data.remote.dto.*
 import intranet.newtonhouse.model.UserSession
 import intranet.newtonhouse.network.AzureApiClient
 import intranet.newtonhouse.ui.screens.mainSidebarItems

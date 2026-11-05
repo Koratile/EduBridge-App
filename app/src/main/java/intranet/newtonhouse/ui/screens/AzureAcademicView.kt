@@ -15,7 +15,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import intranet.newtonhouse.model.*
+import intranet.newtonhouse.data.model.*
+import intranet.newtonhouse.data.remote.dto.*
 import intranet.newtonhouse.network.AzureApiClient
 import intranet.newtonhouse.ui.theme.*
 import kotlinx.coroutines.Dispatchers
@@ -38,7 +39,7 @@ fun AzureAcademicView(session: UserSession, studentId: Int) {
         isLoading = true
         withContext(Dispatchers.IO) {
             try {
-                val mData: List<MarkRecordDto>? = AzureApiClient.api.getStudentMarks(studentId).body()?.data
+                val mData: List<markObtained>? = AzureApiClient.api.getStudentMarks(studentId).body()?.data
                 if (!mData.isNullOrEmpty()) marks = mData
             } catch (_: Exception) {}
             try {

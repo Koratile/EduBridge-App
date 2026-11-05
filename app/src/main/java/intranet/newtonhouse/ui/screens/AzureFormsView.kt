@@ -15,10 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import intranet.newtonhouse.model.ConsentCurrentDto
-import intranet.newtonhouse.model.FormFieldDto
-import intranet.newtonhouse.model.LinkedChildDto
-import intranet.newtonhouse.model.LocalConsentFormDto
+import intranet.newtonhouse.data.remote.dto.*
 import intranet.newtonhouse.model.SignConsentRequest
 import intranet.newtonhouse.network.AzureApiClient
 import intranet.newtonhouse.ui.theme.*
