@@ -5,11 +5,15 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Fingerprint
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -17,7 +21,9 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.example.nhsentranet.R
 import intranet.newtonhouse.data.model.User
+import intranet.newtonhouse.util.BiometricHelper
 import intranet.newtonhouse.ui.theme.*
 import intranet.newtonhouse.ui.viewmodel.AuthUiState
 import intranet.newtonhouse.ui.viewmodel.AuthViewModel
@@ -34,11 +40,52 @@ fun LoginScreen(
 
     val state by viewModel.state.collectAsState()
 
+    val context = LocalContext.current
+    val canUseBiometricLogin by viewModel.canUseBiometricLogin.collectAsState()
+    var biometricError by remember { mutableStateOf<String?>(null) }
+
+    val biometricTitle = stringResource(R.string.biometric_title)
+    val biometricSubtitle = stringResource(R.string.biometric_prompt)
+    val biometricCancelText = stringResource(R.string.biometric_use_password)
+
+    fun startBiometricLogin() {
+        val activity = BiometricHelper.getActivity(context)
+        if (activity == null) {
+            return
+        }
+
+        biometricError = null
+
+        BiometricHelper.showBiometricPrompt(
+            activity = activity,
+            title = biometricTitle,
+            subtitle = biometricSubtitle,
+            cancelText = biometricCancelText,
+            onSuccess = {
+                viewModel.loginWithBiometrics()
+            },
+            onError = { message ->
+                biometricError = message
+            }
+        )
+    }
+
     // Navigate away when login succeeds
     LaunchedEffect(state) {
         val s = state
         if (s is AuthUiState.Success) {
             onLoginSuccess(s.user)
+            viewModel.clearState()
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        viewModel.checkBiometricLogin()
+    }
+
+    LaunchedEffect(canUseBiometricLogin) {
+        if (canUseBiometricLogin && BiometricHelper.isBiometricAvailable(context)) {
+            startBiometricLogin()
         }
     }
 
@@ -168,6 +215,40 @@ fun LoginScreen(
                     } else {
                         Text("Sign In", fontWeight = FontWeight.Bold)
                     }
+                }
+
+                if (canUseBiometricLogin && BiometricHelper.isBiometricAvailable(context)) {
+                    Spacer(modifier = Modifier.height(12.dp))
+                    OutlinedButton(
+                        onClick = { startBiometricLogin() },
+                        enabled = state !is AuthUiState.Loading,
+                        shape = RoundedCornerShape(8.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Fingerprint,
+                            contentDescription = null,
+                            tint = WebTealBrand
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = stringResource(R.string.biometric_sign_in),
+                            color = WebTealBrand,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+
+                if (biometricError != null) {
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Text(
+                        text = biometricError!!,
+                        color = NewtonRed,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(16.dp))

@@ -10,6 +10,7 @@ import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.LoginRequest
 import intranet.newtonhouse.util.Resource
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.io.IOException
 import java.time.Instant
@@ -59,6 +60,24 @@ class AuthRepo @Inject constructor(
             Log.e(TAG, "Unexpected login error", e)
             Resource.Error("Login failed: ${e.message}", e)
         }
+    }
+
+    suspend fun getSavedUser(): User? {
+        val token = prefs.getAccessToken()
+        if (token.isNullOrBlank()) {
+            return null
+        }
+
+        val savedUser = userDao.observeCurrent().first()
+        if (savedUser == null) {
+            return null
+        }
+
+        return savedUser.toDomain()
+    }
+
+    suspend fun isBiometricEnabled(): Boolean {
+        return prefs.isBiometricEnabled()
     }
 
     suspend fun logout() {
