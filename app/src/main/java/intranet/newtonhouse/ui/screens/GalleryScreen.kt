@@ -14,22 +14,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
-import intranet.newtonhouse.R
 import intranet.newtonhouse.data.remote.dto.MediaDto
-import intranet.newtonhouse.data.remote.dto.*
 import intranet.newtonhouse.ui.theme.*
+import intranet.newtonhouse.ui.viewmodel.GalleryViewModel
 
 @Composable
-fun GalleryScreen() {
-    var mediaList by remember { mutableStateOf<List<MediaDto>>(emptyList()) }
+fun GalleryScreen(
+    viewModel: GalleryViewModel = hiltViewModel()
+) {
+    val mediaList by viewModel.mediaList.collectAsState()
+    val isLoading by viewModel.isLoading.collectAsState()
+    val error by viewModel.error.collectAsState()
 
     LaunchedEffect(Unit) {
-        mediaList = NewtonFirebaseRepo.getInstance().getMedia()
+        viewModel.loadMedia()
     }
 
     LazyColumn(
@@ -37,36 +40,93 @@ fun GalleryScreen() {
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         item {
-            Text(stringResource(R.string.media_gallery), fontWeight = FontWeight.Bold, fontSize = 18.sp, color = NewtonNavy)
+            Text(
+                "Media Gallery",
+                fontWeight = FontWeight.Bold,
+                fontSize = 18.sp,
+                color = NewtonNavy
+            )
+        }
+
+        if (isLoading) {
+            item { LinearProgressIndicator(color = WebTealBrand, modifier = Modifier.fillMaxWidth()) }
+        }
+
+        if (error != null) {
+            item {
+                Surface(color = Color(0xFFFEF2F2), shape = RoundedCornerShape(8.dp)) {
+                    Text(
+                        text = error!!,
+                        color = NewtonRed,
+                        fontSize = 13.sp,
+                        modifier = Modifier.padding(12.dp)
+                    )
+                }
+            }
+        }
+
+        if (!isLoading && mediaList.isEmpty() && error == null) {
+            item {
+                Text(
+                    "No media in the gallery yet.",
+                    fontSize = 13.sp,
+                    color = NewtonTextMuted
+                )
+            }
         }
 
         items(mediaList) { m ->
-            Card(
-                colors = CardDefaults.cardColors(containerColor = Color.White),
-                modifier = Modifier.fillMaxWidth().shadow(2.dp, RoundedCornerShape(8.dp))
-            ) {
-                Column {
-                    if (m.type == "Photo" || m.type == "Image") {
-                        AsyncImage(
-                            model = m.url,
-                            contentDescription = m.title,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxWidth().height(180.dp).background(NewtonSlateBg)
-                        )
-                    } else {
-                        Box(
-                            modifier = Modifier.fillMaxWidth().height(140.dp).background(Color.Black),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(Icons.Default.PlayCircleOutline, contentDescription = null, tint = Color.White, modifier = Modifier.size(48.dp))
-                        }
-                    }
+            MediaCard(m)
+        }
+    }
+}
 
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(m.title, fontWeight = FontWeight.Bold, color = NewtonNavy, fontSize = 16.sp)
-                        Text("Type: ${m.type}", fontSize = 12.sp, color = NewtonTextMuted)
-                    }
+@Composable
+private fun MediaCard(m: MediaDto) {
+    val isImage = m.mediaType.equals("Image", ignoreCase = true) ||
+            m.mediaType.equals("Photo", ignoreCase = true)
+
+    Card(
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        modifier = Modifier.fillMaxWidth().shadow(2.dp, RoundedCornerShape(8.dp))
+    ) {
+        Column {
+            if (isImage) {
+                AsyncImage(
+                    model = m.fileURL,
+                    contentDescription = m.description,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(180.dp)
+                        .background(NewtonSlateBg)
+                )
+            } else {
+                Box(
+                    modifier = Modifier.fillMaxWidth().height(140.dp).background(Color.Black),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        Icons.Default.PlayCircleOutline,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(48.dp)
+                    )
                 }
+            }
+
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text(
+                    text = m.description ?: "Untitled",
+                    fontWeight = FontWeight.Bold,
+                    color = NewtonNavy,
+                    fontSize = 16.sp
+                )
+                Text(
+                    text = "Type: ${m.mediaType}",
+                    fontSize = 12.sp,
+                    color = NewtonTextMuted
+                )
             }
         }
     }
