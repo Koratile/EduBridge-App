@@ -1,4 +1,4 @@
-package intranet.newtonhouse.data.mapper
+  package intranet.newtonhouse.data.mapper
 
 import intranet.newtonhouse.data.local.entity.SettingsEntity
 import intranet.newtonhouse.data.model.Settings
@@ -24,7 +24,7 @@ fun Settings.toEntity() = SettingsEntity(
     updatedAt = updatedAt
 )
 
-fun SettingsDto.toEntity(userId: String) = SettingsEntity(
+fun SettingsDto.toEntity(userId: Int) = SettingsEntity(
     userId = userId,
     language = language,
     notificationEnabled = notificationEnabled,

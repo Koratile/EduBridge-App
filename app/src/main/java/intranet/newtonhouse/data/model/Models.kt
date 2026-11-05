@@ -110,8 +110,8 @@ data class ClassPeriod(
 }
 
 data class Timetable(
-    val id: String,
-    val studentId: String,
+    val id: Int,
+    val studentId: Int,
     val academicYear: Int,
     val term: Int,
     val periods: List<ClassPeriod> = emptyList()
@@ -170,7 +170,7 @@ data class Message(
 // ============================================================
 
 data class Settings(
-    val userId: String,
+    val userId: Int,
     val language: String = "en",
     val notificationEnabled: Boolean = true,
     val biometricEnabled: Boolean = false,
@@ -186,7 +186,7 @@ data class Settings(
                 weatherCity != "Johannesburg"
 
     companion object {
-        fun default(userId: String): Settings = Settings(userId = userId)
+        fun default(userId: Int): Settings = Settings(userId = userId)
 
         val SUPPORTED_LANGUAGES: List<LanguageOption> = listOf(
             LanguageOption("en", "English"),

@@ -18,6 +18,7 @@ fun UserEntity.toDomain() = User(
 fun User.toEntity(createdAt: Instant = Instant.now()) = UserEntity(
     userId    = id,
     name      = name,
+    username = username,
     email     = email,
     role      = role,
     language  = language,
@@ -38,7 +39,8 @@ fun UserProfileDto.toDomain() = User(
 
 fun UserProfileDto.toEntity() = UserEntity(
     userId    = userID,                              // ← userID, not userId
-    name      = fullName ?: "",                      // ← fullName, not name
+    name      = fullName ?: "",
+    username  = username ?: "",// ← fullName, not name
     email     = email ?: "",
     role      = Role.fromString(userRole),           // ← userRole, not role
     language  = "en",                                // ← default
