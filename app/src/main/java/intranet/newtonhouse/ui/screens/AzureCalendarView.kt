@@ -68,7 +68,7 @@ fun AzureCalendarView(user: User) {
                                         try {
                                             withContext(Dispatchers.IO) {
                                                 AzureApiClient.api.createCalendarEvent(
-                                                    CreateEventDto(
+                                                    CreateEventRequest(
                                                         title = evTitle,
                                                         eventDate = "${evDate.trim()}T09:00:00Z",
                                                         location = evLocation.ifBlank { "Main Campus" }
@@ -112,7 +112,7 @@ fun AzureCalendarView(user: User) {
 
 @Composable
 fun AzureCalendarView(selectedChild: LinkedChildDto) {
-    AzureCalendarView(UserSession())
+    AzureCalendarView(ql())
 }
 
 @Composable

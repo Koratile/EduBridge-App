@@ -28,11 +28,13 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import intranet.newtonhouse.data.remote.dto.*
 import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.network.AzureApiClient
 import intranet.newtonhouse.ui.screens.mainSidebarItems
 import intranet.newtonhouse.ui.theme.*
+import intranet.newtonhouse.ui.viewmodel.DashboardViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
