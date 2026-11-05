@@ -27,8 +27,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import intranet.newtonhouse.data.model.*
-import intranet.newtonhouse.ui.components.*
+import intranet.newtonhouse.data.model.Role
+import intranet.newtonhouse.data.model.Student
+import intranet.newtonhouse.data.model.User
+import intranet.newtonhouse.ui.components.EventScheduleRow
+import intranet.newtonhouse.ui.components.KpiSummaryCard
 import intranet.newtonhouse.ui.theme.NewtonNavy
 import intranet.newtonhouse.ui.theme.NewtonTealPrimary
 import intranet.newtonhouse.ui.viewmodel.DashboardUiState
