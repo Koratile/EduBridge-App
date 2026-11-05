@@ -23,7 +23,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 @Composable
-fun AzureAcademicView(session: UserSession, studentId: Int) {
+fun AzureAcademicView(user: User, studentId: Int) {
     val context = LocalContext.current
     var selectedTab by remember { mutableIntStateOf(0) }
     val tabs = listOf("Marks", "Subjects", "Teachers", "Report Cards", "Support")
@@ -178,15 +178,15 @@ fun AzureAcademicView(session: UserSession, studentId: Int) {
 
 @Composable
 fun AzureAcademicView(selectedChild: LinkedChildDto) {
-    AzureAcademicView(UserSession(), selectedChild.studentId)
+    AzureAcademicView(User(), selectedChild.studentId)
 }
 
 @Composable
-fun AzureAcademicView(session: UserSession, selectedChild: LinkedChildDto) {
-    AzureAcademicView(session, selectedChild.studentId)
+fun AzureAcademicView(user: User, selectedChild: LinkedChildDto) {
+    AzureAcademicView(user, selectedChild.studentId)
 }
 
 @Composable
 fun AzureAcademicView(studentId: Int) {
-    AzureAcademicView(UserSession(), studentId)
+    AzureAcademicView(User(), studentId)
 }
