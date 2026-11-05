@@ -46,4 +46,36 @@ class AuthViewModel @Inject constructor(
     fun resetError() {
         if (_state.value is AuthUiState.Error) _state.value = AuthUiState.Idle
     }
+
+    private val _canUseBiometricLogin = MutableStateFlow(false)
+    val canUseBiometricLogin: StateFlow<Boolean> = _canUseBiometricLogin
+
+    fun checkBiometricLogin() {
+        viewModelScope.launch {
+            val biometricEnabled = authRepository.isBiometricEnabled()
+            val savedUser = authRepository.getSavedUser()
+
+            if (biometricEnabled && savedUser != null) {
+                _canUseBiometricLogin.value = true
+            } else {
+                _canUseBiometricLogin.value = false
+            }
+        }
+    }
+
+    fun loginWithBiometrics() {
+        viewModelScope.launch {
+            val savedUser = authRepository.getSavedUser()
+
+            if (savedUser != null) {
+                _state.value = AuthUiState.Success(savedUser)
+            } else {
+                _state.value = AuthUiState.Error("No saved account found. Please sign in with your password.")
+            }
+        }
+    }
+
+    fun clearState() {
+        _state.value = AuthUiState.Idle
+    }
 }

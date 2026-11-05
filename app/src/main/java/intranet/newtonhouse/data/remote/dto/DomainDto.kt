@@ -253,3 +253,32 @@ data class UserIdRequest(
 data class EmptyRequest(
     @SerializedName("dummy") val dummy: String = ""
 )
+
+// ================= CONSENT =================
+data class ConsentCurrentDto(
+    @SerializedName("studentID")    val studentID: Int,
+    @SerializedName("consentTypeID") val consentTypeID: Int,
+    @SerializedName("consentCode")  val consentCode: String,
+    @SerializedName("consentName")  val consentName: String,
+    @SerializedName("isRequired")   val isRequired: Boolean,
+    @SerializedName("currentFormVersion") val currentFormVersion: Int = 0,
+    @SerializedName("signedAt")     val signedAt: String? = null,
+    @SerializedName("signedVersion") val signedVersion: Int? = null,
+    @SerializedName("isSigned")     val isSigned: Boolean? = null,
+    @SerializedName("isSignedThisYear") val isSignedThisYear: Boolean? = null
+)
+
+data class SignConsentRequest(
+    @SerializedName("studentID")     val studentID: Int,
+    @SerializedName("consentTypeID") val consentTypeID: Int,
+    @SerializedName("notes")         val notes: String?
+)
+
+data class ConsentReceiptDto(
+    @SerializedName("consentID")      val consentID: Int,
+    @SerializedName("consentTypeName") val consentTypeName: String?,
+    @SerializedName("signedAt")       val signedAt: String?,
+    @SerializedName("ipAddress")      val ipAddress: String?,
+    @SerializedName("studentName")    val studentName: String?,
+    @SerializedName("parentName")     val parentName: String?
+)
