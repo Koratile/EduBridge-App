@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import intranet.newtonhouse.data.remote.dto.*
 import intranet.newtonhouse.data.model.Role
-import intranet.newtonhouse.model.UserSession
+import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.network.AzureApiClient
 import intranet.newtonhouse.ui.theme.*
 import kotlinx.coroutines.Dispatchers
@@ -25,7 +25,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 @Composable
-fun AzureCalendarView(session: UserSession = UserSession()) {
+fun AzureCalendarView(user: User) {
     val scope = rememberCoroutineScope()
     var events by remember { mutableStateOf<List<EventDto>>(emptyList()) }
     var isLoading by remember { mutableStateOf(true) }
