@@ -7,4 +7,6 @@ data class User(
     val email: String,
     val role: Role,
     val language: String = "en"
-)
+) {
+    annotation class studentId
+}

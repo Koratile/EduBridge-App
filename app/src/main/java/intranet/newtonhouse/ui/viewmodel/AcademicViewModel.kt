@@ -3,9 +3,11 @@ package intranet.newtonhouse.ui.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import intranet.newtonhouse.data.model.Mark
-import intranet.newtonhouse.data.repository.AcademicRepo
-import intranet.newtonhouse.util.Resource
+import intranet.newtonhouse.data.remote.EduBridgeApi
+import intranet.newtonhouse.data.remote.dto.AssessmentItemDto
+import intranet.newtonhouse.data.remote.dto.MarkRecordDto
+import intranet.newtonhouse.data.remote.dto.StudentIdRequest
+import intranet.newtonhouse.data.UserPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -13,51 +15,61 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.io.IOException
 import javax.inject.Inject
+
+data class AcademicUiState(
+    val isLoading: Boolean = false,
+    val error: String? = null,
+    val marks: List<MarkRecordDto> = emptyList(),
+    val assessments: List<AssessmentItemDto> = emptyList(),
+    val studentId: Int = 0
+)
 
 @HiltViewModel
 class AcademicViewModel @Inject constructor(
-    private val repository: AcademicRepo
+    private val api: EduBridgeApi,
+    private val prefs: UserPreferences
 ) : ViewModel() {
 
-    private val _studentId = MutableStateFlow<Int?>(null)
+    private val _state = MutableStateFlow(AcademicUiState())
+    val state: StateFlow<AcademicUiState> = _state
 
-    val marks: StateFlow<List<Mark>> = _studentId
-        .filterNotNull()
-        .flatMapLatest { id -> repository.observeMarks(id) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-
-    private val _isLoading = MutableStateFlow(false)
-    val isLoading: StateFlow<Boolean> = _isLoading
-
-    private val _error = MutableStateFlow<String?>(null)
-    val error: StateFlow<String?> = _error
-
-    private val _selectedTab = MutableStateFlow(0)
-    val selectedTab: StateFlow<Int> = _selectedTab
-
-    fun loadMarks(studentId: Int) {
-        if (_studentId.value == studentId) return
-        _studentId.value = studentId
-        _isLoading.value = true
-        _error.value = null
+    fun load(studentId: Int) {
+        if (_state.value.studentId == studentId && _state.value.marks.isNotEmpty()) return
+        _state.value = _state.value.copy(isLoading = true, error = null, studentId = studentId)
 
         viewModelScope.launch {
-            when (val result = repository.refreshMarks(studentId)) {
-                is Resource.Success -> _error.value = null
-                is Resource.Error   -> _error.value = result.message
-                is Resource.Empty   -> _error.value = "No marks available"
-                else -> Unit
+            try {
+                val token = prefs.getAccessToken()
+                if (token.isNullOrBlank()) {
+                    _state.value = _state.value.copy(isLoading = false, error = "Not logged in")
+                    return@launch
+                }
+
+                val marksResponse = api.getStudentMarks("Bearer $token", StudentIdRequest(studentId))
+                val marks = marksResponse.body()?.data.orEmpty()
+
+                val assessmentsResponse = api.getStudentAssessments("Bearer $token", StudentIdRequest(studentId))
+                val assessments = assessmentsResponse.body()?.data.orEmpty()
+
+                _state.value = AcademicUiState(
+                    isLoading = false,
+                    marks = marks,
+                    assessments = assessments,
+                    studentId = studentId
+                )
+            } catch (e: IOException) {
+                _state.value = _state.value.copy(
+                    isLoading = false,
+                    error = "Cannot reach server. Check connection."
+                )
+            } catch (e: Exception) {
+                _state.value = _state.value.copy(
+                    isLoading = false,
+                    error = e.message ?: "Failed to load academic data"
+                )
             }
-            _isLoading.value = false
         }
-    }
-
-    fun selectTab(index: Int) {
-        _selectedTab.value = index
-    }
-
-    fun clearError() {
-        _error.value = null
     }
 }
