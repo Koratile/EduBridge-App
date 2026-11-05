@@ -188,4 +188,14 @@
     <string name="helpdesk_title">Helpdesk</string>
     <string name="change_password">Change Password</string>
     <string name="clear_cache">Clear Cache &amp; Re-Sync</string>
+
+	<string name="biometric_sign_in">Sign in with fingerprint</string>
+	<string name="biometric_use_password">Use password</string>
+	<string name="biometric_not_available">Fingerprint or face unlock is not set up on this device.</string>
+	<string name="biometric_turned_on">Biometric lock is on. You can now sign in with your fingerprint.</string>
+	<string name="biometric_turned_off">Biometric lock is off.</string>
+
+	<string name="nav_open_menu">Open menu</string>
+	<string name="nav_coming_soon">This page is still being built.</string>
+	<string name="nav_signed_in_as">Signed in as %1$s</string>
 </resources>
