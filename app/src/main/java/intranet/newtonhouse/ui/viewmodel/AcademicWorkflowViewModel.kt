@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.collections.emptyList
 
 data class AcademicWorkflowState(
     val isLoading: Boolean = false,
@@ -36,7 +37,10 @@ class AcademicWorkflowViewModel @Inject constructor(
             try {
                 if (role == Role.PARENT || role == Role.STUDENT || role == Role.TEACHER || role == Role.HEAD_OF_DEPARTMENT) {
                     val result = academicRepository.refreshMarks(studentId)
-                    val marks = (result as? Resource.Success)?.data ?: emptyList()
+                    val marks = when (result) {
+                        is Resource.Success -> result.data
+                        else -> emptyList()
+                    }
                     _state.value = _state.value.copy(
                         isLoading = false,
                         marks = marks,
@@ -50,6 +54,7 @@ class AcademicWorkflowViewModel @Inject constructor(
             }
         }
     }
+
 
     fun uploadMark(studentId: Int, mark: Double) {
         _state.value = _state.value.copy(isUploading = true, uploadFeedback = null)

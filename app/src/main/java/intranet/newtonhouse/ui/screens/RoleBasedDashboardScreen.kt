@@ -335,3 +335,8 @@ fun RoleBasedDashboardScreen(
         }
     }
 }
+
+@Composable
+fun SubjectGradeRow(subject: String, scoreText: String, progress: Float, color: Color) {
+    TODO("Not yet implemented")
+}

@@ -110,7 +110,7 @@ interface StudentDao {
     fun observeAll(): Flow<List<StudentEntity>>
 
     @Query("SELECT * FROM students WHERE studentId = :studentId")
-    fun observeById(studentId: String): Flow<StudentEntity?>
+    fun observeById(studentId: Int): Flow<StudentEntity?>
 
     @Query("SELECT * FROM students WHERE studentId = :studentId LIMIT 1")
     suspend fun getById(studentId: Int): StudentEntity?

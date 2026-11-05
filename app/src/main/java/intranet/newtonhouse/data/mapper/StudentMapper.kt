@@ -4,45 +4,54 @@ import intranet.newtonhouse.data.local.entity.StudentEntity
 import intranet.newtonhouse.data.model.Student
 import intranet.newtonhouse.data.remote.dto.StudentDto
 
-fun StudentEntity.toDomain() = Student(
-    id = studentId,
-    name = "$firstName $lastName".trim(),
-    grade = gradeId,
-    school = schoolId
+// ============================================================
+// Entity → Domain
+// ============================================================
+fun StudentEntity.toDomain(): Student = Student(
+    id     = studentId,
+    name   = "$firstName $lastName".trim().ifBlank { "Student #$studentId" },
+    grade  = gradeId.toString(),
+    school = schoolId.toString()
 )
 
-fun Student.toEntity() = StudentEntity(
-    studentId = id,
-    userId = null,
-    schoolId = school,
-    gradeId = grade,
-    firstName = name.substringBefore(" ", name),
-    lastName = name.substringAfter(" ", ""),
+// ============================================================
+// Domain → Entity
+// ============================================================
+fun Student.toEntity(): StudentEntity = StudentEntity(
+    studentId     = id,
+    userId        = null,
+    schoolId      = school.toIntOrNull() ?: 0,
+    gradeId       = grade.toIntOrNull() ?: 0,
+    firstName     = name.substringBefore(" ", name).ifBlank { "" },
+    lastName      = name.substringAfter(" ", ""),
     studentNumber = "",
-    active = true
+    active        = true
 )
 
-fun StudentEntity.toDomain() = Student(
-    id = studentId,
-    name = "$firstName $lastName".trim(),
-    grade = gradeId ?: "",
-    school = schoolId ?: ""
+// ============================================================
+// DTO → Entity  (used by repo.refreshStudents)
+// ============================================================
+fun StudentDto.toEntity(): StudentEntity = StudentEntity(
+    studentId     = studentID,
+    userId        = userID,
+    schoolId      = classID,                              // closest available int
+    gradeId       = gradeID,
+    firstName     = firstname ?: "",
+    lastName      = lastname ?: "",
+    studentNumber = studentNumber ?: "",
+    active        = isActive
 )
-fun StudentDto.toEntity() = StudentEntity(
-    studentId = studentId,
-    userId = userId,
-    schoolId = schoolId,
-    gradeId = gradeId,
-    firstName = firstName,
-    lastName = lastName,
-    studentNumber = studentNumber,
-    active = active
-)// StudentMapper.kt — verify this is what you have
 
-
-fun StudentDto.toDomain() = Student(
-    id = studentID,                       // ← Int (matches C# StudentID)
-    name = fullname ?: "${firstname ?: ""} ${lastname ?: ""}".trim(),
-    grade = gradeLevel ?: "",
-    school = ""   // C# StudentDto doesn't have school; use classSymbol or leave blank
+// ============================================================
+// DTO → Domain  (used by repo.createStudentWithParent return)
+// ============================================================
+fun StudentDto.toDomain(): Student = Student(
+    id     = studentID,
+    name   = fullname
+        ?: listOfNotNull(firstname, lastname)
+            .joinToString(" ")
+            .trim()
+            .ifBlank { "Student #$studentID" },
+    grade  = gradeLevel ?: gradeID.toString(),
+    school = classSymbol ?: ""
 )

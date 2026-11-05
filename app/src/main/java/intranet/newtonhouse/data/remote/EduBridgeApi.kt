@@ -3,6 +3,7 @@ package intranet.newtonhouse.data.remote
 import intranet.newtonhouse.data.remote.dto.*
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.POST
 
@@ -70,15 +71,12 @@ interface EduBridgeApi {
         @Body request: EmptyRequest = EmptyRequest()
     ): Response<ApiResponse<List<EventDto>>>
 
-<<<<<<< Updated upstream
     @POST("api/Operations/events/create")
     suspend fun createEvent(
         @Header("Authorization") token: String,
         @Body request: CreateEventRequest
     ): Response<ApiResponse<EventDto>>
 
-    // Payments
-=======
     @POST("api/Operations/locations")
     suspend fun getLocations(
         @Header("Authorization") token: String,
@@ -94,7 +92,6 @@ interface EduBridgeApi {
     // ============================================================
     // PAYMENTS — PaymentsController.cs
     // ============================================================
->>>>>>> Stashed changes
     @POST("api/Payments/student/invoices")
     suspend fun getStudentInvoices(
         @Header("Authorization") token: String,
@@ -109,6 +106,18 @@ interface EduBridgeApi {
         @Header("Authorization") token: String,
         @Body request: EmptyRequest = EmptyRequest()
     ): Response<ApiResponse<List<StudentDto>>>
+
+    @POST("api/People/students/linked")
+    suspend fun getLinkedStudents(
+        @Header("Authorization") token: String,
+        @Body request: EmptyRequest = EmptyRequest()
+    ): Response<ApiResponse<List<StudentDto>>>
+
+    @POST("api/People/students/create-with-parent")
+    suspend fun createStudentWithParent(
+        @Header("Authorization") token: String,
+        @Body body: CreateStudentWithParentRequest
+    ): Response<ApiResponse<StudentDto>>
 
     @POST("api/People/student/by-user")
     suspend fun getStudentIdByUserId(
@@ -136,4 +145,5 @@ interface EduBridgeApi {
         @Header("Authorization") token: String,
         @Body request: EmptyRequest = EmptyRequest()
     ): Response<ApiResponse<List<TransportRouteDto>>>
+
 }
