@@ -3,7 +3,8 @@ package intranet.newtonhouse.data.repository
 import android.util.Log
 import intranet.newtonhouse.data.local.dao.AttendanceDao
 import intranet.newtonhouse.data.local.dao.MarkDao
-import intranet.newtonhouse.data.local.entity.*
+import intranet.newtonhouse.data.local.entity.AttendanceEntity
+import intranet.newtonhouse.data.local.entity.MarkEntity
 import intranet.newtonhouse.data.model.Attendance
 import intranet.newtonhouse.data.model.AttendanceStatus
 import intranet.newtonhouse.data.model.Mark
@@ -70,9 +71,7 @@ class AcademicRepo @Inject constructor(
             .map { list -> list.map { it.toDomain() } }
 
     suspend fun refreshAttendance(studentId: Int): Resource<List<Attendance>> {
-        val token = prefs.getAccessToken() ?: return Resource.Error("Not logged in")
         return try {
-            // Attendance endpoint not yet converted to POST in C# — return cached only
             Resource.Empty("Attendance sync not yet implemented on server")
         } catch (e: Exception) {
             Resource.Error("Offline", e)

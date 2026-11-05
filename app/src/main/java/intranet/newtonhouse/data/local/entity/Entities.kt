@@ -89,18 +89,7 @@ data class StudentEntity(
     val lastName: String,
     val studentNumber: String,
     val active: Boolean
-) {
-    constructor(
-        studentId: Int,
-        userId: Int,
-        schoolId: Int,
-        gradeId: Int,
-        firstName: Any,
-        lastName: Any,
-        studentNumber: String?,
-        active: Any
-    ) : this(studentId, userId, schoolId, gradeId, firstName, lastName, studentNumber, active)
-}
+)
 
 @Entity(tableName = "timetables")
 data class TimetableEntity(

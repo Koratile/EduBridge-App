@@ -29,14 +29,17 @@ interface AttendanceDao {
     @Query("SELECT * FROM attendance WHERE studentId = :studentId ORDER BY date DESC")
     fun observeByStudent(studentId: Int): Flow<List<AttendanceEntity>>
 
-    @Query("SELECT * FROM attendance WHERE studentId = :studentId AND date BETWEEN :from AND :to")
-    fun observeByRange(studentId: Int, from: Int, to: Int): Flow<List<AttendanceEntity>>
+    @Query("SELECT * FROM attendance WHERE studentId = :studentId AND date BETWEEN :from AND :to ORDER BY date ASC")
+    fun observeByRange(studentId: Int, from: String, to: String): Flow<List<AttendanceEntity>>
 
     @Query("DELETE FROM attendance WHERE studentId = :studentId")
     suspend fun clearForStudent(studentId: String)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAll(attendance: List<AttendanceEntity>)
+
+    @Query("DELETE FROM attendance WHERE studentId = :studentId")
+    suspend fun clearForStudent(studentId: Int)
 }
 
 @Dao
@@ -57,6 +60,9 @@ interface TimetableDao {
 interface UserDao {
     @Query("SELECT * FROM users LIMIT 1")
     fun observeCurrent(): Flow<UserEntity?>
+
+    @Query("SELECT * FROM users WHERE userId = :id")
+    suspend fun getById(id: Int): UserEntity?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(user: UserEntity)
