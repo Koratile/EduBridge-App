@@ -130,7 +130,7 @@ data class Timetable(
 // ============================================================
 
 data class Notice(
-    val id: String,
+    val id: Int,
     val title: String,
     val body: String,
     val audienceRole: String? = null,

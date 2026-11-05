@@ -104,6 +104,7 @@ data class UserEntity(
     @PrimaryKey val userId: Int,
     val name: String,
     val email: String,
+    val username: String,
     val role: Role,
     val language: String,
     val createdAt: Instant,
