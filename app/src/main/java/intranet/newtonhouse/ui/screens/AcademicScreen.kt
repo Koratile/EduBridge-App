@@ -12,25 +12,25 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import intranet.newtonhouse.data.model.Role
-import intranet.newtonhouse.UserSession
+import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.ui.theme.*
 import intranet.newtonhouse.ui.viewmodel.AcademicViewModel
 
 @Composable
 fun AcademicScreen(
-    session: UserSession,
+    user: User,
     studentId: Int,
     academicViewModel: AcademicViewModel
 ) {
-    if (session.role == Role.TEACHER || session.role == Role.HEAD_OF_DEPARTMENT) {
-        TeacherAcademicView(session)
+    if (user.role == Role.TEACHER || user.role == Role.HEAD_OF_DEPARTMENT) {
+        TeacherAcademicView(user)
     } else {
-        StudentAcademicView(session = session, studentId = studentId, academicViewModel = academicViewModel)
+        StudentAcademicView(session = user, studentId = studentId, academicViewModel = academicViewModel)
     }
 }
 
 @Composable
-fun TeacherAcademicView(session: UserSession) {
+fun TeacherAcademicView(user: User) {
     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
         Text("Teacher Academic Portal", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = NewtonNavy)
         Spacer(modifier = Modifier.height(12.dp))
@@ -51,7 +51,7 @@ fun TeacherAcademicView(session: UserSession) {
 
 @Composable
 fun StudentAcademicView(
-    session: UserSession,
+    user: User,
     studentId: Int,
     academicViewModel: AcademicViewModel
 ) {
@@ -59,8 +59,8 @@ fun StudentAcademicView(
     val selectedTab by academicViewModel.selectedTab.collectAsState()
     val subjectSelection = remember { mutableStateListOf("Mathematics", "Physical Sciences", "Information Technology") }
 
-    LaunchedEffect(studentId, session.role) {
-        val isParentOrStudent = session.role == Role.PARENT || session.role == Role.STUDENT
+    LaunchedEffect(studentId, user.role) {
+        val isParentOrStudent = user.role == Role.PARENT || user.role == Role.STUDENT
         academicViewModel.loadMarks(studentId, isParentOrStudent)
     }
 
