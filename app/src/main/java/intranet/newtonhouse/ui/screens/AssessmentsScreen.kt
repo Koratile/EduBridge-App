@@ -14,16 +14,16 @@ import androidx.compose.ui.unit.sp
 import intranet.newtonhouse.R
 import intranet.newtonhouse.data.NewtonFirebaseRepository
 import intranet.newtonhouse.data.model.Role
-import intranet.newtonhouse.model.UserSession
+import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.ui.theme.*
 import kotlinx.coroutines.launch
 
 @Composable
-fun AssessmentsScreen(session: UserSession, studentId: Int) {
+fun AssessmentsScreen(user: User, studentId: Int) {
     val scope = rememberCoroutineScope()
     var markValue by remember { mutableStateOf("") }
     var feedback by remember { mutableStateOf<String?>(null) }
-    val isHod = session.role == Role.HEAD_OF_DEPARTMENT || session.role == Role.ADMIN
+    val isHod = user.role == Role.HEAD_OF_DEPARTMENT || user.role == Role.ADMIN
 
     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
         Text(stringResource(R.string.marks_moderation), fontWeight = FontWeight.Bold, fontSize = 18.sp, color = NewtonNavy)
