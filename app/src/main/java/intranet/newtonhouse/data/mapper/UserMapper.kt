@@ -3,7 +3,6 @@ package intranet.newtonhouse.data.mapper
 import intranet.newtonhouse.data.local.entity.UserEntity
 import intranet.newtonhouse.data.model.Role
 import intranet.newtonhouse.data.model.User
-import intranet.newtonhouse.data.remote.dto.UserProfileDto
 import java.time.Instant
 
 fun UserEntity.toDomain() = User(

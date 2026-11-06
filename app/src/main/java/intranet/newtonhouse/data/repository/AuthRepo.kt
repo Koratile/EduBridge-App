@@ -28,10 +28,10 @@ class AuthRepo @Inject constructor(
     fun observeCurrentUser(): Flow<User?> =
         userDao.observeCurrent().map { it?.toDomain() }
 
-        suspend fun login(usernameOrEmail: String, password: String): Resource<User> {
-        Log.d(TAG, "Login attempt for $usernameOrEmail")
+        suspend fun login(username: String, password: String): Resource<User> {
+        Log.d(TAG, "Login attempt for $username")
         return try {
-            val response = api.login(LoginRequest(usernameOrEmail.trim(), password))
+            val response = api.login(LoginRequest(username = username, password = password))
             val body = response.body()
 
             if (!response.isSuccessful || body?.success != true || body.data == null) {

@@ -2,9 +2,8 @@
 
 import intranet.newtonhouse.data.local.entity.SettingsEntity
 import intranet.newtonhouse.data.model.Message
-import intranet.newtonhouse.data.remote.dto.SettingsDto
 
-fun SettingsEntity.toDomain() = Message.Settings(
+  fun SettingsEntity.toDomain() = Message.Settings(
     userId = userId,
     language = language,
     notificationEnabled = notificationEnabled,
