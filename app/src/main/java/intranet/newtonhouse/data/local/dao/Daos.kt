@@ -6,7 +6,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 import intranet.newtonhouse.data.local.entity.*
-import intranet.newtonhouse.data.model.SyncStatus
+import intranet.newtonhouse.data.remote.model.SyncStatus
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -119,10 +119,10 @@ interface StudentDao {
 @Dao
 interface SettingsDao {
     @Query("SELECT * FROM settings WHERE userId = :userId")
-    fun observe(userId: Int): Flow<SettingsEntity?>
+    fun observe(userId: Int): Flow<SettingsEntity?>   // <-- Must be Int
 
     @Query("SELECT * FROM settings WHERE userId = :userId")
-    suspend fun get(userId: Int): SettingsEntity?
+    suspend fun get(userId: Int): SettingsEntity?     // <-- Must be Int
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(settings: SettingsEntity)

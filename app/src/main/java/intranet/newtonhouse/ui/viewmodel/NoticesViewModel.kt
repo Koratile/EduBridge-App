@@ -4,8 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import intranet.newtonhouse.data.remote.EduBridgeApi
-import intranet.newtonhouse.data.remote.dto.CreateNoticeRequest
-import intranet.newtonhouse.data.remote.dto.EmptyRequest
+import intranet.newtonhouse.data.remote.dto.CreateNoticeDto
 import intranet.newtonhouse.data.remote.dto.NoticeDto
 import intranet.newtonhouse.data.UserPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -48,7 +47,7 @@ class NoticesViewModel @Inject constructor(
                     return@launch
                 }
 
-                val response = api.getNotices("Bearer $token", EmptyRequest())
+                val response = api.getNotices("Bearer $token")
                 val body = response.body()
 
                 if (response.isSuccessful && body?.success == true) {
@@ -88,11 +87,9 @@ class NoticesViewModel @Inject constructor(
                     return@launch
                 }
 
-                val request = CreateNoticeRequest(
+                val request = CreateNoticeDto(
                     noticeName = title.trim(),
-                    description = description.trim(),
-                    noticeType = "General",
-                    isPinned = false
+                    description = description.trim()
                 )
 
                 val response = api.createNotice("Bearer $token", request)

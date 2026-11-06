@@ -32,7 +32,7 @@ object NetworkModule {
                 val token = prefs.getAccessToken()
                 val request = if (token != null) {
                     chain.request().newBuilder()
-                        .addHeader("Authorization", "Bearer $token")
+                        .header("Authorization", "Bearer $token")
                         .build()
                 } else {
                     chain.request()

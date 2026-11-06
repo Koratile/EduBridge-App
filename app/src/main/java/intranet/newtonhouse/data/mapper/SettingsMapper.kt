@@ -1,10 +1,9 @@
-  package intranet.newtonhouse.data.mapper
+package intranet.newtonhouse.data.mapper
 
 import intranet.newtonhouse.data.local.entity.SettingsEntity
-import intranet.newtonhouse.data.model.Message
-import intranet.newtonhouse.data.remote.dto.SettingsDto
+import intranet.newtonhouse.data.remote.model.Settings
 
-fun SettingsEntity.toDomain() = Message.Settings(
+fun SettingsEntity.toDomain() = Settings(
     userId = userId,
     language = language,
     notificationEnabled = notificationEnabled,
@@ -14,7 +13,7 @@ fun SettingsEntity.toDomain() = Message.Settings(
     updatedAt = updatedAt
 )
 
-fun Message.Settings.toEntity() = SettingsEntity(
+fun Settings.toEntity() = SettingsEntity(
     userId = userId,
     language = language,
     notificationEnabled = notificationEnabled,
@@ -22,22 +21,4 @@ fun Message.Settings.toEntity() = SettingsEntity(
     darkModeEnabled = darkModeEnabled,
     weatherCity = weatherCity,
     updatedAt = updatedAt
-)
-
-fun SettingsDto.toEntity(userId: Int) = SettingsEntity(
-    userId = userId,
-    language = language,
-    notificationEnabled = notificationEnabled,
-    biometricEnabled = biometricEnabled,
-    darkModeEnabled = darkModeEnabled,
-    weatherCity = weatherCity,
-    updatedAt = System.currentTimeMillis()
-)
-
-fun Message.Settings.toDto() = SettingsDto(
-    language = language,
-    notificationEnabled = notificationEnabled,
-    biometricEnabled = biometricEnabled,
-    darkModeEnabled = darkModeEnabled,
-    weatherCity = weatherCity
 )

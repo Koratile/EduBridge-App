@@ -6,7 +6,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.ConsentCurrentDto
 import intranet.newtonhouse.data.remote.dto.SignConsentRequest
-import intranet.newtonhouse.data.remote.dto.StudentIdRequest
 import intranet.newtonhouse.data.UserPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -45,7 +44,7 @@ class FormsViewModel @Inject constructor(
             try {
                 val response = api.getStudentConsents(
                     "Bearer $token",
-                    StudentIdRequest(studentId)
+                    studentId
                 )
                 val body = response.body()
                 if (response.isSuccessful && body?.success == true) {

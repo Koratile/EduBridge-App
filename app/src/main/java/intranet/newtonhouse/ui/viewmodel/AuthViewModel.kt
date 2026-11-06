@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-import intranet.newtonhouse.data.model.User
+import intranet.newtonhouse.data.remote.model.User
 
 sealed interface AuthUiState {
     object Idle : AuthUiState
@@ -72,6 +72,16 @@ class AuthViewModel @Inject constructor(
             } else {
                 _state.value = AuthUiState.Error("No saved account found. Please sign in with your password.")
             }
+        }
+    }
+
+    fun logout(onDone: () -> Unit) {
+        // Turned off straight away so the login screen cannot offer the fingerprint prompt.
+        _canUseBiometricLogin.value = false
+        viewModelScope.launch {
+            authRepository.logout()
+            _state.value = AuthUiState.Idle
+            onDone()
         }
     }
 

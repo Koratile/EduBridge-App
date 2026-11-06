@@ -2,7 +2,6 @@ package intranet.newtonhouse.data.repository
 
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.InvoiceDto
-import intranet.newtonhouse.data.remote.dto.StudentIdRequest
 import intranet.newtonhouse.data.UserPreferences
 import intranet.newtonhouse.util.Resource
 import java.io.IOException
@@ -17,8 +16,10 @@ class PaymentsRepo @Inject constructor(
     suspend fun getInvoices(studentId: Int): Resource<List<InvoiceDto>> {
         val token = prefs.getAccessToken() ?: return Resource.Error("Not logged in")
         return try {
-            val response = api.getStudentInvoices(token, StudentIdRequest(studentId))
+            // API fixed to use @Path parameter
+            val response = api.getStudentInvoices(token, studentId)
             val body = response.body()
+
             if (!response.isSuccessful || body?.success != true) {
                 return Resource.Error(body?.message ?: "Failed to fetch invoices")
             }

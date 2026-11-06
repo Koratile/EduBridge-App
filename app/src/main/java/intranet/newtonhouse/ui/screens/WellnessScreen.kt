@@ -9,16 +9,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
-import intranet.newtonhouse.data.model.*
+import intranet.newtonhouse.data.remote.model.*
 import intranet.newtonhouse.ui.theme.*
-
-
 
 @Composable
 fun WellnessScreen(user: User) {
     val incidents = remember {
         listOf(
-            Message.IncidentItem(
+            IncidentItem(
                 id = 1,
                 studentName = "Student Wellness Record",
                 severity = "Normal",

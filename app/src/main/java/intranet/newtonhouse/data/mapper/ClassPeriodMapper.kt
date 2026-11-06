@@ -1,7 +1,7 @@
 package intranet.newtonhouse.data.mapper
 
 import intranet.newtonhouse.data.local.entity.ClassPeriodEntity
-import intranet.newtonhouse.data.model.ClassPeriod
+import intranet.newtonhouse.data.remote.model.ClassPeriod
 import intranet.newtonhouse.data.remote.dto.TimetableDto
 import java.time.LocalTime
 

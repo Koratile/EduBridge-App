@@ -3,8 +3,8 @@ package intranet.newtonhouse.ui.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import intranet.newtonhouse.data.model.Notice
-import intranet.newtonhouse.data.model.Student
+import intranet.newtonhouse.data.remote.model.Notice
+import intranet.newtonhouse.data.remote.model.Student
 import intranet.newtonhouse.data.repository.*
 import intranet.newtonhouse.util.Resource
 import kotlinx.coroutines.flow.MutableStateFlow

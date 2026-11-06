@@ -6,7 +6,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.AssessmentItemDto
 import intranet.newtonhouse.data.remote.dto.MarkRecordDto
-import intranet.newtonhouse.data.remote.dto.StudentIdRequest
 import intranet.newtonhouse.data.UserPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -43,10 +42,10 @@ class AcademicViewModel @Inject constructor(
                     return@launch
                 }
 
-                val marksResponse = api.getStudentMarks("Bearer $token", StudentIdRequest(studentId))
+                val marksResponse = api.getStudentMarks("Bearer $token", studentId)
                 val marks = marksResponse.body()?.data.orEmpty()
 
-                val assessmentsResponse = api.getStudentAssessments("Bearer $token", StudentIdRequest(studentId))
+                val assessmentsResponse = api.getStudentAssessments("Bearer $token", studentId)
                 val assessments = assessmentsResponse.body()?.data.orEmpty()
 
                 _state.value = AcademicUiState(

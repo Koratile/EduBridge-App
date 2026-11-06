@@ -2,16 +2,20 @@ package intranet.newtonhouse.data.repository
 
 import android.util.Log
 import intranet.newtonhouse.data.UserPreferences
+import intranet.newtonhouse.data.local.EduBridgeDatabase
 import intranet.newtonhouse.data.local.dao.UserDao
 import intranet.newtonhouse.data.local.entity.UserEntity
-import intranet.newtonhouse.data.model.Role
-import intranet.newtonhouse.data.model.User
+import intranet.newtonhouse.data.remote.model.Role
+import intranet.newtonhouse.data.remote.model.User
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.LoginRequest
+import intranet.newtonhouse.util.OfflineCache
 import intranet.newtonhouse.util.Resource
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.time.Instant
 import javax.inject.Inject
@@ -21,17 +25,19 @@ import javax.inject.Singleton
 class AuthRepo @Inject constructor(
     private val api: EduBridgeApi,
     private val userDao: UserDao,
-    private val prefs: UserPreferences
+    private val prefs: UserPreferences,
+    private val database: EduBridgeDatabase,
+    private val offlineCache: OfflineCache
 ) {
     private companion object { const val TAG = "AuthRepo" }
 
     fun observeCurrentUser(): Flow<User?> =
         userDao.observeCurrent().map { it?.toDomain() }
 
-        suspend fun login(usernameOrEmail: String, password: String): Resource<User> {
-        Log.d(TAG, "Login attempt for $usernameOrEmail")
+    suspend fun login(username: String, password: String): Resource<User> {
+        Log.d(TAG, "Login attempt for $username")
         return try {
-            val response = api.login(LoginRequest(usernameOrEmail.trim(), password))
+            val response = api.login(LoginRequest(username = username, password = password))
             val body = response.body()
 
             if (!response.isSuccessful || body?.success != true || body.data == null) {
@@ -39,6 +45,13 @@ class AuthRepo @Inject constructor(
             }
 
             val loginData = body.data!!
+
+            // Without a sign-out, the last user's data is still here when someone else logs in.
+            val previousUser = userDao.observeCurrent().first()
+            if (previousUser != null && previousUser.userId != loginData.user.userID) {
+                clearSavedData()
+            }
+
             prefs.saveAccessToken(loginData.token)
 
             val entity = UserEntity(
@@ -64,16 +77,12 @@ class AuthRepo @Inject constructor(
     }
 
     suspend fun getSavedUser(): User? {
+        // After a restart the token is only on disk, so read it back into memory first.
+        prefs.loadToken()
         val token = prefs.getAccessToken()
-        if (token.isNullOrBlank()) {
-            return null
-        }
+        if (token.isNullOrBlank()) return null
 
-        val savedUser = userDao.observeCurrent().first()
-        if (savedUser == null) {
-            return null
-        }
-
+        val savedUser = userDao.observeCurrent().first() ?: return null
         return savedUser.toDomain()
     }
 
@@ -84,7 +93,12 @@ class AuthRepo @Inject constructor(
     suspend fun logout() {
         Log.i(TAG, "Logging out")
         prefs.clearSession()
-        userDao.clear()
+        clearSavedData()
+    }
+
+    private suspend fun clearSavedData() {
+        withContext(Dispatchers.IO) { database.clearAllTables() }
+        offlineCache.clear()
     }
 
     private fun UserEntity.toDomain() = User(

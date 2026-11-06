@@ -4,11 +4,10 @@ import android.util.Log
 import intranet.newtonhouse.data.local.dao.NoticeDao
 import intranet.newtonhouse.data.local.entity.NoticeEntity
 import intranet.newtonhouse.data.remote.EduBridgeApi
-import intranet.newtonhouse.data.remote.dto.CreateNoticeRequest
-import intranet.newtonhouse.data.remote.dto.EmptyRequest
+import intranet.newtonhouse.data.remote.dto.CreateNoticeDto
 import intranet.newtonhouse.data.UserPreferences
-import intranet.newtonhouse.data.model.Notice
-import intranet.newtonhouse.data.model.NoticePriority
+import intranet.newtonhouse.data.remote.model.Notice
+import intranet.newtonhouse.data.remote.model.NoticePriority
 import intranet.newtonhouse.data.remote.dto.NoticeDto
 import intranet.newtonhouse.util.Resource
 import kotlinx.coroutines.flow.Flow
@@ -34,11 +33,14 @@ class CommunicationRepo @Inject constructor(
     suspend fun refreshNotices(): Resource<List<Notice>> {
         val token = prefs.getAccessToken() ?: return Resource.Error("Not logged in")
         return try {
-            val response = api.getNotices(token, EmptyRequest())
+            // API fixed: removed EmptyRequest()
+            val response = api.getNotices(token)
             val body = response.body()
+
             if (!response.isSuccessful || body?.success != true) {
                 return Resource.Error(body?.message ?: "Failed to fetch notices")
             }
+
             val dtos = body.data ?: emptyList()
             noticeDao.upsertAll(dtos.map { it.toEntity() })
             Resource.Success(dtos.map { it.toDomain() })
@@ -51,12 +53,13 @@ class CommunicationRepo @Inject constructor(
     suspend fun createNotice(title: String, body: String): Resource<Unit> {
         val token = prefs.getAccessToken() ?: return Resource.Error("Not logged in")
         return try {
+            // API fixed: using CreateNoticeDto matching C# CreateNoticeDto
             val response = api.createNotice(
                 token,
-                CreateNoticeRequest(noticeName = title, description = body)
+                CreateNoticeDto(noticeName = title, description = body)
             )
             if (response.isSuccessful && response.body()?.success == true) {
-                refreshNotices()   // refresh cache after posting
+                refreshNotices() // refresh cache after posting
                 Resource.Success(Unit)
             } else {
                 Resource.Error(response.body()?.message ?: "Failed to post notice")
@@ -86,19 +89,19 @@ class CommunicationRepo @Inject constructor(
         title = noticeName,
         body = description ?: "",
         audienceRole = noticeType,
-        gradeId = gradeID.toString(),
+        gradeId = gradeID?.toString() ?: "",
         priority = NoticePriority.fromString(noticeType),
         publishedAt = runCatching { Instant.parse(datePosted) }.getOrDefault(Instant.now()),
         expiresAt = null,
         isRead = false
     )
 
-    private fun intranet.newtonhouse.data.remote.dto.NoticeDto.toDomain() = Notice(
+    private fun NoticeDto.toDomain() = Notice(
         id = noticeID,
         title = noticeName,
         body = description ?: "",
         audienceRole = noticeType,
-        gradeId = gradeID.toString(),
+        gradeId = gradeID?.toString(),
         publishedAt = runCatching { Instant.parse(datePosted) }.getOrDefault(Instant.now()),
         expiresAt = null,
         isRead = false

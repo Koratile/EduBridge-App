@@ -5,9 +5,8 @@ import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.local.dao.StudentDao
 import intranet.newtonhouse.data.mapper.toDomain
 import intranet.newtonhouse.data.mapper.toEntity
-import intranet.newtonhouse.data.model.Student
+import intranet.newtonhouse.data.remote.model.Student
 import intranet.newtonhouse.data.remote.dto.CreateStudentWithParentRequest
-import intranet.newtonhouse.data.remote.dto.EmptyRequest
 import intranet.newtonhouse.util.Resource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
@@ -32,33 +31,25 @@ class StudentRepo(
         return try {
             val token = tokenProvider() ?: return Resource.Error("Not logged in")
 
-            // 1. Call API — wrapped response
-            val response = api.getLinkedStudents(
-                token = "Bearer $token",
-                request = EmptyRequest()
-            )
+            // API Fixed: GET /api/People/students
+            val response = api.getStudents(token = "Bearer $token")
 
-            // 2. Check HTTP status
             if (!response.isSuccessful) {
                 return Resource.Error("Failed to fetch students (HTTP ${response.code()})")
             }
 
-            // 3. Unwrap ApiResponse<List<StudentDto>> → List<StudentDto>
             val body = response.body()
             if (body?.success != true) {
                 return Resource.Error(body?.message ?: "API returned failure")
             }
-            val dtos = body.data.orEmpty()
 
+            val dtos = body.data.orEmpty()
             if (dtos.isEmpty()) {
-                Log.w(TAG, "API returned empty student list")
                 return Resource.Empty("No students found")
             }
 
-            // 4. Map DTO → Domain once, then persist
             val domains = dtos.map { it.toDomain() }
             dao.upsertAll(domains.map { it.toEntity() })
-            Log.d(TAG, "Cached ${domains.size} students")
             Resource.Success(domains)
 
         } catch (e: CancellationException) {
@@ -74,35 +65,29 @@ class StudentRepo(
 
     suspend fun createStudentWithParent(
         request: CreateStudentWithParentRequest
-    ): Resource<Student> {
+    ): Resource<Boolean> {
         Log.d(TAG, "Creating student + parent")
         return try {
             val token = tokenProvider() ?: return Resource.Error("Not logged in")
 
-            // 1. Call API — wrapped response
+            // API Fixed: POST /api/Admin/students/with-parent
             val response = api.createStudentWithParent(
                 token = "Bearer $token",
-                body = request
+                request = request
             )
 
-            // 2. Check HTTP status
             if (!response.isSuccessful) {
                 return Resource.Error("Failed to create student (HTTP ${response.code()})")
             }
 
-            // 3. Unwrap ApiResponse<StudentDto> → StudentDto
             val body = response.body()
-            if (body?.success != true) {
-                return Resource.Error(body?.message ?: "API returned failure")
+            if (body?.success == true) {
+                // Note: The API returns a boolean, not the StudentDto.
+                // You may want to call refreshStudents() here if you need the new student in the list immediately.
+                Resource.Success(true)
+            } else {
+                Resource.Error(body?.message ?: "API returned failure")
             }
-            val dto = body.data
-                ?: return Resource.Error("Empty response from server")
-
-            // 4. Persist + return
-            val domain = dto.toDomain()
-            dao.upsertAll(listOf(domain.toEntity()))
-            Log.d(TAG, "Created student ${domain.id}")
-            Resource.Success(domain)
 
         } catch (e: CancellationException) {
             throw e

@@ -27,14 +27,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import intranet.newtonhouse.data.model.Role
-import intranet.newtonhouse.data.model.Student
-import intranet.newtonhouse.data.model.User
+import intranet.newtonhouse.data.remote.model.*
 import intranet.newtonhouse.ui.components.EventScheduleRow
 import intranet.newtonhouse.ui.components.KpiSummaryCard
+import intranet.newtonhouse.ui.components.SubjectGradeRow
 import intranet.newtonhouse.ui.theme.NewtonNavy
 import intranet.newtonhouse.ui.theme.NewtonTealPrimary
 import intranet.newtonhouse.ui.viewmodel.DashboardUiState
+import kotlin.collections.isNotEmpty
+import kotlin.collections.take
 
 @Composable
 fun RoleBasedDashboardScreen(
@@ -262,7 +263,7 @@ fun RoleBasedDashboardScreen(
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFF2563EB),
-                            modifier = Modifier.clickable { onNavigate("/academic") }
+                            modifier = Modifier.clickable { onNavigate("academic") }
                         )
                     }
 
@@ -271,9 +272,9 @@ fun RoleBasedDashboardScreen(
                     state.subjectBreakdown.entries.take(4).forEach { (subject, avg) ->
                         SubjectGradeRow(
                             subject = subject,
-                            scoreText = "${"%.0f".format(avg)}%",
-                            progress = (avg / 100.0).toFloat(),
-                            color = when {
+                            percentageText = "${"%.0f".format(avg)}%",
+                            progressFraction = (avg / 100.0).toFloat(),
+                            progressColor = when {
                                 avg >= 80 -> Color(0xFF10B981)
                                 avg >= 70 -> Color(0xFF2563EB)
                                 avg >= 60 -> Color(0xFF0D6E7E)
@@ -313,7 +314,7 @@ fun RoleBasedDashboardScreen(
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF2563EB),
-                        modifier = Modifier.clickable { onNavigate("/notices") }
+                        modifier = Modifier.clickable { onNavigate("notices") }
                     )
                 }
 
@@ -334,9 +335,4 @@ fun RoleBasedDashboardScreen(
             }
         }
     }
-}
-
-@Composable
-fun SubjectGradeRow(subject: String, scoreText: String, progress: Float, color: Color) {
-    TODO("Not yet implemented")
 }

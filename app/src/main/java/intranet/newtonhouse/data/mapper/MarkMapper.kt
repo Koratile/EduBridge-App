@@ -1,7 +1,7 @@
 package intranet.newtonhouse.data.mapper
 
 import intranet.newtonhouse.data.local.entity.MarkEntity
-import intranet.newtonhouse.data.model.Mark
+import intranet.newtonhouse.data.remote.model.Mark
 import intranet.newtonhouse.data.remote.dto.MarkRecordDto
 import java.time.Instant
 
@@ -28,6 +28,6 @@ fun MarkRecordDto.toMarkEntity(studentId: Int, subjectId: Int) = MarkEntity(
     subjectName = subject,
     assessmentName = assessmentName,
     score = markObtained,
-    academicPeriod = assessmentType,
+    academicPeriod = assessmentType.toString(),
     updatedAt = Instant.now()
 )

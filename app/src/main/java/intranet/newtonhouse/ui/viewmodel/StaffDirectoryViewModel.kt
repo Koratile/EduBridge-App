@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import intranet.newtonhouse.data.remote.EduBridgeApi
-import intranet.newtonhouse.data.remote.dto.EmptyRequest
 import intranet.newtonhouse.data.remote.dto.StaffDto
 import intranet.newtonhouse.data.UserPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -51,7 +50,7 @@ class StaffDirectoryViewModel @Inject constructor(
                     return@launch
                 }
 
-                val response = api.getStaff("Bearer $token", EmptyRequest())
+                val response = api.getStaff("Bearer $token")
                 val body = response.body()
 
                 if (!response.isSuccessful || body?.success != true) {

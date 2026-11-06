@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import intranet.newtonhouse.data.remote.EduBridgeApi
-import intranet.newtonhouse.data.remote.dto.EmptyRequest
 import intranet.newtonhouse.data.remote.dto.StudentDto
 import intranet.newtonhouse.data.UserPreferences
 import intranet.newtonhouse.util.Resource
@@ -41,7 +40,7 @@ class StudentsViewModel @Inject constructor(
             }
 
             try {
-                val response = api.getStudents("Bearer $token", EmptyRequest())
+                val response = api.getStudents("Bearer $token")
                 val body = response.body()
                 if (response.isSuccessful && body?.success == true) {
                     _students.value = body.data ?: emptyList()
