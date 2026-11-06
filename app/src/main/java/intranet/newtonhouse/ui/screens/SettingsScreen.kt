@@ -22,14 +22,17 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import intranet.newtonhouse.R
+import intranet.newtonhouse.data.remote.model.User
+import intranet.newtonhouse.ui.viewmodel.AppPreferencesViewModel
 import intranet.newtonhouse.ui.viewmodel.BiometricViewModel
 import intranet.newtonhouse.util.BiometricHelper
+import intranet.newtonhouse.util.InputValidator
 import intranet.newtonhouse.ui.theme.*
-import intranet.newtonhouse.data.model.*
 
 @Composable
 fun SettingsScreen(
@@ -37,9 +40,11 @@ fun SettingsScreen(
     ttsEnabled: Boolean,
     onToggleTts: () -> Unit,
     onLogout: () -> Unit,
-    biometricViewModel: BiometricViewModel = hiltViewModel()
+    biometricViewModel: BiometricViewModel = hiltViewModel(),
+    onOpenLanguage: () -> Unit = {},
+    appPreferencesViewModel: AppPreferencesViewModel = hiltViewModel()
 ) {
-    var pushNotifications by remember { mutableStateOf(true) }
+    val pushNotifications by appPreferencesViewModel.notificationsEnabled.collectAsState()
     var showChangePasswordDialog by remember { mutableStateOf(false) }
     var feedbackMsg by remember { mutableStateOf<String?>(null) }
     val biometricLock by biometricViewModel.isEnabled.collectAsState()
@@ -51,6 +56,9 @@ fun SettingsScreen(
     val biometricNotAvailableText = stringResource(R.string.biometric_not_available)
     val biometricOnText = stringResource(R.string.biometric_turned_on)
     val biometricOffText = stringResource(R.string.biometric_turned_off)
+    val cacheClearedText = stringResource(R.string.settings_cache_cleared)
+    val contactingSupportText = stringResource(R.string.settings_contacting_support)
+    val passwordUpdatedText = stringResource(R.string.settings_password_updated)
 
     fun onBiometricSwitchChanged(turnOn: Boolean) {
         if (turnOn == false) {
@@ -91,8 +99,8 @@ fun SettingsScreen(
             .verticalScroll(rememberScrollState())
             .padding(16.dp)
     ) {
-        Text("App Settings & Preferences", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = NewtonNavy)
-        Text("Manage profile, notifications, security & AI navigator options", fontSize = 12.sp, color = NewtonTextMuted)
+        Text(stringResource(R.string.settings_heading), fontWeight = FontWeight.Bold, fontSize = 18.sp, color = NewtonNavy)
+        Text(stringResource(R.string.settings_subheading), fontSize = 12.sp, color = NewtonTextMuted)
         Spacer(modifier = Modifier.height(14.dp))
 
         // -----------------------------------------------------
@@ -127,7 +135,7 @@ fun SettingsScreen(
 
                 Column(modifier = Modifier.weight(1f)) {
                     Text(user.name.ifEmpty { user.email }, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = NewtonNavy)
-                    Text("Email: ${user.email} • Role: ${user.role.name}", fontSize = 12.sp, color = NewtonTextMuted)
+                    Text(stringResource(R.string.settings_profile_line, user.email, user.role.name), fontSize = 12.sp, color = NewtonTextMuted)
                 }
 
                 Surface(
@@ -150,7 +158,7 @@ fun SettingsScreen(
         // -----------------------------------------------------
         // 2. PREFERENCES & NOTIFICATION SETTINGS
         // -----------------------------------------------------
-        Text("App Preferences", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = NewtonTextDark)
+        Text(stringResource(R.string.settings_app_preferences), fontWeight = FontWeight.Bold, fontSize = 14.sp, color = NewtonTextDark)
         Spacer(modifier = Modifier.height(8.dp))
 
         Card(
@@ -161,27 +169,34 @@ fun SettingsScreen(
         ) {
             Column(modifier = Modifier.padding(vertical = 4.dp)) {
                 SettingsSwitchRow(
-                    title = "Newton Navigator Voice (TTS)",
-                    subtitle = "Read AI assistant answers aloud using speech synthesis",
+                    title = stringResource(R.string.settings_tts),
+                    subtitle = stringResource(R.string.settings_tts_subtitle),
                     icon = Icons.AutoMirrored.Filled.VolumeUp,
                     checked = ttsEnabled,
                     onCheckedChange = { onToggleTts() }
                 )
                 HorizontalDivider(color = Color(0xFFF1F5F9))
                 SettingsSwitchRow(
-                    title = "Push Notifications (FCM)",
-                    subtitle = "Receive real-time circulars, marks & fee alerts",
+                    title = stringResource(R.string.settings_push_notifications),
+                    subtitle = stringResource(R.string.settings_push_notifications_subtitle),
                     icon = Icons.Outlined.Notifications,
                     checked = pushNotifications,
-                    onCheckedChange = { pushNotifications = it }
+                    onCheckedChange = { appPreferencesViewModel.setNotificationsEnabled(it) }
                 )
                 HorizontalDivider(color = Color(0xFFF1F5F9))
                 SettingsSwitchRow(
-                    title = "Biometric Lock",
-                    subtitle = "Require fingerprint/PIN to open portal",
+                    title = stringResource(R.string.settings_biometric),
+                    subtitle = stringResource(R.string.settings_biometric_subtitle),
                     icon = Icons.Default.Lock,
                     checked = biometricLock,
                     onCheckedChange = { onBiometricSwitchChanged(it) }
+                )
+                HorizontalDivider(color = Color(0xFFF1F5F9))
+                SettingsActionRow(
+                    title = stringResource(R.string.settings_language),
+                    subtitle = stringResource(R.string.settings_language_subtitle),
+                    icon = Icons.Outlined.Language,
+                    onClick = { onOpenLanguage() }
                 )
             }
         }
@@ -191,7 +206,7 @@ fun SettingsScreen(
         // -----------------------------------------------------
         // 3. ACCOUNT SECURITY & PRIVACY
         // -----------------------------------------------------
-        Text("Security & Support", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = NewtonTextDark)
+        Text(stringResource(R.string.settings_security_support), fontWeight = FontWeight.Bold, fontSize = 14.sp, color = NewtonTextDark)
         Spacer(modifier = Modifier.height(8.dp))
 
         Card(
@@ -202,24 +217,24 @@ fun SettingsScreen(
         ) {
             Column {
                 SettingsActionRow(
-                    title = "Change Account Password",
-                    subtitle = "Update your Newton House intranet credentials",
+                    title = stringResource(R.string.settings_change_password),
+                    subtitle = stringResource(R.string.settings_change_password_subtitle),
                     icon = Icons.Outlined.Lock,
                     onClick = { showChangePasswordDialog = true }
                 )
                 HorizontalDivider(color = Color(0xFFF1F5F9))
                 SettingsActionRow(
-                    title = "Clear Cache & Re-Sync Database",
-                    subtitle = "Force fresh re-sync from Cloud Server",
+                    title = stringResource(R.string.settings_clear_cache),
+                    subtitle = stringResource(R.string.settings_clear_cache_subtitle),
                     icon = Icons.Default.Refresh,
-                    onClick = { feedbackMsg = "Database cache cleared & re-synced successfully." }
+                    onClick = { feedbackMsg = cacheClearedText }
                 )
                 HorizontalDivider(color = Color(0xFFF1F5F9))
                 SettingsActionRow(
-                    title = "Helpdesk & Technical Support",
-                    subtitle = "Email support@newtonhouse.co.za",
+                    title = stringResource(R.string.settings_helpdesk),
+                    subtitle = stringResource(R.string.settings_helpdesk_subtitle),
                     icon = Icons.AutoMirrored.Filled.Help,
-                    onClick = { feedbackMsg = "Contacting support at support@newtonhouse.co.za" }
+                    onClick = { feedbackMsg = contactingSupportText }
                 )
             }
         }
@@ -255,12 +270,12 @@ fun SettingsScreen(
         ) {
             Icon(Icons.AutoMirrored.Filled.ExitToApp, contentDescription = null)
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Sign Out of Portal", fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.settings_sign_out), fontWeight = FontWeight.Bold)
         }
 
         Spacer(modifier = Modifier.height(16.dp))
         Text(
-            text = "Newton House Student Intranet • Version 1.0.0 (Build 2026.1)",
+            text = stringResource(R.string.settings_version),
             fontSize = 11.sp,
             color = NewtonTextMuted,
             modifier = Modifier.align(Alignment.CenterHorizontally)
@@ -271,24 +286,41 @@ fun SettingsScreen(
     if (showChangePasswordDialog) {
         var oldPass by remember { mutableStateOf("") }
         var newPass by remember { mutableStateOf("") }
+        var showPasswordErrors by remember { mutableStateOf(false) }
+        val oldPassErrorId = InputValidator.getPasswordError(oldPass)
+        val newPassErrorId = InputValidator.getNewPasswordError(newPass)
         AlertDialog(
             onDismissRequest = { showChangePasswordDialog = false },
-            title = { Text("Change Password", fontWeight = FontWeight.Bold) },
+            title = { Text(stringResource(R.string.change_password), fontWeight = FontWeight.Bold) },
             text = {
                 Column {
                     OutlinedTextField(
                         value = oldPass,
-                        onValueChange = { oldPass = it },
-                        label = { Text("Current Password") },
+                        onValueChange = { oldPass = InputValidator.truncate(it, InputValidator.MAX_PASSWORD_LENGTH) },
+                        label = { Text(stringResource(R.string.settings_current_password)) },
                         singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        isError = showPasswordErrors && oldPassErrorId != null,
+                        supportingText = {
+                            if (showPasswordErrors && oldPassErrorId != null) {
+                                Text(stringResource(oldPassErrorId), color = NewtonRed)
+                            }
+                        },
                         modifier = Modifier.fillMaxWidth()
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     OutlinedTextField(
                         value = newPass,
-                        onValueChange = { newPass = it },
-                        label = { Text("New Password (min 8 chars)") },
+                        onValueChange = { newPass = InputValidator.truncate(it, InputValidator.MAX_PASSWORD_LENGTH) },
+                        label = { Text(stringResource(R.string.settings_new_password)) },
                         singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        isError = showPasswordErrors && newPassErrorId != null,
+                        supportingText = {
+                            if (showPasswordErrors && newPassErrorId != null) {
+                                Text(stringResource(newPassErrorId), color = NewtonRed)
+                            }
+                        },
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -296,19 +328,20 @@ fun SettingsScreen(
             confirmButton = {
                 Button(
                     onClick = {
-                        if (newPass.length >= 8) {
-                            feedbackMsg = "Password updated successfully."
+                        showPasswordErrors = true
+                        if (oldPassErrorId == null && newPassErrorId == null) {
+                            feedbackMsg = passwordUpdatedText
                             showChangePasswordDialog = false
                         }
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = NewtonNavy)
                 ) {
-                    Text("Update")
+                    Text(stringResource(R.string.settings_update))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showChangePasswordDialog = false }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.action_cancel))
                 }
             }
         )
