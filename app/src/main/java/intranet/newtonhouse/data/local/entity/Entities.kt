@@ -2,10 +2,10 @@ package intranet.newtonhouse.data.local.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import intranet.newtonhouse.data.model.AttendanceStatus
-import intranet.newtonhouse.data.model.NoticePriority
-import intranet.newtonhouse.data.model.Role
-import intranet.newtonhouse.data.model.SyncStatus
+import intranet.newtonhouse.data.remote.model.AttendanceStatus
+import intranet.newtonhouse.data.remote.model.NoticePriority
+import intranet.newtonhouse.data.remote.model.Role
+import intranet.newtonhouse.data.remote.model.SyncStatus
 import java.time.Instant
 
 @Entity(tableName = "attendance")

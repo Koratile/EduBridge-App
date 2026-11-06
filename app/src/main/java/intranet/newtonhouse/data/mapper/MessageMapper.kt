@@ -1,7 +1,7 @@
 package intranet.newtonhouse.data.mapper
 
 import intranet.newtonhouse.data.local.entity.MessageEntity
-import intranet.newtonhouse.data.model.Message
+import intranet.newtonhouse.data.remote.model.Message
 import java.time.Instant
 
 fun MessageEntity.toDomain() = Message(

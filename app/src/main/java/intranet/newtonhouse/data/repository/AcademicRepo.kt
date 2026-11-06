@@ -5,9 +5,9 @@ import intranet.newtonhouse.data.local.dao.AttendanceDao
 import intranet.newtonhouse.data.local.dao.MarkDao
 import intranet.newtonhouse.data.local.entity.AttendanceEntity
 import intranet.newtonhouse.data.local.entity.MarkEntity
-import intranet.newtonhouse.data.model.AttendanceStatus
-import intranet.newtonhouse.data.model.Mark
-import intranet.newtonhouse.data.model.Attendance
+import intranet.newtonhouse.data.remote.model.AttendanceStatus
+import intranet.newtonhouse.data.remote.model.Mark
+import intranet.newtonhouse.data.remote.model.Attendance
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.MarkRecordDto
 import intranet.newtonhouse.data.remote.dto.StudentIdRequest

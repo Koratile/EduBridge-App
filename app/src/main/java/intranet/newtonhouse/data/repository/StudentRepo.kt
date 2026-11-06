@@ -5,7 +5,7 @@ import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.local.dao.StudentDao
 import intranet.newtonhouse.data.mapper.toDomain
 import intranet.newtonhouse.data.mapper.toEntity
-import intranet.newtonhouse.data.model.Student
+import intranet.newtonhouse.data.remote.model.Student
 import intranet.newtonhouse.data.remote.dto.CreateStudentWithParentRequest
 import intranet.newtonhouse.data.remote.dto.EmptyRequest
 import intranet.newtonhouse.util.Resource

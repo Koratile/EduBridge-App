@@ -6,7 +6,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 import intranet.newtonhouse.data.local.entity.*
-import intranet.newtonhouse.data.model.SyncStatus
+import intranet.newtonhouse.data.remote.model.SyncStatus
 import kotlinx.coroutines.flow.Flow
 
 @Dao

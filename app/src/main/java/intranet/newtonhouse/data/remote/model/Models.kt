@@ -1,4 +1,4 @@
-package intranet.newtonhouse.data.model
+package intranet.newtonhouse.data.remote.model
 
 import java.time.Instant
 import java.time.LocalTime

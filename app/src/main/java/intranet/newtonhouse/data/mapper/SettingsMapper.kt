@@ -1,7 +1,7 @@
   package intranet.newtonhouse.data.mapper
 
 import intranet.newtonhouse.data.local.entity.SettingsEntity
-import intranet.newtonhouse.data.model.Message
+import intranet.newtonhouse.data.remote.model.Message
 
   fun SettingsEntity.toDomain() = Message.Settings(
     userId = userId,

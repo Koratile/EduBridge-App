@@ -10,7 +10,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.fragment.app.FragmentActivity
 import dagger.hilt.android.AndroidEntryPoint
-import intranet.newtonhouse.data.model.User
+import intranet.newtonhouse.data.remote.model.User
 import intranet.newtonhouse.ui.navigation.AppNavHost
 import intranet.newtonhouse.ui.screens.LoginScreen
 import intranet.newtonhouse.ui.theme.NewtonHouseTheme

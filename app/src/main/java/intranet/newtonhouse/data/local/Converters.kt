@@ -3,10 +3,10 @@ package intranet.newtonhouse.data.local
 import androidx.room.TypeConverter
 import java.time.Instant
 import java.time.LocalTime
-import intranet.newtonhouse.data.model.Role
-import intranet.newtonhouse.data.model.AttendanceStatus
-import intranet.newtonhouse.data.model.NoticePriority
-import intranet.newtonhouse.data.model.SyncStatus
+import intranet.newtonhouse.data.remote.model.Role
+import intranet.newtonhouse.data.remote.model.AttendanceStatus
+import intranet.newtonhouse.data.remote.model.NoticePriority
+import intranet.newtonhouse.data.remote.model.SyncStatus
 
 class Converters {
 

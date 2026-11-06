@@ -1,7 +1,7 @@
 package intranet.newtonhouse.data.mapper
 
 import intranet.newtonhouse.data.local.entity.StudentEntity
-import intranet.newtonhouse.data.model.Student
+import intranet.newtonhouse.data.remote.model.Student
 import intranet.newtonhouse.data.remote.dto.StudentDto
 
 // ============================================================

@@ -7,8 +7,8 @@ import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.CreateNoticeRequest
 import intranet.newtonhouse.data.remote.dto.EmptyRequest
 import intranet.newtonhouse.data.UserPreferences
-import intranet.newtonhouse.data.model.Notice
-import intranet.newtonhouse.data.model.NoticePriority
+import intranet.newtonhouse.data.remote.model.Notice
+import intranet.newtonhouse.data.remote.model.NoticePriority
 import intranet.newtonhouse.data.remote.dto.NoticeDto
 import intranet.newtonhouse.util.Resource
 import kotlinx.coroutines.flow.Flow
