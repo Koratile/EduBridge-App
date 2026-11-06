@@ -9,11 +9,14 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.fragment.app.FragmentActivity
+import androidx.hilt.navigation.compose.hiltViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import intranet.newtonhouse.data.remote.model.User
+import intranet.newtonhouse.ui.components.LanguageProvider
 import intranet.newtonhouse.ui.navigation.AppNavHost
 import intranet.newtonhouse.ui.screens.LoginScreen
 import intranet.newtonhouse.ui.theme.NewtonHouseTheme
+import intranet.newtonhouse.ui.viewmodel.AppPreferencesViewModel
 
 @AndroidEntryPoint
 class MainActivity : FragmentActivity() {
@@ -23,23 +26,28 @@ class MainActivity : FragmentActivity() {
         enableEdgeToEdge()
 
         setContent {
-            NewtonHouseTheme {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
-                ) {
-                    var currentUser by remember { mutableStateOf<User?>(null) }
+            val appPreferencesViewModel: AppPreferencesViewModel = hiltViewModel()
+            val languageCode by appPreferencesViewModel.languageCode.collectAsState()
 
-                    val user = currentUser
-                    if (user == null) {
-                        LoginScreen(
-                            onLoginSuccess = { loggedInUser -> currentUser = loggedInUser }
-                        )
-                    } else {
-                        AppNavHost(
-                            user = currentUser!!,
-                            onLogout = { currentUser = null }
-                        )
+            LanguageProvider(languageCode = languageCode) {
+                NewtonHouseTheme {
+                    Surface(
+                        modifier = Modifier.fillMaxSize(),
+                        color = MaterialTheme.colorScheme.background
+                    ) {
+                        var currentUser by remember { mutableStateOf<User?>(null) }
+
+                        val user = currentUser
+                        if (user == null) {
+                            LoginScreen(
+                                onLoginSuccess = { loggedInUser -> currentUser = loggedInUser }
+                            )
+                        } else {
+                            AppNavHost(
+                                user = currentUser!!,
+                                onLogout = { currentUser = null }
+                            )
+                        }
                     }
                 }
             }
