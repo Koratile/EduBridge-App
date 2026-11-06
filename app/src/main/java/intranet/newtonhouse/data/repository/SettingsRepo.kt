@@ -4,11 +4,7 @@ import android.util.Log
 import intranet.newtonhouse.data.local.dao.SettingsDao
 import intranet.newtonhouse.data.mapper.toDomain
 import intranet.newtonhouse.data.mapper.toEntity
-import intranet.newtonhouse.data.local.dao.*
-import intranet.newtonhouse.data.mapper.*
-import intranet.newtonhouse.data.*
-import intranet.newtonhouse.data.remote.*
-import intranet.newtonhouse.data.model.*
+import intranet.newtonhouse.data.remote.model.Message.Settings
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.UserPreferences
 import intranet.newtonhouse.util.Resource
