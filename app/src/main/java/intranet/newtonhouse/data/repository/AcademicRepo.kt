@@ -11,6 +11,7 @@ import intranet.newtonhouse.data.remote.model.Attendance
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.MarkRecordDto
 import intranet.newtonhouse.data.UserPreferences
+import intranet.newtonhouse.data.remote.dto.SubjectSummaryDto
 import intranet.newtonhouse.util.Resource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -75,6 +76,25 @@ class AcademicRepo @Inject constructor(
             Resource.Empty("Attendance sync not yet implemented on server")
         } catch (e: Exception) {
             Resource.Error("Offline", e)
+        }
+    }
+    suspend fun refreshSubjects(studentId: Int): Resource<List<SubjectSummaryDto>> {
+        val token = prefs.getAccessToken() ?: return Resource.Error("Not logged in")
+        return try {
+            val response = api.getStudentSubjects("Bearer $token", studentId)
+            val body = response.body()
+
+            if (!response.isSuccessful || body?.success != true) {
+                return Resource.Error(body?.message ?: "Failed to fetch subjects")
+            }
+
+            Resource.Success(body.data ?: emptyList())
+        } catch (e: IOException) {
+            Log.e(TAG, "Network failure fetching subjects", e)
+            Resource.Error("Offline — showing cached subjects", e)
+        } catch (e: Exception) {
+            Log.e(TAG, "Unexpected error fetching subjects", e)
+            Resource.Error("Failed to load subjects: ${e.message}", e)
         }
     }
 

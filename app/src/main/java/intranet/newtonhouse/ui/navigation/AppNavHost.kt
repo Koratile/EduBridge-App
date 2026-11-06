@@ -147,7 +147,7 @@ fun AppNavHost(
             composable("notices") {
                 NoticesScreen(
                     user = user,
-                    noticesViewModel = hiltViewModel()          // ← FIXED
+                    noticesViewModel = hiltViewModel()
                 )
             }
 
@@ -158,7 +158,15 @@ fun AppNavHost(
             composable("payments") {
                 PaymentsScreen(studentId = selectedChild?.id ?: 0)
             }
-
+            composable("enrolment") {
+                EnrolmentScreen(
+                    onSuccess = {
+                        dashboardViewModel.loadDashboard()
+                        navController.popBackStack()
+                    },
+                    onBack = { navController.popBackStack() }
+                )
+            }
             composable("settings") {
                 SettingsScreen(
                     user = user,
