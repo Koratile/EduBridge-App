@@ -1,5 +1,9 @@
 package intranet.newtonhouse.ui.screens
 
+import intranet.newtonhouse.ui.components.dbLabel
+import intranet.newtonhouse.ui.components.translated
+import intranet.newtonhouse.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -52,7 +56,7 @@ fun StaffDirectoryScreen(
             item {
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
                     Text(
-                        text = state.error!!,
+                        text = translated(state.error),
                         color = MaterialTheme.colorScheme.onErrorContainer,
                         modifier = Modifier.padding(12.dp),
                         fontSize = 13.sp
@@ -65,7 +69,7 @@ fun StaffDirectoryScreen(
             item {
                 Card(colors = CardDefaults.cardColors(containerColor = Color.White)) {
                     Box(modifier = Modifier.padding(24.dp).fillMaxWidth()) {
-                        Text("No staff members found.", fontSize = 13.sp, color = WebSlateIcon)
+                        Text(stringResource(R.string.ui_no_staff), fontSize = 13.sp, color = WebSlateIcon)
                     }
                 }
             }
@@ -85,12 +89,12 @@ fun StaffDirectoryScreen(
                         color = WebCharcoalText
                     )
                     Text(
-                        "Role: ${member.role}",
+                        stringResource(R.string.ui_role_line, dbLabel(member.role)),
                         fontSize = 12.sp,
                         color = WebTealBrand
                     )
                     Text(
-                        "Email: ${member.email} • Tel: ${member.phone}",
+                        stringResource(R.string.ui_email_tel, member.email, member.phone),
                         fontSize = 12.sp,
                         color = WebSlateIcon
                     )

@@ -1,5 +1,6 @@
 package intranet.newtonhouse.ui.screens
 
+import intranet.newtonhouse.ui.components.translated
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
@@ -73,7 +74,7 @@ fun EventMapScreen(event: EventDto?) {
     var locationText = stringResource(R.string.events_location_tbc)
     val eventLocation = event.location
     if (eventLocation != null && eventLocation.isNotBlank()) {
-        locationText = eventLocation
+        locationText = translated(eventLocation)
     }
 
     Column(
@@ -90,7 +91,7 @@ fun EventMapScreen(event: EventDto?) {
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    text = event.title,
+                    text = translated(event.title),
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
                     color = NewtonNavy
@@ -98,7 +99,7 @@ fun EventMapScreen(event: EventDto?) {
                 val eventSubtitle = event.subtitle
                 if (eventSubtitle != null && eventSubtitle.isNotBlank()) {
                     Text(
-                        text = eventSubtitle,
+                        text = translated(eventSubtitle),
                         fontSize = 13.sp,
                         color = NewtonTextMuted
                     )

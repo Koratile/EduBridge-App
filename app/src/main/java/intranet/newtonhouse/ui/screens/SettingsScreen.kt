@@ -1,5 +1,6 @@
 package intranet.newtonhouse.ui.screens
 
+import intranet.newtonhouse.ui.components.roleLabel
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -135,7 +136,7 @@ fun SettingsScreen(
 
                 Column(modifier = Modifier.weight(1f)) {
                     Text(user.name.ifEmpty { user.email }, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = NewtonNavy)
-                    Text(stringResource(R.string.settings_profile_line, user.email, user.role.name), fontSize = 12.sp, color = NewtonTextMuted)
+                    Text(stringResource(R.string.settings_profile_line, user.email, roleLabel(user.role)), fontSize = 12.sp, color = NewtonTextMuted)
                 }
 
                 Surface(
@@ -143,7 +144,7 @@ fun SettingsScreen(
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Text(
-                        text = user.role.name,
+                        text = roleLabel(user.role),
                         color = NewtonBlue,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,

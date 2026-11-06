@@ -1,5 +1,6 @@
 package intranet.newtonhouse.ui.screens
 
+import intranet.newtonhouse.ui.components.translated
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -358,7 +359,7 @@ fun EventCard(
     var locationText = stringResource(R.string.events_location_tbc)
     val eventLocation = event.location
     if (eventLocation != null && eventLocation.isNotBlank()) {
-        locationText = eventLocation
+        locationText = translated(eventLocation)
     }
 
     Card(
@@ -390,7 +391,7 @@ fun EventCard(
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = event.title,
+                    text = translated(event.title),
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp,
                     color = NewtonTextDark,
@@ -399,7 +400,7 @@ fun EventCard(
                 val eventSubtitle = event.subtitle
                 if (eventSubtitle != null && eventSubtitle.isNotBlank()) {
                     Text(
-                        text = eventSubtitle,
+                        text = translated(eventSubtitle),
                         fontSize = 12.sp,
                         color = NewtonTextMuted,
                         maxLines = 1

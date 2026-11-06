@@ -119,7 +119,7 @@
     <string name="language_subtitle">Select your preferred language for notifications, reports and communication.</string>
     <string name="language_available">Available Languages</string>
     <string name="language_current">Current</string>
-    <string name="language_note">Changing your language updates the interface and system messages. Personal messages from teachers stay in the language they were sent.</string>
+    <string name="language_note">Changing your language updates the interface. School notices and events are translated automatically when you are online, so wording may not be exact. Names are not translated.</string>
     <string name="language_confirm">Confirm Selection</string>
     <string name="sync_up_to_date">Up to date</string>
     <string name="sync_last_synced">Last Synced</string>

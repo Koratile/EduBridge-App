@@ -1,5 +1,9 @@
 package intranet.newtonhouse.ui.screens
 
+import intranet.newtonhouse.ui.components.dbLabel
+import intranet.newtonhouse.ui.components.translated
+import intranet.newtonhouse.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -28,7 +32,7 @@ fun ContactsScreen(
 
     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
         Text(
-            text = "Staff Directory",
+            text = stringResource(R.string.staff_directory),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold
         )
@@ -41,16 +45,16 @@ fun ContactsScreen(
         } else if (state.error != null) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("Error: ${state.error}", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.ui_error_value, translated(state.error)), color = MaterialTheme.colorScheme.error)
                     Spacer(modifier = Modifier.height(8.dp))
                     Button(onClick = { viewModel.loadStaff() }) {
-                        Text("Retry")
+                        Text(stringResource(R.string.action_retry))
                     }
                 }
             }
         } else if (state.staff.isEmpty()) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("No contacts found.")
+                Text(stringResource(R.string.ui_no_contacts))
             }
         } else {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -75,7 +79,7 @@ fun ContactCard(staff: StaffUi) {
                 fontWeight = FontWeight.Bold
             )
             Text(
-                text = staff.role,
+                text = dbLabel(staff.role),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.primary
             )
@@ -88,7 +92,7 @@ fun ContactCard(staff: StaffUi) {
             if (staff.subjectsTaught.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "📚 Subjects: ${staff.subjectsTaught.joinToString(", ")}",
+                    text = "📚 " + stringResource(R.string.ui_subjects_value, staff.subjectsTaught.map { dbLabel(it) }.joinToString(", ")),
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.Medium
                 )
@@ -97,7 +101,7 @@ fun ContactCard(staff: StaffUi) {
             if (staff.classTeacherOf.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "🏫 Class Teacher: ${staff.classTeacherOf.joinToString(", ")}",
+                    text = "🏫 " + stringResource(R.string.ui_class_teacher_value, staff.classTeacherOf.joinToString(", ")),
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.Medium
                 )

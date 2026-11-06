@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fixed values returned by the API. Matched in util/DbVocabulary.kt. -->
+    <string name="db_all">Konke</string>
+    <string name="db_general">Okujwayelekile</string>
+    <string name="db_academic">Ezemfundo</string>
+    <string name="db_urgent">Okuphuthumayo</string>
+    <string name="db_event">Umcimbi</string>
+    <string name="db_role_head_of_department">Inhloko Yomnyango</string>
+    <string name="db_subject_accounting">Ezokubalwa Kwezimali</string>
+    <string name="db_subject_afrikaans_fal">IsiBhunu Ulimi Lokuqala Olwengeziwe</string>
+    <string name="db_subject_business_studies">Izifundo Zebhizinisi</string>
+    <string name="db_subject_cat">Ubuchwepheshe Bokusetshenziswa Kwekhompyutha</string>
+    <string name="db_subject_english_hl">IsiNgisi Ulimi Lwasekhaya</string>
+    <string name="db_subject_geography">Ijografi</string>
+    <string name="db_subject_history">Umlando</string>
+    <string name="db_subject_it">Ubuchwepheshe Bolwazi</string>
+    <string name="db_subject_life_sciences">Isayensi Yokuphila</string>
+    <string name="db_subject_maths_literacy">Ukwazi Izibalo</string>
+    <string name="db_subject_mathematics">Izibalo</string>
+    <string name="db_subject_physical_sciences">Isayensi Ephathekayo</string>
+    <string name="db_assessment_test">Isivivinyo</string>
+    <string name="db_assessment_exam">Uhlolo</string>
+    <string name="db_assessment_assignment">Umsebenzi</string>
+    <string name="db_assessment_project">Iphrojekthi</string>
+    <string name="db_status_paid">Kukhokhiwe</string>
+    <string name="db_status_unpaid">Akukhokhiwe</string>
+    <string name="db_status_pending">Kusalindile</string>
+    <string name="db_status_overdue">Sekwephuzile</string>
+    <string name="db_consent_aftercare">Isivumelwano Nemvume Yokunakekelwa Kwangemva Kwesikole</string>
+    <string name="db_consent_excursion">Imvume Yohambo Lwesikole</string>
+    <string name="db_consent_medical">Imininingwane Yezempilo</string>
+    <string name="db_consent_popia">Imvume ye-POPIA</string>
+    <string name="db_consent_media">Ifomu Lokukhishwa Komfundi (Imvume Yabezindaba)</string>
+    <string name="db_consent_school_policy">Ukuvuma Inqubomgomo Yesikole</string>
+    <string name="db_consent_transport">Isivumelwano Sensizakalo Yezokuthutha</string>
+</resources>

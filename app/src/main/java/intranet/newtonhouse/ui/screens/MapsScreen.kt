@@ -1,5 +1,8 @@
 package intranet.newtonhouse.ui.screens
 
+import intranet.newtonhouse.ui.components.translated
+import intranet.newtonhouse.R
+import androidx.compose.ui.res.stringResource
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
@@ -42,13 +45,13 @@ fun MapsScreen(
     ) {
         item {
             Text(
-                "Campus Map",
+                stringResource(R.string.ui_campus_map),
                 fontWeight = FontWeight.Bold,
                 fontSize = 18.sp,
                 color = WebCharcoalText
             )
             Text(
-                "Tap a location to open in Google Maps",
+                stringResource(R.string.ui_tap_location),
                 fontSize = 12.sp,
                 color = WebSlateIcon
             )
@@ -63,7 +66,7 @@ fun MapsScreen(
             item {
                 Surface(color = Color(0xFFFEF2F2), shape = RoundedCornerShape(8.dp)) {
                     Text(
-                        text = error!!,
+                        text = translated(error),
                         color = NewtonRed,
                         fontSize = 13.sp,
                         modifier = Modifier.padding(12.dp)
@@ -75,7 +78,7 @@ fun MapsScreen(
         if (!isLoading && locations.isEmpty() && error == null) {
             item {
                 Text(
-                    "No locations available.",
+                    stringResource(R.string.ui_no_locations),
                     color = WebSlateIcon,
                     fontSize = 13.sp,
                     modifier = Modifier.padding(16.dp)
@@ -107,12 +110,12 @@ fun MapsScreen(
                     Spacer(modifier = Modifier.width(12.dp))
                     Column {
                         Text(
-                            loc.name,
+                            translated(loc.name),
                             fontWeight = FontWeight.Bold,
                             color = WebCharcoalText
                         )
                         Text(
-                            loc.description ?: "Campus Facility",
+                            loc.description?.let { translated(it) } ?: stringResource(R.string.ui_campus_facility),
                             fontSize = 12.sp,
                             color = WebSlateIcon
                         )

@@ -1,5 +1,9 @@
 package intranet.newtonhouse.ui.screens
 
+import intranet.newtonhouse.ui.components.dbLabel
+import intranet.newtonhouse.ui.components.translated
+import intranet.newtonhouse.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -40,13 +44,13 @@ fun FormsScreen(
     ) {
         item {
             Text(
-                "Consent Forms",
+                stringResource(R.string.ui_consent_forms),
                 fontWeight = FontWeight.Bold,
                 fontSize = 18.sp,
                 color = WebCharcoalText
             )
             Text(
-                "Review and sign required consent forms",
+                stringResource(R.string.ui_consent_subtitle),
                 fontSize = 12.sp,
                 color = WebSlateIcon
             )
@@ -61,7 +65,7 @@ fun FormsScreen(
             item {
                 Surface(color = Color(0xFFFEF2F2), shape = RoundedCornerShape(8.dp)) {
                     Text(
-                        text = error!!,
+                        text = translated(error),
                         color = NewtonRed,
                         fontSize = 13.sp,
                         modifier = Modifier.padding(12.dp)
@@ -74,7 +78,7 @@ fun FormsScreen(
             item {
                 Surface(color = Color(0xFFE5F4F7), shape = RoundedCornerShape(8.dp)) {
                     Text(
-                        text = statusMessage!!,
+                        text = translated(statusMessage),
                         color = WebTealBrand,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
@@ -94,7 +98,7 @@ fun FormsScreen(
         if (!isLoading && consents.isEmpty() && error == null) {
             item {
                 Text(
-                    "No consent forms available for this student.",
+                    stringResource(R.string.ui_no_consent_forms),
                     color = WebSlateIcon,
                     fontSize = 13.sp,
                     modifier = Modifier.padding(16.dp)
@@ -122,13 +126,13 @@ private fun ConsentCard(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        form.consentName,
+                        dbLabel(form.consentName),
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
                         color = WebCharcoalText
                     )
                     Text(
-                        "Code: ${form.consentCode}",
+                        stringResource(R.string.ui_code_value, form.consentCode),
                         fontSize = 12.sp,
                         color = WebSlateIcon
                     )
@@ -138,7 +142,7 @@ private fun ConsentCard(
                     shape = RoundedCornerShape(6.dp)
                 ) {
                     Text(
-                        text = if (form.isSigned == true) "Signed" else "Pending",
+                        text = if (form.isSigned == true) stringResource(R.string.ui_signed) else stringResource(R.string.db_status_pending),
                         color = if (form.isSigned == true) NewtonGreen else NewtonAmber,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
@@ -148,7 +152,7 @@ private fun ConsentCard(
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Required: ${if (form.isRequired) "Yes" else "No"}",
+                text = stringResource(R.string.ui_required_value, if (form.isRequired) stringResource(R.string.ui_yes) else stringResource(R.string.ui_no)),
                 fontSize = 12.sp,
                 color = WebSlateIcon
             )
@@ -161,7 +165,7 @@ private fun ConsentCard(
                     shape = RoundedCornerShape(8.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Sign Form", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.ui_sign_form), fontWeight = FontWeight.Bold)
                 }
             }
         }

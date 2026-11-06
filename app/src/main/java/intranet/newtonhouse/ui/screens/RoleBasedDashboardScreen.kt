@@ -1,5 +1,8 @@
 package intranet.newtonhouse.ui.screens
 
+import intranet.newtonhouse.ui.components.roleLabel
+import intranet.newtonhouse.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -109,19 +112,19 @@ fun RoleBasedDashboardScreen(
 
                         Column {
                             Text(
-                                text = "Welcome, ${user.name}",
+                                text = stringResource(R.string.ui_dash_welcome, user.name),
                                 color = Color.White,
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
                                 text = when {
-                                    isStudent -> "Student Portal"
-                                    isParent -> "Parent Portal • Linked Enrolments"
-                                    isTeacher -> "Teacher Portal"
-                                    isHead -> "Academic Leadership Console"
-                                    isAdmin -> "Administrator Control Center"
-                                    else -> "Role: ${role.name}"
+                                    isStudent -> stringResource(R.string.ui_portal_student)
+                                    isParent -> stringResource(R.string.ui_portal_parent)
+                                    isTeacher -> stringResource(R.string.ui_portal_teacher)
+                                    isHead -> stringResource(R.string.ui_portal_head)
+                                    isAdmin -> stringResource(R.string.ui_portal_admin)
+                                    else -> stringResource(R.string.ui_role_line, roleLabel(role))
                                 },
                                 color = Color(0xFFBAE6FD),
                                 fontSize = 12.sp
@@ -140,7 +143,7 @@ fun RoleBasedDashboardScreen(
                         shape = RoundedCornerShape(16.dp)
                     ) {
                         Text(
-                            text = role.name,
+                            text = roleLabel(role),
                             color = Color.White,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
@@ -162,7 +165,7 @@ fun RoleBasedDashboardScreen(
                             Icon(Icons.Default.Person, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                "Viewing: ${selectedChild?.name ?: "Select child"} (${selectedChild?.grade ?: ""})",
+                                stringResource(R.string.ui_viewing_child, selectedChild?.name ?: stringResource(R.string.ui_select_child), selectedChild?.grade ?: ""),
                                 fontSize = 12.sp
                             )
                             Icon(Icons.Default.ArrowDropDown, contentDescription = null)
@@ -194,7 +197,7 @@ fun RoleBasedDashboardScreen(
                         ),
                         shape = RoundedCornerShape(8.dp)
                     ) {
-                        Text("➕ Enrol New Student", fontWeight = FontWeight.Bold)
+                        Text("➕ " + stringResource(R.string.ui_enrol_new_student), fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -211,33 +214,33 @@ fun RoleBasedDashboardScreen(
         ) {
             KpiSummaryCard(
                 modifier = Modifier.weight(1f),
-                title = "Average",
+                title = stringResource(R.string.ui_average),
                 value = "${"%.1f".format(state.stats.overallAverage)}%",
-                subtext = "Overall",
+                subtext = stringResource(R.string.ui_overall),
                 icon = Icons.Default.Star,
                 accentColor = Color(0xFFF59E0B)
             )
             KpiSummaryCard(
                 modifier = Modifier.weight(1f),
-                title = "Attendance",
+                title = stringResource(R.string.attendance_title),
                 value = "${"%.1f".format(state.stats.attendanceRate)}%",
-                subtext = "This term",
+                subtext = stringResource(R.string.ui_this_term),
                 icon = Icons.Default.CheckCircle,
                 accentColor = Color(0xFF10B981)
             )
             KpiSummaryCard(
                 modifier = Modifier.weight(1f),
-                title = "Notices",
-                value = "${state.stats.unreadNotices} new",
-                subtext = "Unread",
+                title = stringResource(R.string.notices_title),
+                value = stringResource(R.string.ui_new_count, state.stats.unreadNotices),
+                subtext = stringResource(R.string.messages_filter_unread),
                 icon = Icons.Default.Campaign,
                 accentColor = Color(0xFF2563EB)
             )
             KpiSummaryCard(
                 modifier = Modifier.weight(1f),
-                title = if (isParent) "Children" else "Students",
+                title = if (isParent) stringResource(R.string.ui_children) else stringResource(R.string.students_list),
                 value = "${state.stats.students}",
-                subtext = "Enrolled",
+                subtext = stringResource(R.string.ui_enrolled),
                 icon = Icons.AutoMirrored.Filled.ReceiptLong,
                 accentColor = Color(0xFFEF4444)
             )
@@ -266,14 +269,14 @@ fun RoleBasedDashboardScreen(
                             Icon(Icons.Default.School, contentDescription = null, tint = secondaryTeal, modifier = Modifier.size(20.dp))
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Performance Overview",
+                                text = stringResource(R.string.ui_performance_overview),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp,
                                 color = Color(0xFF1E293B)
                             )
                         }
                         Text(
-                            text = "View Details",
+                            text = stringResource(R.string.ui_view_details),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFF2563EB),
@@ -321,10 +324,10 @@ fun RoleBasedDashboardScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Outlined.Schedule, contentDescription = null, tint = primaryNavy, modifier = Modifier.size(20.dp))
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Upcoming Schedule & Key Dates", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color(0xFF1E293B))
+                        Text(stringResource(R.string.ui_upcoming_schedule), fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color(0xFF1E293B))
                     }
                     Text(
-                        text = "Notices",
+                        text = stringResource(R.string.notices_title),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF2563EB),
@@ -335,7 +338,7 @@ fun RoleBasedDashboardScreen(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 if (state.recentNotices.isEmpty()) {
-                    Text("No upcoming events", fontSize = 12.sp, color = Color(0xFF64748B))
+                    Text(stringResource(R.string.ui_no_upcoming_events), fontSize = 12.sp, color = Color(0xFF64748B))
                 } else {
                     state.recentNotices.take(3).forEach { notice ->
                         EventScheduleRow(

@@ -1,5 +1,8 @@
 package intranet.newtonhouse.ui.screens
 
+import intranet.newtonhouse.ui.components.translated
+import intranet.newtonhouse.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
@@ -31,7 +34,7 @@ fun AssessmentsScreen(
 
     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
         Text(
-            "Marks Moderation",
+            stringResource(R.string.marks_moderation),
             fontWeight = FontWeight.Bold,
             fontSize = 18.sp,
             color = NewtonNavy
@@ -44,15 +47,15 @@ fun AssessmentsScreen(
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    if (isHod) "Head of Academics: Mark Moderation"
-                    else "Teacher: Upload Assessment Marks",
+                    if (isHod) stringResource(R.string.ui_hod_moderation_title)
+                    else stringResource(R.string.ui_teacher_upload_title),
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp,
                     color = NewtonNavy
                 )
                 Text(
-                    if (isHod) "Approve pending teacher marks for parent portal."
-                    else "Marks require HOD approval before parents view them.",
+                    if (isHod) stringResource(R.string.ui_hod_moderation_subtitle)
+                    else stringResource(R.string.ui_teacher_upload_subtitle),
                     fontSize = 11.sp,
                     color = NewtonTextMuted
                 )
@@ -65,7 +68,7 @@ fun AssessmentsScreen(
                             markValue = input
                         }
                     },
-                    label = { Text("Enter Mark (0 - 100)") },
+                    label = { Text(stringResource(R.string.ui_enter_mark)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     enabled = !isHod && !state.isUploading,
                     modifier = Modifier.fillMaxWidth()
@@ -79,7 +82,7 @@ fun AssessmentsScreen(
                         colors = ButtonDefaults.buttonColors(containerColor = NewtonNavy),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(if (state.isApproved) "Approved" else "Approve & Publish Marks")
+                        Text(if (state.isApproved) stringResource(R.string.ui_approved) else stringResource(R.string.ui_approve_publish))
                     }
                 } else {
                     Button(
@@ -99,19 +102,19 @@ fun AssessmentsScreen(
                                 strokeWidth = 2.dp
                             )
                         } else {
-                            Text("Upload Marks for Moderation")
+                            Text(stringResource(R.string.ui_upload_for_moderation))
                         }
                     }
                 }
 
                 state.uploadFeedback?.let {
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text(it, color = NewtonGreen, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text(translated(it), color = NewtonGreen, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 }
 
                 state.error?.let {
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text(it, color = NewtonRed, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text(translated(it), color = NewtonRed, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }

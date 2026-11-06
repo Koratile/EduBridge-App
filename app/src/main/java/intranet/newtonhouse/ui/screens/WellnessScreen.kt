@@ -1,5 +1,7 @@
 package intranet.newtonhouse.ui.screens
 
+import intranet.newtonhouse.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -14,15 +16,21 @@ import intranet.newtonhouse.ui.theme.*
 
 @Composable
 fun WellnessScreen(user: User) {
-    val incidents = remember {
+    val recordName = stringResource(R.string.ui_wellness_record)
+    val severity = stringResource(R.string.ui_wellness_normal)
+    val description = stringResource(R.string.ui_wellness_description)
+    val category = stringResource(R.string.db_general)
+    val occurredAt = stringResource(R.string.ui_wellness_today)
+
+    val incidents = remember(recordName, severity, description, category, occurredAt) {
         listOf(
             IncidentItem(
                 id = 1,
-                studentName = "Student Wellness Record",
-                severity = "Normal",
-                description = "Regular health & wellness check-up completed.",
-                category = "General",
-                occurredAt = "Today"
+                studentName = recordName,
+                severity = severity,
+                description = description,
+                category = category,
+                occurredAt = occurredAt
             )
         )
     }
@@ -34,7 +42,7 @@ fun WellnessScreen(user: User) {
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         item {
-            Text("Student Wellness & Open Incidents", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = NewtonNavy)
+            Text(stringResource(R.string.ui_wellness_heading), fontWeight = FontWeight.Bold, fontSize = 18.sp, color = NewtonNavy)
             Spacer(modifier = Modifier.height(4.dp))
         }
         items(incidents) { inc ->
@@ -48,11 +56,11 @@ fun WellnessScreen(user: User) {
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(inc.studentName, fontWeight = FontWeight.Bold, color = NewtonNavy)
-                        Text("Severity: ${inc.severity}", color = NewtonAmber, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                        Text(stringResource(R.string.ui_severity_value, inc.severity), color = NewtonAmber, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                     }
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(inc.description, fontSize = 13.sp, color = NewtonTextDark)
-                    Text("Category: ${inc.category} | Logged: ${inc.occurredAt}", fontSize = 11.sp, color = NewtonTextMuted)
+                    Text(stringResource(R.string.ui_category_logged, inc.category, inc.occurredAt), fontSize = 11.sp, color = NewtonTextMuted)
                 }
             }
         }

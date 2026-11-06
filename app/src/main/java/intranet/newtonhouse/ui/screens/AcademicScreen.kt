@@ -1,5 +1,9 @@
 package intranet.newtonhouse.ui.screens
 
+import intranet.newtonhouse.ui.components.dbLabel
+import intranet.newtonhouse.ui.components.translated
+import intranet.newtonhouse.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -47,7 +51,7 @@ fun AcademicScreen(
     val state by viewModel.state.collectAsState()
 
     var selectedTab by remember { mutableIntStateOf(0) }
-    val tabs = listOf("Marks", "Assessments")
+    val tabs = listOf(stringResource(R.string.ui_tab_marks), stringResource(R.string.ui_tab_assessments))
 
     LaunchedEffect(studentId) {
         viewModel.load(studentId)
@@ -79,7 +83,7 @@ fun AcademicScreen(
                 modifier = Modifier.fillMaxWidth().padding(12.dp)
             ) {
                 Text(
-                    err,
+                    translated(err),
                     color = MaterialTheme.colorScheme.onErrorContainer,
                     fontSize = 13.sp,
                     modifier = Modifier.padding(12.dp)
@@ -94,7 +98,7 @@ fun AcademicScreen(
             when (selectedTab) {
                 0 -> {
                     if (state.marks.isEmpty() && !state.isLoading) {
-                        item { EmptyCard("No marks available") }
+                        item { EmptyCard(stringResource(R.string.ui_no_marks)) }
                     } else {
                         items(state.marks) { m ->
                             Card(
@@ -108,9 +112,9 @@ fun AcademicScreen(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Column {
-                                        Text(m.subject, fontWeight = FontWeight.Bold, color = WebCharcoalText)
+                                        Text(dbLabel(m.subject), fontWeight = FontWeight.Bold, color = WebCharcoalText)
                                         Text(
-                                            "${m.assessmentName} (${m.assessmentType})",
+                                            "${translated(m.assessmentName)} (${dbLabel(m.assessmentType)})",
                                             fontSize = 12.sp,
                                             color = WebSlateIcon
                                         )
@@ -128,7 +132,7 @@ fun AcademicScreen(
                 }
                 1 -> {
                     if (state.assessments.isEmpty() && !state.isLoading) {
-                        item { EmptyCard("No assessments scheduled") }
+                        item { EmptyCard(stringResource(R.string.ui_no_assessments)) }
                     } else {
                         items(state.assessments) { a ->
                             Card(
@@ -142,18 +146,18 @@ fun AcademicScreen(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Column {
-                                        Text(a.title, fontWeight = FontWeight.Bold, color = WebCharcoalText)
+                                        Text(translated(a.title), fontWeight = FontWeight.Bold, color = WebCharcoalText)
                                         Text(
-                                            "${a.subject ?: ""} • ${a.type ?: ""}",
+                                            "${dbLabel(a.subject)} • ${dbLabel(a.type)}",
                                             fontSize = 12.sp,
                                             color = WebSlateIcon
                                         )
                                         a.dueDate?.let {
-                                            Text("Due: ${it.take(10)}", fontSize = 11.sp, color = WebSlateIcon)
+                                            Text(stringResource(R.string.ui_due_date_short, it.take(10)), fontSize = 11.sp, color = WebSlateIcon)
                                         }
                                     }
                                     Text(
-                                        "${a.totalMark?.toInt() ?: 0} marks",
+                                        stringResource(R.string.ui_marks_count, a.totalMark?.toInt() ?: 0),
                                         fontWeight = FontWeight.SemiBold,
                                         fontSize = 13.sp,
                                         color = WebTealBrand

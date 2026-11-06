@@ -1,5 +1,6 @@
 package intranet.newtonhouse.ui.screens
 
+import intranet.newtonhouse.ui.components.translated
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -76,7 +77,7 @@ fun LoginScreen(
         if (friendlyMessageId != null) {
             serverErrorText = stringResource(friendlyMessageId)
         } else {
-            serverErrorText = serverMessage
+            serverErrorText = translated(serverMessage)
         }
     }
 

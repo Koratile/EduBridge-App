@@ -119,7 +119,7 @@
     <string name="language_subtitle">Khetha ulimi olukhethayo lwezaziso, imibiko nokuxhumana.</string>
     <string name="language_available">Izilimi Ezikhona</string>
     <string name="language_current">Yamanje</string>
-    <string name="language_note">Ukushintsha ulimi lwakho kubuyekeza isikhombisi nemilayezo yesistimu. Imilayezo yothisha ihlala ngolimi eyathunyelwa ngalo.</string>
+    <string name="language_note">Ukushintsha ulimi lwakho kubuyekeza isikhombisi. Izaziso nemicimbi yesikole kuhunyushwa ngokuzenzakalelayo uma uku-inthanethi, ngakho amagama angase angabi ngqo. Amagama abantu awahunyushwa.</string>
     <string name="language_confirm">Qinisekisa Ukukhetha</string>
     <string name="sync_up_to_date">Kusesikhathini</string>
     <string name="sync_last_synced">Ukugcina Ukuvumelanisa</string>

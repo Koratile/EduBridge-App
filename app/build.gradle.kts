@@ -1,3 +1,16 @@
+import java.util.Properties
+
+// The Azure Translator key lives in local.properties, which git ignores. Add these two lines:
+//   azure.translator.key=YOUR_KEY
+//   azure.translator.region=southafricanorth
+// Without a key the app still works and shows staff-written text in its original language.
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) {
+        file.inputStream().use { load(it) }
+    }
+}
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -18,6 +31,9 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "AZURE_TRANSLATOR_KEY", "\"${localProperties.getProperty("azure.translator.key", "")}\"")
+        buildConfigField("String", "AZURE_TRANSLATOR_REGION", "\"${localProperties.getProperty("azure.translator.region", "")}\"")
     }
 
     buildTypes {
@@ -34,6 +50,11 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
+    }
+    testOptions {
+        // Lets code that calls android.util.Log run in plain JVM unit tests.
+        unitTests.isReturnDefaultValues = true
     }
 }
 
@@ -68,6 +89,7 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation("org.mockito:mockito-core:5.11.0")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
+    testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)

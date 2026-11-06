@@ -1,5 +1,7 @@
 package intranet.newtonhouse.ui.screens
 
+import intranet.newtonhouse.ui.components.dbLabel
+import intranet.newtonhouse.ui.components.translated
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.horizontalScroll
@@ -131,7 +133,7 @@ fun ProgressScreen(
                         FilterChip(
                             selected = subject.subjectName == selectedSubject?.subjectName,
                             onClick = { selectedSubjectName = subject.subjectName },
-                            label = { Text(subject.subjectName) },
+                            label = { Text(dbLabel(subject.subjectName)) },
                             modifier = Modifier.padding(end = 8.dp)
                         )
                     }
@@ -153,7 +155,7 @@ fun ProgressScreen(
                                 .padding(vertical = 2.dp)
                         ) {
                             Text(
-                                text = (index + 1).toString() + ". " + name,
+                                text = (index + 1).toString() + ". " + translated(name),
                                 fontSize = 12.sp,
                                 color = NewtonTextDark,
                                 maxLines = 1,
@@ -300,7 +302,7 @@ fun SubjectBarChart(subjects: List<SubjectProgress>) {
                     color = getMarkColor(subject.averagePercentage)
                 )
                 Text(
-                    text = subject.subjectName,
+                    text = dbLabel(subject.subjectName),
                     fontSize = 10.sp,
                     color = NewtonTextMuted,
                     maxLines = 1,
@@ -382,7 +384,7 @@ fun SubjectProgressRow(subject: SubjectProgress) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(modifier = Modifier.fillMaxWidth()) {
             Text(
-                text = subject.subjectName,
+                text = dbLabel(subject.subjectName),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = NewtonTextDark,

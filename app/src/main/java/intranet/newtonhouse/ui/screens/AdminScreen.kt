@@ -1,5 +1,8 @@
 package intranet.newtonhouse.ui.screens
 
+import intranet.newtonhouse.ui.components.translated
+import intranet.newtonhouse.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -53,38 +56,38 @@ fun AdminScreen(
             .padding(16.dp)
             .verticalScroll(rememberScrollState())
     ) {
-        Text("Admin Console", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = NewtonNavy)
+        Text(stringResource(R.string.admin_console), fontWeight = FontWeight.Bold, fontSize = 18.sp, color = NewtonNavy)
         Spacer(modifier = Modifier.height(12.dp))
 
         // ── ENROL STUDENT ──
         Card(colors = CardDefaults.cardColors(containerColor = Color.White), modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
-                Text("Enrol New Student", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = NewtonNavy)
+                Text(stringResource(R.string.ui_enrol_new_student), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = NewtonNavy)
                 Spacer(modifier = Modifier.height(12.dp))
 
                 // Student
-                AdminTextField("First Name", firstname, { firstname = it }, state.isEnrolling)
-                AdminTextField("Last Name", lastname, { lastname = it }, state.isEnrolling)
-                AdminTextField("Email", email, { email = it }, state.isEnrolling, KeyboardType.Email)
-                AdminTextField("ID Number (13 digits)", idNumber, { idNumber = it }, state.isEnrolling, KeyboardType.Number)
-                AdminTextField("Date of Birth (yyyy-MM-dd)", dob, { dob = it }, state.isEnrolling)
-                AdminTextField("Class ID", classId, { if (it.all(Char::isDigit)) classId = it }, state.isEnrolling, KeyboardType.Number)
-                AdminTextField("Grade ID (optional)", gradeId, { if (it.all(Char::isDigit)) gradeId = it }, state.isEnrolling, KeyboardType.Number)
+                AdminTextField(stringResource(R.string.ui_first_name), firstname, { firstname = it }, state.isEnrolling)
+                AdminTextField(stringResource(R.string.ui_last_name), lastname, { lastname = it }, state.isEnrolling)
+                AdminTextField(stringResource(R.string.ui_email), email, { email = it }, state.isEnrolling, KeyboardType.Email)
+                AdminTextField(stringResource(R.string.ui_id_number), idNumber, { idNumber = it }, state.isEnrolling, KeyboardType.Number)
+                AdminTextField(stringResource(R.string.ui_dob_lower), dob, { dob = it }, state.isEnrolling)
+                AdminTextField(stringResource(R.string.ui_class_id), classId, { if (it.all(Char::isDigit)) classId = it }, state.isEnrolling, KeyboardType.Number)
+                AdminTextField(stringResource(R.string.ui_grade_id_optional), gradeId, { if (it.all(Char::isDigit)) gradeId = it }, state.isEnrolling, KeyboardType.Number)
 
                 Spacer(modifier = Modifier.height(12.dp))
-                Text("Parent / Guardian", fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = NewtonNavy)
+                Text(stringResource(R.string.ui_parent_guardian), fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = NewtonNavy)
                 Spacer(modifier = Modifier.height(8.dp))
 
-                AdminTextField("Parent First Name", parentFirstname, { parentFirstname = it }, state.isEnrolling)
-                AdminTextField("Parent Last Name", parentLastname, { parentLastname = it }, state.isEnrolling)
-                AdminTextField("Parent Email", parentEmail, { parentEmail = it }, state.isEnrolling, KeyboardType.Email)
-                AdminTextField("Parent Phone", parentPhone, { parentPhone = it }, state.isEnrolling, KeyboardType.Phone)
-                AdminTextField("Relationship", parentRelationship, { parentRelationship = it }, state.isEnrolling)
-                AdminTextField("Address Line 1", parentAddressLine1, { parentAddressLine1 = it }, state.isEnrolling)
-                AdminTextField("Suburb", parentSuburb, { parentSuburb = it }, state.isEnrolling)
-                AdminTextField("City", parentCity, { parentCity = it }, state.isEnrolling)
-                AdminTextField("Province", parentProvince, { parentProvince = it }, state.isEnrolling)
-                AdminTextField("Postal Code", parentPostalCode, { parentPostalCode = it }, state.isEnrolling, KeyboardType.Number)
+                AdminTextField(stringResource(R.string.ui_parent_first_name), parentFirstname, { parentFirstname = it }, state.isEnrolling)
+                AdminTextField(stringResource(R.string.ui_parent_last_name), parentLastname, { parentLastname = it }, state.isEnrolling)
+                AdminTextField(stringResource(R.string.ui_parent_email), parentEmail, { parentEmail = it }, state.isEnrolling, KeyboardType.Email)
+                AdminTextField(stringResource(R.string.ui_parent_phone), parentPhone, { parentPhone = it }, state.isEnrolling, KeyboardType.Phone)
+                AdminTextField(stringResource(R.string.ui_relationship), parentRelationship, { parentRelationship = it }, state.isEnrolling)
+                AdminTextField(stringResource(R.string.ui_address_line_1), parentAddressLine1, { parentAddressLine1 = it }, state.isEnrolling)
+                AdminTextField(stringResource(R.string.ui_suburb), parentSuburb, { parentSuburb = it }, state.isEnrolling)
+                AdminTextField(stringResource(R.string.ui_city), parentCity, { parentCity = it }, state.isEnrolling)
+                AdminTextField(stringResource(R.string.ui_province), parentProvince, { parentProvince = it }, state.isEnrolling)
+                AdminTextField(stringResource(R.string.ui_postal_code), parentPostalCode, { parentPostalCode = it }, state.isEnrolling, KeyboardType.Number)
 
                 Spacer(modifier = Modifier.height(14.dp))
                 Button(
@@ -137,13 +140,13 @@ fun AdminScreen(
                             strokeWidth = 2.dp
                         )
                     } else {
-                        Text("Enrol Student & Assign Subjects")
+                        Text(stringResource(R.string.ui_enrol_assign_subjects))
                     }
                 }
 
                 state.enrolFeedback?.let {
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text(it, color = NewtonGreen, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text(translated(it), color = NewtonGreen, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -153,11 +156,11 @@ fun AdminScreen(
         // ── ASSIGN CLASS TEACHER ──
         Card(colors = CardDefaults.cardColors(containerColor = Color.White), modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
-                Text("Assign Class Teacher", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = NewtonNavy)
+                Text(stringResource(R.string.ui_assign_class_teacher), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = NewtonNavy)
                 Spacer(modifier = Modifier.height(12.dp))
 
-                AdminTextField("Staff ID", staffId, { if (it.all(Char::isDigit)) staffId = it }, state.isAssigning, KeyboardType.Number)
-                AdminTextField("Class ID", assignClassId, { if (it.all(Char::isDigit)) assignClassId = it }, state.isAssigning, KeyboardType.Number)
+                AdminTextField(stringResource(R.string.ui_staff_id), staffId, { if (it.all(Char::isDigit)) staffId = it }, state.isAssigning, KeyboardType.Number)
+                AdminTextField(stringResource(R.string.ui_class_id), assignClassId, { if (it.all(Char::isDigit)) assignClassId = it }, state.isAssigning, KeyboardType.Number)
 
                 Spacer(modifier = Modifier.height(14.dp))
                 Button(
@@ -179,13 +182,13 @@ fun AdminScreen(
                             strokeWidth = 2.dp
                         )
                     } else {
-                        Text("Assign Class Teacher")
+                        Text(stringResource(R.string.ui_assign_class_teacher))
                     }
                 }
 
                 state.assignFeedback?.let {
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text(it, color = NewtonGreen, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text(translated(it), color = NewtonGreen, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -195,7 +198,7 @@ fun AdminScreen(
             Spacer(modifier = Modifier.height(12.dp))
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
                 Text(
-                    it,
+                    translated(it),
                     color = MaterialTheme.colorScheme.onErrorContainer,
                     modifier = Modifier.padding(12.dp),
                     fontSize = 13.sp

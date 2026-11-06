@@ -60,7 +60,7 @@ fun SubjectGradeRow(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(subject, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF1E293B))
+            Text(dbLabel(subject), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF1E293B))
             Text(percentageText, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = progressColor)
         }
         Spacer(modifier = Modifier.height(4.dp))
@@ -81,7 +81,7 @@ fun EventScheduleRow(title: String, subtitle: String, tag: String) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1E293B))
+            Text(translated(title), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1E293B))
             Spacer(modifier = Modifier.height(2.dp))
             Text(subtitle, fontSize = 11.sp, color = Color(0xFF64748B))
         }
@@ -90,7 +90,7 @@ fun EventScheduleRow(title: String, subtitle: String, tag: String) {
             shape = RoundedCornerShape(12.dp)
         ) {
             Text(
-                text = tag,
+                text = dbLabel(tag),
                 color = if (tag == "Urgent") Color(0xFFEF4444) else Color(0xFF2563EB),
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold,

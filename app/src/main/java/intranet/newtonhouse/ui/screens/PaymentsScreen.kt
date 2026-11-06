@@ -1,6 +1,8 @@
 // ui/screens/PaymentsScreen.kt
 package intranet.newtonhouse.ui.screens
 
+import intranet.newtonhouse.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -15,10 +17,10 @@ fun PaymentsScreen(studentId: Int) {
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("Payments", style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.ui_payments), style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.height(8.dp))
             Text(
-                text = "Coming soon for student #$studentId",
+                text = stringResource(R.string.ui_coming_soon_student, studentId),
                 style = MaterialTheme.typography.bodyMedium
             )
         }

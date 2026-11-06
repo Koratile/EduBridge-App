@@ -1,5 +1,8 @@
 package intranet.newtonhouse.ui.screens
 
+import intranet.newtonhouse.ui.components.translated
+import intranet.newtonhouse.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -61,7 +64,7 @@ fun EnrolmentScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Enrol New Student") },
+                title = { Text(stringResource(R.string.ui_enrol_new_student)) },
                 navigationIcon = {
                     IconButton(onClick = {
                         viewModel.resetFeedback()
@@ -69,7 +72,7 @@ fun EnrolmentScreen(
                     }) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = stringResource(R.string.action_back)
                         )
                     }
                 }
@@ -85,41 +88,41 @@ fun EnrolmentScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             // --- STUDENT DETAILS ---
-            Text("Student Details", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-            OutlinedTextField(value = firstname, onValueChange = { firstname = it }, label = { Text("First Name *") }, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(value = lastname, onValueChange = { lastname = it }, label = { Text("Last Name *") }, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(value = email, onValueChange = { email = it }, label = { Text("Student Email *") }, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(value = dob, onValueChange = { dob = it }, label = { Text("DOB (YYYY-MM-DD) *") }, modifier = Modifier.fillMaxWidth())
+            Text(stringResource(R.string.ui_student_details), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            OutlinedTextField(value = firstname, onValueChange = { firstname = it }, label = { Text(stringResource(R.string.ui_first_name) + " *") }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = lastname, onValueChange = { lastname = it }, label = { Text(stringResource(R.string.ui_last_name) + " *") }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = email, onValueChange = { email = it }, label = { Text(stringResource(R.string.ui_student_email) + " *") }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = dob, onValueChange = { dob = it }, label = { Text(stringResource(R.string.ui_dob_short) + " *") }, modifier = Modifier.fillMaxWidth())
 
             // STUDENT ID NUMBER
             OutlinedTextField(
                 value = studentIdNumber,
                 onValueChange = { studentIdNumber = it },
-                label = { Text("Student ID Number (13 digits)") },
+                label = { Text(stringResource(R.string.ui_student_id_number)) },
                 modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
             )
 
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(value = classID, onValueChange = { classID = it }, label = { Text("Class ID *") }, modifier = Modifier.weight(1f), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
-                OutlinedTextField(value = gradeID, onValueChange = { gradeID = it }, label = { Text("Grade ID *") }, modifier = Modifier.weight(1f), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+                OutlinedTextField(value = classID, onValueChange = { classID = it }, label = { Text(stringResource(R.string.ui_class_id) + " *") }, modifier = Modifier.weight(1f), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+                OutlinedTextField(value = gradeID, onValueChange = { gradeID = it }, label = { Text(stringResource(R.string.ui_grade_id) + " *") }, modifier = Modifier.weight(1f), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
             }
 
             Spacer(modifier = Modifier.height(16.dp))
 
             // --- PARENT DETAILS ---
-            Text("Parent / Guardian Details", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-            OutlinedTextField(value = parentFirstname, onValueChange = { parentFirstname = it }, label = { Text("Parent First Name *") }, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(value = parentLastname, onValueChange = { parentLastname = it }, label = { Text("Parent Last Name *") }, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(value = parentEmail, onValueChange = { parentEmail = it }, label = { Text("Parent Email *") }, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(value = parentUsername, onValueChange = { parentUsername = it }, label = { Text("Parent Username *") }, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(value = parentPhone, onValueChange = { parentPhone = it }, label = { Text("Parent Phone") }, modifier = Modifier.fillMaxWidth())
+            Text(stringResource(R.string.ui_parent_guardian_details), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            OutlinedTextField(value = parentFirstname, onValueChange = { parentFirstname = it }, label = { Text(stringResource(R.string.ui_parent_first_name) + " *") }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = parentLastname, onValueChange = { parentLastname = it }, label = { Text(stringResource(R.string.ui_parent_last_name) + " *") }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = parentEmail, onValueChange = { parentEmail = it }, label = { Text(stringResource(R.string.ui_parent_email) + " *") }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = parentUsername, onValueChange = { parentUsername = it }, label = { Text(stringResource(R.string.ui_parent_username) + " *") }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = parentPhone, onValueChange = { parentPhone = it }, label = { Text(stringResource(R.string.ui_parent_phone)) }, modifier = Modifier.fillMaxWidth())
 
             // PARENT ID NUMBER
             OutlinedTextField(
                 value = parentIdNumber,
                 onValueChange = { parentIdNumber = it },
-                label = { Text("Parent ID Number (13 digits)") },
+                label = { Text(stringResource(R.string.ui_parent_id_number)) },
                 modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
             )
@@ -127,21 +130,21 @@ fun EnrolmentScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             // --- ADDRESS DETAILS ---
-            Text("Home Address Details", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-            OutlinedTextField(value = addressLine1, onValueChange = { addressLine1 = it }, label = { Text("Address Line 1 *") }, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(value = suburb, onValueChange = { suburb = it }, label = { Text("Suburb *") }, modifier = Modifier.fillMaxWidth())
+            Text(stringResource(R.string.ui_home_address_details), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            OutlinedTextField(value = addressLine1, onValueChange = { addressLine1 = it }, label = { Text(stringResource(R.string.ui_address_line_1) + " *") }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = suburb, onValueChange = { suburb = it }, label = { Text(stringResource(R.string.ui_suburb) + " *") }, modifier = Modifier.fillMaxWidth())
 
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(value = city, onValueChange = { city = it }, label = { Text("City *") }, modifier = Modifier.weight(1f))
-                OutlinedTextField(value = province, onValueChange = { province = it }, label = { Text("Province *") }, modifier = Modifier.weight(1f))
+                OutlinedTextField(value = city, onValueChange = { city = it }, label = { Text(stringResource(R.string.ui_city) + " *") }, modifier = Modifier.weight(1f))
+                OutlinedTextField(value = province, onValueChange = { province = it }, label = { Text(stringResource(R.string.ui_province) + " *") }, modifier = Modifier.weight(1f))
             }
-            OutlinedTextField(value = postalCode, onValueChange = { postalCode = it }, label = { Text("Postal Code *") }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = postalCode, onValueChange = { postalCode = it }, label = { Text(stringResource(R.string.ui_postal_code) + " *") }, modifier = Modifier.fillMaxWidth())
 
             Spacer(modifier = Modifier.height(24.dp))
 
             // --- FEEDBACK ---
             if (state.error != null) {
-                Text(state.error!!, color = MaterialTheme.colorScheme.error, modifier = Modifier.align(Alignment.CenterHorizontally))
+                Text(translated(state.error), color = MaterialTheme.colorScheme.error, modifier = Modifier.align(Alignment.CenterHorizontally))
             }
 
             // --- SUBMIT ---
@@ -184,7 +187,7 @@ fun EnrolmentScreen(
                     },
                     modifier = Modifier.fillMaxWidth().height(50.dp)
                 ) {
-                    Text("Enrol Student & Parent", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.ui_enrol_student_parent), style = MaterialTheme.typography.titleMedium)
                 }
             }
         }

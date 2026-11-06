@@ -1,5 +1,9 @@
 package intranet.newtonhouse.ui.screens
 
+import intranet.newtonhouse.ui.components.dbLabel
+import intranet.newtonhouse.ui.components.translated
+import intranet.newtonhouse.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -45,12 +49,12 @@ fun CalendarScreen(
                     border = BorderStroke(1.dp, WebDivider)
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
-                        Text("Create Calendar Event", fontWeight = FontWeight.Bold, color = WebCharcoalText)
+                        Text(stringResource(R.string.ui_create_event), fontWeight = FontWeight.Bold, color = WebCharcoalText)
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedTextField(
                             value = evTitle,
                             onValueChange = { evTitle = it },
-                            label = { Text("Event Title") },
+                            label = { Text(stringResource(R.string.ui_event_title)) },
                             modifier = Modifier.fillMaxWidth()
                         )
                         Spacer(modifier = Modifier.height(8.dp))
@@ -58,13 +62,13 @@ fun CalendarScreen(
                             OutlinedTextField(
                                 value = evDate,
                                 onValueChange = { evDate = it },
-                                label = { Text("Date (YYYY-MM-DD)") },
+                                label = { Text(stringResource(R.string.ui_event_date)) },
                                 modifier = Modifier.weight(1f)
                             )
                             OutlinedTextField(
                                 value = evLocation,
                                 onValueChange = { evLocation = it },
-                                label = { Text("Location") },
+                                label = { Text(stringResource(R.string.ui_location)) },
                                 modifier = Modifier.weight(1f)
                             )
                         }
@@ -81,7 +85,7 @@ fun CalendarScreen(
                                 }
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = WebTealBrand)
-                        ) { Text("Add Event") }
+                        ) { Text(stringResource(R.string.ui_add_event)) }
                     }
                 }
             }
@@ -95,7 +99,7 @@ fun CalendarScreen(
             item {
                 Surface(color = Color(0xFFFEF2F2), shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp)) {
                     Text(
-                        text = error!!,
+                        text = translated(error),
                         color = NewtonRed,
                         fontSize = 13.sp,
                         modifier = Modifier.padding(12.dp)
@@ -107,7 +111,7 @@ fun CalendarScreen(
         if (!isLoading && events.isEmpty() && error == null) {
             item {
                 Text(
-                    "No calendar events yet.",
+                    stringResource(R.string.ui_no_calendar_events),
                     color = WebSlateIcon,
                     fontSize = 13.sp,
                     modifier = Modifier.padding(16.dp)
@@ -125,17 +129,17 @@ fun CalendarScreen(
                     Icon(Icons.Outlined.CalendarToday, contentDescription = null, tint = WebTealBrand)
                     Spacer(modifier = Modifier.width(14.dp))
                     Column {
-                        Text(ev.title, fontWeight = FontWeight.Bold, color = WebCharcoalText)
+                        Text(translated(ev.title), fontWeight = FontWeight.Bold, color = WebCharcoalText)
                         Text(
-                            "${ev.eventType ?: "Event"} • ${ev.eventDate.take(10)} ${if (!ev.location.isNullOrBlank()) "@ ${ev.location}" else ""}",
+                            "${dbLabel(ev.eventType ?: "Event")} • ${ev.eventDate.take(10)} ${if (!ev.location.isNullOrBlank()) stringResource(R.string.ui_at_location, translated(ev.location)) else ""}",
                             fontSize = 12.sp,
                             color = WebTealBrand
                         )
                         if (!ev.subtitle.isNullOrBlank()) {
-                            Text(ev.subtitle, fontSize = 12.sp, color = WebSlateIcon)
+                            Text(translated(ev.subtitle), fontSize = 12.sp, color = WebSlateIcon)
                         }
                         if (!ev.createdByStaffName.isNullOrBlank()) {
-                            Text("Organised by ${ev.createdByStaffName}", fontSize = 11.sp, color = WebSlateIcon)
+                            Text(stringResource(R.string.ui_organised_by, ev.createdByStaffName), fontSize = 11.sp, color = WebSlateIcon)
                         }
                     }
                 }

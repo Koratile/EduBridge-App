@@ -119,7 +119,7 @@
     <string name="language_subtitle">Kies jou voorkeurtaal vir kennisgewings, verslae en kommunikasie.</string>
     <string name="language_available">Beskikbare Tale</string>
     <string name="language_current">Huidige</string>
-    <string name="language_note">Om jou taal te verander werk die koppelvlak en stelselboodskappe by. Persoonlike boodskappe van onderwysers bly in die taal waarin dit gestuur is.</string>
+    <string name="language_note">Om jou taal te verander werk die koppelvlak by. Skoolkennisgewings en -geleenthede word outomaties vertaal wanneer jy aanlyn is, dus is die bewoording dalk nie presies nie. Name word nie vertaal nie.</string>
     <string name="language_confirm">Bevestig Keuse</string>
     <string name="sync_up_to_date">Op datum</string>
     <string name="sync_last_synced">Laas Gesinkroniseer</string>

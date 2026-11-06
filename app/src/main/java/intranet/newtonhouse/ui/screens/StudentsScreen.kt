@@ -1,5 +1,8 @@
 package intranet.newtonhouse.ui.screens
 
+import intranet.newtonhouse.ui.components.translated
+import intranet.newtonhouse.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -46,7 +49,7 @@ fun StudentsScreen(
             item {
                 Surface(color = Color(0xFFFEF2F2), shape = RoundedCornerShape(8.dp)) {
                     Text(
-                        text = error!!,
+                        text = translated(error),
                         color = NewtonRed,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
@@ -59,7 +62,7 @@ fun StudentsScreen(
         if (!isLoading && error == null && students.isEmpty()) {
             item {
                 Text(
-                    text = "No students found.",
+                    text = stringResource(R.string.ui_no_students),
                     color = WebSlateIcon,
                     fontSize = 13.sp
                 )
@@ -79,19 +82,19 @@ fun StudentsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            st.fullname ?: "Student",
+                            st.fullname ?: stringResource(R.string.role_student),
                             fontWeight = FontWeight.Bold,
                             fontSize = 15.sp,
                             color = WebCharcoalText
                         )
                         Text(
-                            "Student Number: ${st.studentNumber ?: "ST${st.studentID.toString().padStart(5, '0')}"}",
+                            stringResource(R.string.ui_student_number, st.studentNumber ?: "ST${st.studentID.toString().padStart(5, '0')}"),
                             fontSize = 12.sp,
                             color = WebSlateIcon
                         )
                         if (!st.classTeacher.isNullOrBlank()) {
                             Text(
-                                "Class Teacher: ${st.classTeacher}",
+                                stringResource(R.string.ui_class_teacher_value, st.classTeacher.orEmpty()),
                                 fontSize = 11.sp,
                                 color = WebSlateIcon
                             )
@@ -102,7 +105,7 @@ fun StudentsScreen(
                         shape = RoundedCornerShape(6.dp)
                     ) {
                         Text(
-                            "Grade ${st.gradeLevel ?: "10"}${st.classSymbol ?: "A"}",
+                            stringResource(R.string.ui_grade_class, st.gradeLevel ?: "10", st.classSymbol ?: "A"),
                             color = WebTealBrand,
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp,

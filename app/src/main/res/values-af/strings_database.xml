@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fixed values returned by the API. Matched in util/DbVocabulary.kt. -->
+    <string name="db_all">Alles</string>
+    <string name="db_general">Algemeen</string>
+    <string name="db_academic">Akademies</string>
+    <string name="db_urgent">Dringend</string>
+    <string name="db_event">Geleentheid</string>
+    <string name="db_role_head_of_department">Departementshoof</string>
+    <string name="db_subject_accounting">Rekeningkunde</string>
+    <string name="db_subject_afrikaans_fal">Afrikaans Eerste Addisionele Taal</string>
+    <string name="db_subject_business_studies">Besigheidstudies</string>
+    <string name="db_subject_cat">Rekenaartoepassingstegnologie</string>
+    <string name="db_subject_english_hl">Engels Huistaal</string>
+    <string name="db_subject_geography">Geografie</string>
+    <string name="db_subject_history">Geskiedenis</string>
+    <string name="db_subject_it">Inligtingstegnologie</string>
+    <string name="db_subject_life_sciences">Lewenswetenskappe</string>
+    <string name="db_subject_maths_literacy">Wiskundige Geletterdheid</string>
+    <string name="db_subject_mathematics">Wiskunde</string>
+    <string name="db_subject_physical_sciences">Fisiese Wetenskappe</string>
+    <string name="db_assessment_test">Toets</string>
+    <string name="db_assessment_exam">Eksamen</string>
+    <string name="db_assessment_assignment">Opdrag</string>
+    <string name="db_assessment_project">Projek</string>
+    <string name="db_status_paid">Betaal</string>
+    <string name="db_status_unpaid">Onbetaal</string>
+    <string name="db_status_pending">Hangende</string>
+    <string name="db_status_overdue">Agterstallig</string>
+    <string name="db_consent_aftercare">Nasorg-vrywaring en -toestemming</string>
+    <string name="db_consent_excursion">Toestemming vir Uitstappie</string>
+    <string name="db_consent_medical">Mediese Inligting</string>
+    <string name="db_consent_popia">POPIA-toestemming</string>
+    <string name="db_consent_media">Leerlingvrystellingsvorm (Mediatoestemming)</string>
+    <string name="db_consent_school_policy">Erkenning van Skoolbeleid</string>
+    <string name="db_consent_transport">Vervoerdiens-vrywaring</string>
+</resources>

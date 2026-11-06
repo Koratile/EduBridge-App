@@ -1,5 +1,9 @@
 package intranet.newtonhouse.ui.screens
 
+import intranet.newtonhouse.ui.components.dbLabel
+import intranet.newtonhouse.ui.components.translated
+import intranet.newtonhouse.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -41,7 +45,7 @@ fun GalleryScreen(
     ) {
         item {
             Text(
-                "Media Gallery",
+                stringResource(R.string.media_gallery),
                 fontWeight = FontWeight.Bold,
                 fontSize = 18.sp,
                 color = NewtonNavy
@@ -56,7 +60,7 @@ fun GalleryScreen(
             item {
                 Surface(color = Color(0xFFFEF2F2), shape = RoundedCornerShape(8.dp)) {
                     Text(
-                        text = error!!,
+                        text = translated(error),
                         color = NewtonRed,
                         fontSize = 13.sp,
                         modifier = Modifier.padding(12.dp)
@@ -68,7 +72,7 @@ fun GalleryScreen(
         if (!isLoading && mediaList.isEmpty() && error == null) {
             item {
                 Text(
-                    "No media in the gallery yet.",
+                    stringResource(R.string.ui_no_media),
                     fontSize = 13.sp,
                     color = NewtonTextMuted
                 )
@@ -94,7 +98,7 @@ private fun MediaCard(m: MediaDto) {
             if (isImage) {
                 AsyncImage(
                     model = m.fileURL,
-                    contentDescription = m.description,
+                    contentDescription = m.description?.let { translated(it) },
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -117,13 +121,13 @@ private fun MediaCard(m: MediaDto) {
 
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    text = m.description ?: "Untitled",
+                    text = m.description?.let { translated(it) } ?: stringResource(R.string.ui_untitled),
                     fontWeight = FontWeight.Bold,
                     color = NewtonNavy,
                     fontSize = 16.sp
                 )
                 Text(
-                    text = "Type: ${m.mediaType}",
+                    text = stringResource(R.string.ui_type_value, dbLabel(m.mediaType)),
                     fontSize = 12.sp,
                     color = NewtonTextMuted
                 )

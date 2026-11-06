@@ -1,5 +1,9 @@
 package intranet.newtonhouse.ui.screens
 
+import intranet.newtonhouse.ui.components.dbLabel
+import intranet.newtonhouse.ui.components.translated
+import intranet.newtonhouse.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -70,7 +74,7 @@ fun AcademicWorkflowScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
-                        text = state.error!!,
+                        text = translated(state.error),
                         color = MaterialTheme.colorScheme.onErrorContainer,
                         modifier = Modifier.padding(12.dp),
                         fontSize = 13.sp
@@ -99,13 +103,13 @@ private fun TeacherMarkUpload(
 
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text("Capture Assessment Marks", fontWeight = FontWeight.Bold, color = Color(0xFF0B2240))
+            Text(stringResource(R.string.ui_capture_marks), fontWeight = FontWeight.Bold, color = Color(0xFF0B2240))
             Spacer(modifier = Modifier.height(8.dp))
 
             OutlinedTextField(
-                value = state.targetStudentName ?: "Loading...",
+                value = state.targetStudentName ?: stringResource(R.string.state_loading),
                 onValueChange = {},
-                label = { Text("Student") },
+                label = { Text(stringResource(R.string.role_student)) },
                 enabled = false,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -113,13 +117,13 @@ private fun TeacherMarkUpload(
             OutlinedTextField(
                 value = mark,
                 onValueChange = { input -> if ((input.toIntOrNull() ?: 0) in 0..100) mark = input },
-                label = { Text("Mark (0-100)") },
+                label = { Text(stringResource(R.string.ui_mark_range)) },
                 modifier = Modifier.fillMaxWidth()
             )
 
             state.uploadFeedback?.let {
                 Spacer(modifier = Modifier.height(8.dp))
-                Text(it, color = Color(0xFF10B981), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text(translated(it), color = Color(0xFF10B981), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -135,7 +139,7 @@ private fun TeacherMarkUpload(
                 if (state.isUploading) {
                     CircularProgressIndicator(color = Color.White, modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                 } else {
-                    Text("Submit for Moderation")
+                    Text(stringResource(R.string.ui_submit_for_moderation))
                 }
             }
         }
@@ -157,9 +161,9 @@ private fun HeadOfAcademicsApproval(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column {
-                Text("Grade 10A Mathematics", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.ui_demo_class_name), fontWeight = FontWeight.Bold)
                 Text(
-                    if (state.isApproved) "Approved" else "Submitted by: Mr. Smith",
+                    if (state.isApproved) stringResource(R.string.ui_approved) else stringResource(R.string.ui_submitted_by, "Mr. Smith"),
                     color = Color.Gray,
                     fontSize = 12.sp
                 )
@@ -169,7 +173,7 @@ private fun HeadOfAcademicsApproval(
                 enabled = !state.isApproved && !state.isUploading,
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981))
             ) {
-                Text(if (state.isApproved) "Approved" else "Approve")
+                Text(if (state.isApproved) stringResource(R.string.ui_approved) else stringResource(R.string.ui_approve))
             }
         }
     }
@@ -183,15 +187,15 @@ private fun ParentReportDownload(state: AcademicWorkflowState) {
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2563EB)),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Download Term 1 Report (PDF)")
+            Text(stringResource(R.string.ui_download_term_report))
         }
 
         Spacer(modifier = Modifier.height(16.dp))
-        Text("Recent Assessment Results", fontWeight = FontWeight.Bold, color = Color(0xFF0B2240))
+        Text(stringResource(R.string.ui_recent_results), fontWeight = FontWeight.Bold, color = Color(0xFF0B2240))
         Spacer(modifier = Modifier.height(8.dp))
 
         if (state.marks.isEmpty()) {
-            Text("No marks available", fontSize = 13.sp, color = Color.Gray)
+            Text(stringResource(R.string.ui_no_marks), fontSize = 13.sp, color = Color.Gray)
         } else {
             state.marks.forEach { mark ->
                 Card(
@@ -205,7 +209,7 @@ private fun ParentReportDownload(state: AcademicWorkflowState) {
                     ) {
                         Column {
                             Text(
-                                "${mark.subject}: ${mark.term}",
+                                "${dbLabel(mark.subject)}: ${dbLabel(mark.term)}",
                                 fontWeight = FontWeight.SemiBold,
                                 fontSize = 14.sp
                             )

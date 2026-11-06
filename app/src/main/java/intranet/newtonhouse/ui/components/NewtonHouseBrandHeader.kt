@@ -1,5 +1,7 @@
 package intranet.newtonhouse.ui.components
 
+import intranet.newtonhouse.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -52,7 +54,7 @@ fun NewtonHouseBrandHeader(modifier: Modifier = Modifier) {
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
-                text = "S T U D E N T   I N T R A N E T",
+                text = stringResource(R.string.ui_brand_tagline),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
