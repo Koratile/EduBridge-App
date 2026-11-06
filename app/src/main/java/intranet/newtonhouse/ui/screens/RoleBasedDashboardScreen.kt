@@ -27,31 +27,29 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import intranet.newtonhouse.data.remote.dto.*
-import intranet.newtonhouse.model.PortalTile
-import intranet.newtonhouse.model.RoleSectionView
-import intranet.newtonhouse.model.UserSession
-import intranet.newtonhouse.ui.components.DashboardTile
+import intranet.newtonhouse.data.model.Role
+import intranet.newtonhouse.data.model.Student
+import intranet.newtonhouse.data.model.User
 import intranet.newtonhouse.ui.components.EventScheduleRow
 import intranet.newtonhouse.ui.components.KpiSummaryCard
-import intranet.newtonhouse.ui.components.SubjectGradeRow
 import intranet.newtonhouse.ui.theme.NewtonNavy
 import intranet.newtonhouse.ui.theme.NewtonTealPrimary
+import intranet.newtonhouse.ui.viewmodel.DashboardUiState
 
 @Composable
 fun RoleBasedDashboardScreen(
-    session: UserSession,
-    selectedChild: LinkedChildDto,
-    onSelectChild: (LinkedChildDto) -> Unit,
-    sections: List<PortalTile>,
+    user: User,
+    state: DashboardUiState,
+    selectedChild: Student?,
+    onSelectChild: (Student) -> Unit,
     onNavigate: (String) -> Unit
 ) {
-    val role = session.role
-    val isParent = role.equals("Parent", ignoreCase = true)
-    val isTeacher = role.equals("Teacher", ignoreCase = true)
-    val isHead = role.equals("Head of Academics", ignoreCase = true) || role.equals("HeadOfDepartment", ignoreCase = true)
-    val isAdmin = role.equals("Admin", ignoreCase = true) || role.equals("Administrator", ignoreCase = true)
-    val isStudent = role.equals("Student", ignoreCase = true)
+    val role = user.role
+    val isParent = role == Role.PARENT
+    val isTeacher = role == Role.TEACHER
+    val isHead = role == Role.HEAD_OF_DEPARTMENT
+    val isAdmin = role == Role.ADMIN
+    val isStudent = role == Role.STUDENT
 
     var showChildDropdown by remember { mutableStateOf(false) }
 
@@ -65,9 +63,9 @@ fun RoleBasedDashboardScreen(
             .verticalScroll(rememberScrollState())
             .padding(16.dp)
     ) {
-        // -----------------------------------------------------
+        // ─────────────────────────────────────────────
         // 1. GRADIENT WELCOME BANNER
-        // -----------------------------------------------------
+        // ─────────────────────────────────────────────
         Card(
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(containerColor = Color.Transparent),
@@ -110,19 +108,19 @@ fun RoleBasedDashboardScreen(
 
                         Column {
                             Text(
-                                text = "Welcome, ${session.fullName.ifEmpty { session.username }}",
+                                text = "Welcome, ${user.name}",
                                 color = Color.White,
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
                                 text = when {
-                                    isStudent -> "Student Portal • Grade 10A"
+                                    isStudent -> "Student Portal"
                                     isParent -> "Parent Portal • Linked Enrolments"
-                                    isTeacher -> "Teacher Portal • Mathematics Dept"
+                                    isTeacher -> "Teacher Portal"
                                     isHead -> "Academic Leadership Console"
                                     isAdmin -> "Administrator Control Center"
-                                    else -> "Role: $role"
+                                    else -> "Role: ${role.name}"
                                 },
                                 color = Color(0xFFBAE6FD),
                                 fontSize = 12.sp
@@ -130,7 +128,6 @@ fun RoleBasedDashboardScreen(
                         }
                     }
 
-                    // Role Badge
                     Surface(
                         color = when {
                             isAdmin -> Color(0xFFEF4444)
@@ -142,7 +139,7 @@ fun RoleBasedDashboardScreen(
                         shape = RoundedCornerShape(16.dp)
                     ) {
                         Text(
-                            text = role,
+                            text = role.name,
                             color = Color.White,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
@@ -152,7 +149,7 @@ fun RoleBasedDashboardScreen(
                 }
 
                 // Parent Multi-Child Switcher
-                if (isParent && session.linkedChildren.isNotEmpty()) {
+                if (isParent && state.children.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(14.dp))
                     Box {
                         OutlinedButton(
@@ -163,16 +160,19 @@ fun RoleBasedDashboardScreen(
                         ) {
                             Icon(Icons.Default.Person, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Viewing: ${selectedChild.fullName} (${selectedChild.gradeName})", fontSize = 12.sp)
+                            Text(
+                                "Viewing: ${selectedChild?.name ?: "Select child"} (${selectedChild?.grade ?: ""})",
+                                fontSize = 12.sp
+                            )
                             Icon(Icons.Default.ArrowDropDown, contentDescription = null)
                         }
                         DropdownMenu(
                             expanded = showChildDropdown,
                             onDismissRequest = { showChildDropdown = false }
                         ) {
-                            session.linkedChildren.forEach { child ->
+                            state.children.forEach { child ->
                                 DropdownMenuItem(
-                                    text = { Text("${child.fullName} (${child.gradeName})") },
+                                    text = { Text("${child.name} (${child.grade})") },
                                     onClick = {
                                         onSelectChild(child)
                                         showChildDropdown = false
@@ -187,42 +187,42 @@ fun RoleBasedDashboardScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // -----------------------------------------------------
-        // 2. DETAILED 4-KPI SUMMARY ROW
-        // -----------------------------------------------------
+        // ─────────────────────────────────────────────
+        // 2. KPI SUMMARY ROW (driven by real state)
+        // ─────────────────────────────────────────────
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             KpiSummaryCard(
                 modifier = Modifier.weight(1f),
-                title = if (isParent || isStudent) "Average" else "Sessions",
-                value = if (isParent || isStudent) "81.6%" else "5 Today",
-                subtext = "Term 1",
+                title = "Average",
+                value = "${"%.1f".format(state.stats.overallAverage)}%",
+                subtext = "Overall",
                 icon = Icons.Default.Star,
                 accentColor = Color(0xFFF59E0B)
             )
             KpiSummaryCard(
                 modifier = Modifier.weight(1f),
                 title = "Attendance",
-                value = "96.4%",
-                subtext = "48/50 Days",
+                value = "${"%.1f".format(state.stats.attendanceRate)}%",
+                subtext = "This term",
                 icon = Icons.Default.CheckCircle,
                 accentColor = Color(0xFF10B981)
             )
             KpiSummaryCard(
                 modifier = Modifier.weight(1f),
                 title = "Notices",
-                value = "3 Alerts",
-                subtext = "1 Urgent",
+                value = "${state.stats.unreadNotices} new",
+                subtext = "Unread",
                 icon = Icons.Default.Campaign,
                 accentColor = Color(0xFF2563EB)
             )
             KpiSummaryCard(
                 modifier = Modifier.weight(1f),
-                title = if (isParent) "Fees Balance" else if (isTeacher) "Pending Marks" else if (isHead) "Moderation" else "Approvals",
-                value = if (isParent) "R4,500" else if (isTeacher) "3 Tests" else if (isHead) "1 Batch" else "14 Forms",
-                subtext = "Action Needed",
+                title = if (isParent) "Children" else "Students",
+                value = "${state.stats.students}",
+                subtext = "Enrolled",
                 icon = Icons.AutoMirrored.Filled.ReceiptLong,
                 accentColor = Color(0xFFEF4444)
             )
@@ -230,59 +230,66 @@ fun RoleBasedDashboardScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // -----------------------------------------------------
-        // 3. ACADEMIC GRADE BREAKDOWN WIDGET
-        // -----------------------------------------------------
-        Card(
-            shape = RoundedCornerShape(12.dp),
-            colors = CardDefaults.cardColors(containerColor = Color.White),
-            border = BorderStroke(1.dp, cardBorderColor),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.School, contentDescription = null, tint = secondaryTeal, modifier = Modifier.size(20.dp))
-                        Spacer(modifier = Modifier.width(8.dp))
+        // ─────────────────────────────────────────────
+        // 3. SUBJECT BREAKDOWN (from real marks)
+        // ─────────────────────────────────────────────
+        if (state.subjectBreakdown.isNotEmpty()) {
+            Card(
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                border = BorderStroke(1.dp, cardBorderColor),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.School, contentDescription = null, tint = secondaryTeal, modifier = Modifier.size(20.dp))
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = "Performance Overview",
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 14.sp,
+                                color = Color(0xFF1E293B)
+                            )
+                        }
                         Text(
-                            text = if (isParent) "${selectedChild.fullName}'s Performance Overview" else "Academic Performance Overview",
+                            text = "View Details",
+                            fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
-                            fontSize = 14.sp,
-                            color = Color(0xFF1E293B)
+                            color = Color(0xFF2563EB),
+                            modifier = Modifier.clickable { onNavigate("/academic") }
                         )
                     }
 
-                    Text(
-                        text = "View Details",
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFF2563EB),
-                        modifier = Modifier.clickable { onNavigate("academic") }
-                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    state.subjectBreakdown.entries.take(4).forEach { (subject, avg) ->
+                        SubjectGradeRow(
+                            subject = subject,
+                            scoreText = "${"%.0f".format(avg)}%",
+                            progress = (avg / 100.0).toFloat(),
+                            color = when {
+                                avg >= 80 -> Color(0xFF10B981)
+                                avg >= 70 -> Color(0xFF2563EB)
+                                avg >= 60 -> Color(0xFF0D6E7E)
+                                else -> Color(0xFFF59E0B)
+                            }
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                    }
                 }
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                SubjectGradeRow("Mathematics", "85%", 0.85f, Color(0xFF10B981))
-                Spacer(modifier = Modifier.height(8.dp))
-                SubjectGradeRow("Physical Sciences", "78%", 0.78f, Color(0xFF2563EB))
-                Spacer(modifier = Modifier.height(8.dp))
-                SubjectGradeRow("Information Technology", "88%", 0.88f, Color(0xFF0D6E7E))
-                Spacer(modifier = Modifier.height(8.dp))
-                SubjectGradeRow("English Home Language", "82%", 0.82f, Color(0xFFF59E0B))
             }
+            Spacer(modifier = Modifier.height(16.dp))
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // -----------------------------------------------------
-        // 4. UPCOMING EVENTS & TIMETABLE WIDGET
-        // -----------------------------------------------------
+        // ─────────────────────────────────────────────
+        // 4. UPCOMING SCHEDULE
+        // ─────────────────────────────────────────────
         Card(
             shape = RoundedCornerShape(12.dp),
             colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -306,49 +313,22 @@ fun RoleBasedDashboardScreen(
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF2563EB),
-                        modifier = Modifier.clickable { onNavigate("notices") }
+                        modifier = Modifier.clickable { onNavigate("/notices") }
                     )
                 }
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                EventScheduleRow("Term 4 Final Examination Timetable", "2026-10-20 • High School Hall", "Academic")
-                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), color = Color(0xFFF1F5F9))
-                EventScheduleRow("POPIA & Medical Consent Forms Due", "2026-10-28 • Digital Submission", "Urgent")
-            }
-        }
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        // -----------------------------------------------------
-        // 5. WORKSPACE SECTIONS GRID
-        // -----------------------------------------------------
-        Text(
-            text = "Your Workspace Sections",
-            fontWeight = FontWeight.Bold,
-            fontSize = 16.sp,
-            color = Color(0xFF1E293B)
-        )
-        Spacer(modifier = Modifier.height(10.dp))
-
-        val visibleSections = sections.filter { section ->
-            section.allowedRoles.any { r -> r.equals(role, ignoreCase = true) }
-        }
-
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            visibleSections.chunked(2).forEach { rowTiles ->
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    rowTiles.forEach { section ->
-                        val view = getRoleSectionView(section, role)
-                        Box(modifier = Modifier.weight(1f)) {
-                            DashboardTile(view) { onNavigate(section.route) }
-                        }
-                    }
-                    if (rowTiles.size == 1) {
-                        Spacer(modifier = Modifier.weight(1f))
+                if (state.recentNotices.isEmpty()) {
+                    Text("No upcoming events", fontSize = 12.sp, color = Color(0xFF64748B))
+                } else {
+                    state.recentNotices.take(3).forEach { notice ->
+                        EventScheduleRow(
+                            title = notice.title,
+                            subtitle = notice.publishedAt.toString().take(10),
+                            tag = notice.audienceRole ?: "General"
+                        )
+                        HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), color = Color(0xFFF1F5F9))
                     }
                 }
             }
@@ -356,39 +336,7 @@ fun RoleBasedDashboardScreen(
     }
 }
 
-fun getRoleSectionView(section: PortalTile, role: String): RoleSectionView {
-    val isParent = role.equals("Parent", ignoreCase = true)
-    val isTeacher = role.equals("Teacher", ignoreCase = true)
-    val isHead = role.equals("Head of Academics", ignoreCase = true) || role.equals("HeadOfDepartment", ignoreCase = true)
-    val isAdmin = role.equals("Admin", ignoreCase = true) || role.equals("Administrator", ignoreCase = true)
-    val isStudent = role.equals("Student", ignoreCase = true)
-
-    return when (section.route) {
-        "academic" -> when {
-            isTeacher -> RoleSectionView(section.route, "Capture Assessment Marks", "Input & submit test scores for moderation", section.icon, "Action Needed")
-            isHead -> RoleSectionView(section.route, "Approve & Moderate Marks", "1 batch pending approval (Grade 10 Maths)", section.icon, "1 Pending")
-            isParent -> RoleSectionView(section.route, "Child Academic Reports", "View term marks & download PDF report card", section.icon, "Term 1")
-            isStudent -> RoleSectionView(section.route, "My Marks & Grades", "View assessment scores and subject averages", section.icon, "Avg: 81.6%")
-            else -> RoleSectionView(section.route, "Academic Operations", "Overview of school marks, assessments & reports", section.icon)
-        }
-        "forms" -> when {
-            isParent -> RoleSectionView(section.route, "Medical & Consent Forms", "Complete POPIA, medical updates & excursion consent", section.icon, "2 Required")
-            isTeacher -> RoleSectionView(section.route, "Class & Trip Forms", "Manage excursion permission slips and class rosters", section.icon)
-            isAdmin || isHead -> RoleSectionView(section.route, "Digital Forms & Google Forms", "Manage form templates, POPIA compliance & embeds", section.icon, "Admin")
-            else -> RoleSectionView(section.route, section.title, section.subtitle, section.icon)
-        }
-        "admin" -> when {
-            isHead -> RoleSectionView(section.route, "Academic Moderation Console", "Review subject performance and grade boundaries", section.icon, "Moderation")
-            else -> RoleSectionView(section.route, "Admin Console", "User provisioning, system logs & notifications", section.icon, "System")
-        }
-        "notices" -> when {
-            isAdmin || isHead -> RoleSectionView(section.route, "Notice & Push Broadcast", "Publish circulars and send instant push alerts", section.icon, "Publish")
-            else -> RoleSectionView(section.route, "Notice Board", "School events, circulars, and official alerts", section.icon, "3 New")
-        }
-        "contacts" -> when {
-            isStudent || isParent -> RoleSectionView(section.route, "Teacher Directory", "Email subject teachers & support staff", section.icon)
-            else -> RoleSectionView(section.route, "Staff Directory", "Contact details for colleagues and admin", section.icon)
-        }
-        else -> RoleSectionView(section.route, section.title, section.subtitle, section.icon)
-    }
+@Composable
+fun SubjectGradeRow(subject: String, scoreText: String, progress: Float, color: Color) {
+    TODO("Not yet implemented")
 }

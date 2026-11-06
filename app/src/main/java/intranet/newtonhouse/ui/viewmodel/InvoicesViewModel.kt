@@ -3,6 +3,7 @@ package intranet.newtonhouse.ui.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.InvoiceDto
 import intranet.newtonhouse.data.repository.PaymentsRepo
 import intranet.newtonhouse.util.Resource

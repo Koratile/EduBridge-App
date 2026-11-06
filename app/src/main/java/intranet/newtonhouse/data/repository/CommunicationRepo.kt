@@ -3,11 +3,13 @@ package intranet.newtonhouse.data.repository
 import android.util.Log
 import intranet.newtonhouse.data.local.dao.NoticeDao
 import intranet.newtonhouse.data.local.entity.NoticeEntity
-import intranet.newtonhouse.data.model.Notice
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.CreateNoticeRequest
 import intranet.newtonhouse.data.remote.dto.EmptyRequest
 import intranet.newtonhouse.data.UserPreferences
+import intranet.newtonhouse.data.model.Notice
+import intranet.newtonhouse.data.model.NoticePriority
+import intranet.newtonhouse.data.remote.dto.NoticeDto
 import intranet.newtonhouse.util.Resource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -64,7 +66,7 @@ class CommunicationRepo @Inject constructor(
         }
     }
 
-    suspend fun markNoticeRead(noticeId: String) {
+    suspend fun markNoticeRead(noticeId: Int) {
         noticeDao.markRead(noticeId)
     }
 
@@ -73,29 +75,30 @@ class CommunicationRepo @Inject constructor(
         title = title,
         body = body,
         audienceRole = audienceRole,
-        gradeId = gradeId?.toString(),
+        gradeId = gradeId,
         publishedAt = publishedAt,
         expiresAt = expiresAt,
         isRead = isRead
     )
 
-    private fun intranet.newtonhouse.data.remote.dto.NoticeDto.toEntity() = NoticeEntity(
-        noticeId = noticeID.toString(),
+    private fun NoticeDto.toEntity() = NoticeEntity(
+        noticeId = noticeID,
         title = noticeName,
         body = description ?: "",
         audienceRole = noticeType,
-        gradeId = gradeID,
+        gradeId = gradeID.toString(),
+        priority = NoticePriority.fromString(noticeType),
         publishedAt = runCatching { Instant.parse(datePosted) }.getOrDefault(Instant.now()),
         expiresAt = null,
         isRead = false
     )
 
     private fun intranet.newtonhouse.data.remote.dto.NoticeDto.toDomain() = Notice(
-        id = noticeID.toString(),
+        id = noticeID,
         title = noticeName,
         body = description ?: "",
         audienceRole = noticeType,
-        gradeId = gradeID?.toString(),
+        gradeId = gradeID.toString(),
         publishedAt = runCatching { Instant.parse(datePosted) }.getOrDefault(Instant.now()),
         expiresAt = null,
         isRead = false

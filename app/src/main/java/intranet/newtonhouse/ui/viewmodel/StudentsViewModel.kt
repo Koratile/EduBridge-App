@@ -6,7 +6,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.EmptyRequest
 import intranet.newtonhouse.data.remote.dto.StudentDto
-import intranet.newtonhouse.data.session.UserPreferences
+import intranet.newtonhouse.data.UserPreferences
 import intranet.newtonhouse.util.Resource
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

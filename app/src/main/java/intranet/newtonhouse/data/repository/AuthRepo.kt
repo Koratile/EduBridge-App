@@ -10,6 +10,7 @@ import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.LoginRequest
 import intranet.newtonhouse.util.Resource
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.io.IOException
 import java.time.Instant
@@ -27,7 +28,7 @@ class AuthRepo @Inject constructor(
     fun observeCurrentUser(): Flow<User?> =
         userDao.observeCurrent().map { it?.toDomain() }
 
-    suspend fun login(usernameOrEmail: String, password: String): Resource<User> {
+        suspend fun login(usernameOrEmail: String, password: String): Resource<User> {
         Log.d(TAG, "Login attempt for $usernameOrEmail")
         return try {
             val response = api.login(LoginRequest(usernameOrEmail.trim(), password))
@@ -44,6 +45,7 @@ class AuthRepo @Inject constructor(
                 userId = loginData.user.userID,
                 name = loginData.user.fullName,
                 email = loginData.user.email,
+                username = loginData.user.username,
                 role = Role.fromString(loginData.user.userRole),
                 language = "en",
                 createdAt = Instant.now(),
@@ -61,6 +63,24 @@ class AuthRepo @Inject constructor(
         }
     }
 
+    suspend fun getSavedUser(): User? {
+        val token = prefs.getAccessToken()
+        if (token.isNullOrBlank()) {
+            return null
+        }
+
+        val savedUser = userDao.observeCurrent().first()
+        if (savedUser == null) {
+            return null
+        }
+
+        return savedUser.toDomain()
+    }
+
+    suspend fun isBiometricEnabled(): Boolean {
+        return prefs.isBiometricEnabled()
+    }
+
     suspend fun logout() {
         Log.i(TAG, "Logging out")
         prefs.clearSession()
@@ -70,6 +90,7 @@ class AuthRepo @Inject constructor(
     private fun UserEntity.toDomain() = User(
         id = userId,
         name = name,
+        username = username,
         email = email,
         role = role,
         language = language

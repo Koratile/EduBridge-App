@@ -2,14 +2,16 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     id("com.google.gms.google-services")
+    id("com.google.dagger.hilt.android") version "2.59.2"
+    id("com.google.devtools.ksp") version "2.3.12"
 }
 
 android {
-    namespace = "com.example.nhsentranet"
+    namespace = "intranet.newtonhouse"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.nhsentranet"
+        applicationId = "intranet.newtonhouse"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
@@ -44,6 +46,8 @@ dependencies {
     implementation(libs.okhttp)
     implementation("androidx.navigation:navigation-compose:2.8.5")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
+    implementation("com.google.android.material:material:1.11.0")
+    implementation("androidx.biometric:biometric:1.1.0")
     implementation(platform(libs.androidx.compose.bom))
     implementation(platform("com.google.firebase:firebase-bom:35.1.0"))
     implementation("com.google.firebase:firebase-messaging")
@@ -70,4 +74,18 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    // Hilt — core
+    implementation("com.google.dagger:hilt-android:2.59.2")
+    ksp("com.google.dagger:hilt-compiler:2.59.2")
+
+    // Hilt — Compose navigation (for hiltViewModel())
+    implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
+
+    // DataStore (for UserPreferences)
+    implementation("androidx.datastore:datastore-preferences:1.1.1")
+
+    // Firebase
+    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+    implementation("com.google.firebase:firebase-messaging")
 }

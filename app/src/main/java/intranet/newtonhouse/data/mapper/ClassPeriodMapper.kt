@@ -6,7 +6,7 @@ import intranet.newtonhouse.data.remote.dto.TimetableDto
 import java.time.LocalTime
 
 fun ClassPeriodEntity.toClassPeriodDomain() = ClassPeriod(
-    id = periodId,
+    id = periodId.toString(),
     subjectName = subjectName,
     teacherName = teacherName,
     location = location ?: "",
@@ -28,7 +28,7 @@ fun TimetableDto.toClassPeriodEntity() = ClassPeriodEntity(
 )
 
 fun TimetableDto.toClassPeriodDomain() = ClassPeriod(
-    id = timetableID,
+    id = timetableID.toString(),
     subjectName = subjectName,
     teacherName = staffName ?: "",
     location = locationName ?: "",

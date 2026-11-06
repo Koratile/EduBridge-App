@@ -1,12 +1,9 @@
 package intranet.newtonhouse.ui.components
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
-import androidx.compose.material3.CardDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -16,17 +13,15 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.google.android.gms.maps3d.model.Spacer
-import intranet.newtonhouse.model.RoleSectionView
 
 @Composable
 fun KpiSummaryCard(
-    modifier: Modifier = Modifier,
     title: String,
     value: String,
     subtext: String,
     icon: ImageVector,
-    accentColor: Color
+    accentColor: Color,
+    modifier: Modifier = Modifier
 ) {
     Card(
         modifier = modifier,
@@ -53,7 +48,12 @@ fun KpiSummaryCard(
 }
 
 @Composable
-fun SubjectGradeRow(subject: String, percentageText: String, progressFraction: Float, progressColor: Color) {
+fun SubjectGradeRow(
+    subject: String,
+    percentageText: String,
+    progressFraction: Float,
+    progressColor: Color
+) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -74,7 +74,7 @@ fun SubjectGradeRow(subject: String, percentageText: String, progressFraction: F
 }
 
 @Composable
-fun EventScheduleRow(title: String, details: String, tag: String) {
+fun EventScheduleRow(title: String, subtitle: String, tag: String) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -83,7 +83,7 @@ fun EventScheduleRow(title: String, details: String, tag: String) {
         Column(modifier = Modifier.weight(1f)) {
             Text(title, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1E293B))
             Spacer(modifier = Modifier.height(2.dp))
-            Text(details, fontSize = 11.sp, color = Color(0xFF64748B))
+            Text(subtitle, fontSize = 11.sp, color = Color(0xFF64748B))
         }
         Surface(
             color = if (tag == "Urgent") Color(0xFFFEF2F2) else Color(0xFFEFF6FF),
@@ -96,56 +96,6 @@ fun EventScheduleRow(title: String, details: String, tag: String) {
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
             )
-        }
-    }
-}
-
-@Composable
-fun DashboardTile(view: RoleSectionView, onClick: () -> Unit) {
-    Card(
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        shape = RoundedCornerShape(12.dp),
-        border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onClick() },
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-    ) {
-        Column(modifier = Modifier.padding(14.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(38.dp)
-                        .background(Color(0xFFE5F4F7), RoundedCornerShape(8.dp)),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(imageVector = view.icon, contentDescription = null, tint = Color(0xFF0D6E7E), modifier = Modifier.size(22.dp))
-                }
-
-                if (view.badge != null) {
-                    Surface(
-                        color = Color(0xFFEFF6FF),
-                        shape = RoundedCornerShape(12.dp)
-                    ) {
-                        Text(
-                            text = view.badge,
-                            color = Color(0xFF2563EB),
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
-                        )
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(10.dp))
-            Text(view.title, fontWeight = FontWeight.Bold, fontSize = 13.sp, color = Color(0xFF1E293B))
-            Spacer(modifier = Modifier.height(3.dp))
-            Text(view.subtitle, fontSize = 11.sp, color = Color(0xFF64748B), lineHeight = 14.sp)
         }
     }
 }

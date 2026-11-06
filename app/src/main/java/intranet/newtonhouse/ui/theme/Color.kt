@@ -9,7 +9,7 @@ val WebTealBrand = Color(0xFF007A87)        // Active text, icon, and left indic
 val WebCharcoalText = Color(0xFF1E293B)     // Inactive menu item text and titles
 val WebSlateIcon = Color(0xFF52606D)        // Inactive outline icon tint
 val WebPageBg = Color(0xFFF4F8F9)           // Main content area light grey-cyan tint
-val WebDivider = Color(0xFFE2E8F0)          // Subtle border line
+val WebDivider = Color(0xFFE2E8F0)          // Subtle border-line
 
 // Dark Theme Color Palette
 val DarkHeaderCyan = Color(0xFF0F172A)

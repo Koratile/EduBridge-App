@@ -22,7 +22,7 @@ data class AttendanceEntity(
 data class ClassPeriodEntity(
     @PrimaryKey val periodId: Int,
     val timetableId: Int,
-    val subjectId: String,
+    val subjectId: Int,
     val subjectName: String,
     val teacherName: String,
     val location: String?,
@@ -33,7 +33,7 @@ data class ClassPeriodEntity(
 
 @Entity(tableName = "marks")
 data class MarkEntity(
-    @PrimaryKey val markId: Int,
+    @PrimaryKey val markId: String,
     val studentId: Int,
     val subjectId: Int,
     val subjectName: String,
@@ -89,18 +89,7 @@ data class StudentEntity(
     val lastName: String,
     val studentNumber: String,
     val active: Boolean
-) {
-    constructor(
-        studentId: Int,
-        userId: Int,
-        schoolId: Int,
-        gradeId: Int,
-        firstName: Any,
-        lastName: Any,
-        studentNumber: String?,
-        active: Any
-    ) : this(studentId, userId, schoolId, gradeId, firstName, lastName, studentNumber, active)
-}
+)
 
 @Entity(tableName = "timetables")
 data class TimetableEntity(
@@ -115,6 +104,7 @@ data class UserEntity(
     @PrimaryKey val userId: Int,
     val name: String,
     val email: String,
+    val username: String,
     val role: Role,
     val language: String,
     val createdAt: Instant,

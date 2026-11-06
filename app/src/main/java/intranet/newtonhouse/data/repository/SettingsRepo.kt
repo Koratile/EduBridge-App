@@ -21,26 +21,15 @@ class SettingsRepo (
 ) {
     private companion object { const val TAG = "EduBridge-Repo-Settings" }
 
-    fun observe(userId: String): Flow<Settings> =
-        dao.observe(userId).map { it?.toDomain() ?: Settings.default(userId) }
+    fun observe(userId: Int): Flow<Message.Settings> =
+        dao.observe(userId).map { it?.toDomain() ?: Message.Settings.default(userId) }
 
-    suspend fun get(userId: String): Settings =
-        dao.get(userId)?.toDomain() ?: Settings.default(userId)
+    suspend fun get(userId: Int): Message.Settings =
+        dao.get(userId)?.toDomain() ?: Message.Settings.default(userId)
 
-    suspend fun update(settings: Settings): Resource<Settings> = try {
-        Log.d(TAG, "Updating settings for userId=${settings.userId}")
-        val dto = api.updateSettings(settings.toDto())
-        val entity = dto.toEntity(settings.userId)
-        dao.upsert(entity)
+    suspend fun update(settings: Message.Settings) {
+        dao.upsert(settings.toEntity())
         prefs.setLanguage(settings.language)
         prefs.setBiometricEnabled(settings.biometricEnabled)
-        Log.d(TAG, "Settings updated")
-        Resource.Success(entity.toDomain())
-    } catch (e: IOException) {
-        Log.e(TAG, "Network failure updating settings", e)
-        Resource.Error("Could not save — check connection", e)
-    } catch (e: Exception) {
-        Log.e(TAG, "Unexpected error updating settings", e)
-        Resource.Error("Failed to save settings", e)
     }
 }

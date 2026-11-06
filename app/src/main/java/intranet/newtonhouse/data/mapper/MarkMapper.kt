@@ -2,7 +2,7 @@ package intranet.newtonhouse.data.mapper
 
 import intranet.newtonhouse.data.local.entity.MarkEntity
 import intranet.newtonhouse.data.model.Mark
-import intranet.newtonhouse.data.remote.dto.ResultDto
+import intranet.newtonhouse.data.remote.dto.MarkRecordDto
 import java.time.Instant
 
 fun MarkEntity.toMarkDomain() = Mark(
@@ -13,18 +13,7 @@ fun MarkEntity.toMarkDomain() = Mark(
     term = academicPeriod
 )
 
-fun Mark.toMarkEntity(subjectId: Int) = MarkEntity(
-    markId = id,
-    studentId = studentId,
-    subjectId = subjectId,
-    subjectName = subject,
-    assessmentName = term,
-    score = score.toDouble(),
-    academicPeriod = term,
-    updatedAt = Instant.now()
-)
-
-fun ResultDto.toMarkDomain(studentId: Int) = Mark(
+fun MarkRecordDto.toMarkDomain(studentId: Int) = Mark(
     id = resultID,
     studentId = studentId,
     subject = subject,
@@ -32,13 +21,13 @@ fun ResultDto.toMarkDomain(studentId: Int) = Mark(
     term = assessmentName
 )
 
-fun ResultDto.toMarkEntity(studentId: Int, subjectId: Int) = MarkEntity(
-    markId = resultID,
+fun MarkRecordDto.toMarkEntity(studentId: Int, subjectId: Int) = MarkEntity(
+    markId = resultID.toString(),
     studentId = studentId,
     subjectId = subjectId,
     subjectName = subject,
     assessmentName = assessmentName,
     score = markObtained,
     academicPeriod = assessmentType,
-    updatedAt = runCatching { Instant.parse(dateRecorded) }.getOrDefault(Instant.now())
+    updatedAt = Instant.now()
 )
