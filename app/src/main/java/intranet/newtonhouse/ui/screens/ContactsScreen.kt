@@ -3,55 +3,104 @@ package intranet.newtonhouse.ui.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ContactPhone
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import intranet.newtonhouse.R
-import intranet.newtonhouse.ui.theme.NewtonNavy
-import intranet.newtonhouse.ui.theme.NewtonTealPrimary
-import intranet.newtonhouse.ui.theme.NewtonTextDark
-import intranet.newtonhouse.ui.theme.NewtonTextMuted
+import androidx.hilt.navigation.compose.hiltViewModel
+import intranet.newtonhouse.ui.viewmodel.StaffDirectoryViewModel
+import intranet.newtonhouse.ui.viewmodel.StaffUi
 
 @Composable
-fun ContactsScreen() {
-    val contacts = listOf(
-        Triple("Principal", "principal@newtonhouse.co.za", "011 463 5500"),
-        Triple("Admissions", "admissions@newtonhouse.co.za", "011 463 5501"),
-        Triple("Finance & Accounts", "accounts@newtonhouse.co.za", "011 463 5502"),
-        Triple("Student Support", "support@newtonhouse.co.za", "011 463 5503"),
-        Triple("Estate Manager", "estate@newtonhouse.co.za", "011 463 5504"),
-        Triple("Transport Desk", "transport@newtonhouse.co.za", "011 463 5505")
-    )
+fun ContactsScreen(
+    viewModel: StaffDirectoryViewModel = hiltViewModel()
+) {
+    val state by viewModel.state.collectAsState()
+
+    // Load the data when the screen first opens
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        viewModel.loadStaff()
+    }
 
     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
-        Text(stringResource(R.string.contacts_directory), fontWeight = FontWeight.Bold, fontSize = 18.sp, color = NewtonNavy)
-        Spacer(modifier = Modifier.height(12.dp))
+        Text(
+            text = "Staff Directory",
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold
+        )
+        Spacer(modifier = Modifier.height(16.dp))
 
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            items(contacts) { (role, email, phone) ->
-                Card(colors = CardDefaults.cardColors(containerColor = Color.White), modifier = Modifier.fillMaxWidth()) {
-                    Row(modifier = Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.ContactPhone, contentDescription = null, tint = NewtonTealPrimary, modifier = Modifier.size(32.dp))
-                        Spacer(modifier = Modifier.width(16.dp))
-                        Column {
-                            Text(role, fontWeight = FontWeight.Bold, color = NewtonNavy, fontSize = 15.sp)
-                            Spacer(modifier = Modifier.height(2.dp))
-                            Text("Email: $email", fontSize = 12.sp, color = NewtonTextDark)
-                            Text("Phone: $phone", fontSize = 12.sp, color = NewtonTextMuted)
-                        }
+        if (state.isLoading) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator()
+            }
+        } else if (state.error != null) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text("Error: ${state.error}", color = MaterialTheme.colorScheme.error)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Button(onClick = { viewModel.loadStaff() }) {
+                        Text("Retry")
                     }
                 }
+            }
+        } else if (state.staff.isEmpty()) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text("No contacts found.")
+            }
+        } else {
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                items(state.staff) { staff ->
+                    ContactCard(staff)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun ContactCard(staff: StaffUi) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(
+                text = staff.fullName,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                text = staff.role,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.primary
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text("✉️ ${staff.email}", style = MaterialTheme.typography.bodyMedium)
+            Text("📞 ${staff.phone}", style = MaterialTheme.typography.bodyMedium)
+
+            if (staff.subjectsTaught.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = "📚 Subjects: ${staff.subjectsTaught.joinToString(", ")}",
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.Medium
+                )
+            }
+
+            if (staff.classTeacherOf.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = "🏫 Class Teacher: ${staff.classTeacherOf.joinToString(", ")}",
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.Medium
+                )
             }
         }
     }

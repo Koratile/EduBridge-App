@@ -1,7 +1,7 @@
 package intranet.newtonhouse.data.remote.dto
  import com.google.gson.annotations.SerializedName
 
-    // ═══════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
 // ApiResponse.cs — generic wrapper for all C# responses
 // ═══════════════════════════════════════════════════════════════
     data class ApiResponse<T>(
