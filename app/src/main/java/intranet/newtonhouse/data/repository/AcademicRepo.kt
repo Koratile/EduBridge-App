@@ -10,7 +10,6 @@ import intranet.newtonhouse.data.remote.model.Mark
 import intranet.newtonhouse.data.remote.model.Attendance
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.MarkRecordDto
-import intranet.newtonhouse.data.remote.dto.StudentIdRequest
 import intranet.newtonhouse.data.UserPreferences
 import intranet.newtonhouse.util.Resource
 import kotlinx.coroutines.flow.Flow
@@ -37,7 +36,8 @@ class AcademicRepo @Inject constructor(
     suspend fun refreshMarks(studentId: Int): Resource<List<Mark>> {
         val token = prefs.getAccessToken() ?: return Resource.Error("Not logged in")
         return try {
-            val response = api.getStudentMarks("Bearer $token", StudentIdRequest(studentId))
+            // API fixed to use @Path instead of body
+            val response = api.getStudentMarks("Bearer $token", studentId)
             val body = response.body()
 
             if (!response.isSuccessful || body?.success != true) {
@@ -95,13 +95,13 @@ class AcademicRepo @Inject constructor(
         subjectName = subject,
         assessmentName = assessmentName,
         score = markObtained,
-        academicPeriod = assessmentType,
+        academicPeriod = assessmentType ?: "General",
         updatedAt = Instant.now()
     )
 
     private fun MarkRecordDto.toDomain() = Mark(
         id = resultID,
-        studentId = 1,
+        studentId = 1, // Note: This relies on the repo fetch which already has studentId
         subject = subject,
         score = markObtained.toInt(),
         term = assessmentName

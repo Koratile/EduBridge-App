@@ -28,7 +28,7 @@ class AuthRepo @Inject constructor(
     fun observeCurrentUser(): Flow<User?> =
         userDao.observeCurrent().map { it?.toDomain() }
 
-        suspend fun login(username: String, password: String): Resource<User> {
+    suspend fun login(username: String, password: String): Resource<User> {
         Log.d(TAG, "Login attempt for $username")
         return try {
             val response = api.login(LoginRequest(username = username, password = password))
@@ -65,15 +65,9 @@ class AuthRepo @Inject constructor(
 
     suspend fun getSavedUser(): User? {
         val token = prefs.getAccessToken()
-        if (token.isNullOrBlank()) {
-            return null
-        }
+        if (token.isNullOrBlank()) return null
 
-        val savedUser = userDao.observeCurrent().first()
-        if (savedUser == null) {
-            return null
-        }
-
+        val savedUser = userDao.observeCurrent().first() ?: return null
         return savedUser.toDomain()
     }
 
