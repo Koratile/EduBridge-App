@@ -23,7 +23,7 @@ fun Attendance.toAttendanceEntity() = AttendanceEntity(
     updatedAt = Instant.now()
 )
 
-fun ApiDto.toAttendanceDomain() = Attendance(
+fun AttendanceDto.toAttendanceDomain() = Attendance(
     id = attendanceID,
     studentId = studentID,
     date = attendanceDate,
@@ -31,7 +31,7 @@ fun ApiDto.toAttendanceDomain() = Attendance(
     notes = notes
 )
 
-fun ApiDto.toAttendanceEntity() = AttendanceEntity(
+fun AttendanceDto.toAttendanceEntity() = AttendanceEntity(
     attendanceId = attendanceID,
     studentId = studentID,
     date = attendanceDate,

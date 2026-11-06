@@ -4,10 +4,9 @@ import android.util.Log
 import intranet.newtonhouse.data.local.dao.SettingsDao
 import intranet.newtonhouse.data.mapper.toDomain
 import intranet.newtonhouse.data.mapper.toEntity
-import intranet.newtonhouse.data.remote.model.Message.Settings
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.UserPreferences
-import intranet.newtonhouse.util.Resource
+import intranet.newtonhouse.data.remote.model.Settings
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.io.IOException
