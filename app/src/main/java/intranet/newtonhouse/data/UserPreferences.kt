@@ -39,6 +39,18 @@ class UserPreferences @Inject constructor(
     suspend fun isBiometricEnabled(): Boolean =
         context.dataStore.data.map { it[BIOMETRIC] ?: false }.first()
 
+    private val NOTIFICATIONS = booleanPreferencesKey("notifications_enabled")
+
+    suspend fun getLanguage(): String =
+        context.dataStore.data.map { it[LANG] ?: "en" }.first()
+
+    suspend fun setNotificationsEnabled(enabled: Boolean) {
+        context.dataStore.edit { it[NOTIFICATIONS] = enabled }
+    }
+
+    suspend fun isNotificationsEnabled(): Boolean =
+        context.dataStore.data.map { it[NOTIFICATIONS] ?: true }.first()
+
     suspend fun clearSession() {
         context.dataStore.edit { it.remove(TOKEN) }
     }
