@@ -29,21 +29,21 @@ fun User.toEntity(createdAt: Instant = Instant.now()) = UserEntity(
 fun AppUserDto.toDomain() = User(
     id       = userID,
     name     = fullName ?: "",
-    username = username                              // ← real field, not derived!
+    username = username
         ?: email?.substringBefore("@")
         ?: "user",
     email    = email ?: "",
-    role     = Role.fromString(userRole),            // ← userRole, not role
-    language = "en"                                   // ← no language field on DTO
+    role     = Role.fromString(userRole),
+    language = "en"
 )
 
 fun AppUserDto.toEntity() = UserEntity(
-    userId    = userID,                              // ← userID, not userId
+    userId    = userID,
     name      = fullName ?: "",
-    username  = username ?: "",// ← fullName, not name
+    username  = username ?: "",
     email     = email ?: "",
-    role      = Role.fromString(userRole),           // ← userRole, not role
-    language  = "en",                                // ← default
+    role      = Role.fromString(userRole),
+    language  = "en",                                
     createdAt = Instant.now(),
     updatedAt = Instant.now()
 )
