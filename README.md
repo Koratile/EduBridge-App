@@ -6,9 +6,9 @@
 |Roles                                                          |Members|
 |---------------------------------------------------------------|--------------------------------|
 |**Documentation & DevOps**                                     |Meira John Daniels ST10356144   |
-|**Backend/REST API Implementation**                            |Khumo Machoga ST10396677        |
-|**Android Data Layer & External SDK Integration**              |Arlo (Abby) Staples ST10404431  |
-|**Android UI/UX**                                              |Hashmira Govender ST10437073    |
+|**Backend/REST API Implementation & UI/UX**                    |Khumo Machoga ST10396677        |
+|**Android Data Layer & External SDK Integration & UI/UX **     |Arlo (Abby) Staples ST10404431  |
+|**Debugging **                                                 |Hashmira Govender ST10437073    |
 
 ## Overview
 EduBridge is a mobile school and parent portal which is an android mobile application that centralizes academic information and school communication for parents, students, guardians and schools. 
