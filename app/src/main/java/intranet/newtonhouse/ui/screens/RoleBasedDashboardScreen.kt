@@ -183,6 +183,20 @@ fun RoleBasedDashboardScreen(
                         }
                     }
                 }
+                // Admin Enrolment Button
+                if (isAdmin) {
+                    Spacer(modifier = Modifier.height(14.dp))
+                    Button(
+                        onClick = { onNavigate("enrolment") },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color.White,
+                            contentColor = NewtonNavy
+                        ),
+                        shape = RoundedCornerShape(8.dp)
+                    ) {
+                        Text("➕ Enrol New Student", fontWeight = FontWeight.Bold)
+                    }
+                }
             }
         }
 
