@@ -10,13 +10,17 @@ data class ApiResponse<T>(
 )
 
 data class LoginRequest(
-    @SerializedName("usernameOrEmail") val usernameOrEmail: String,
-    @SerializedName("password")        val password: String
+    @SerializedName("email")    val email: String,
+    @SerializedName("password") val password: String
 )
 
 // Matches C# AuthResultDto
 data class LoginResponse(
-    @SerializedName("user")      val user: AppUserDto,
+    @SerializedName("userID")    val userID: Int,
+    @SerializedName("username")  val username: String,
+    @SerializedName("fullname")  val fullname: String,
+    @SerializedName("email")     val email: String,
+    @SerializedName("userRole")  val userRole: String,
     @SerializedName("token")     val token: String,
     @SerializedName("expiresAt") val expiresAt: String
 )
