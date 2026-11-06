@@ -1,6 +1,7 @@
 package intranet.newtonhouse.data.mapper
 
 import intranet.newtonhouse.data.local.entity.UserEntity
+import intranet.newtonhouse.data.remote.dto.AppUserDto
 import intranet.newtonhouse.data.remote.model.Role
 import intranet.newtonhouse.data.remote.model.User
 import java.time.Instant
@@ -25,9 +26,9 @@ fun User.toEntity(createdAt: Instant = Instant.now()) = UserEntity(
     updatedAt = Instant.now()
 )
 
-fun UserProfileDto.toDomain() = User(
-    id       = userID,                               // ← userID, not userId
-    name     = fullName ?: "",                       // ← fullName, not name
+fun AppUserDto.toDomain() = User(
+    id       = userID,
+    name     = fullName ?: "",
     username = username                              // ← real field, not derived!
         ?: email?.substringBefore("@")
         ?: "user",
@@ -36,7 +37,7 @@ fun UserProfileDto.toDomain() = User(
     language = "en"                                   // ← no language field on DTO
 )
 
-fun UserProfileDto.toEntity() = UserEntity(
+fun AppUserDto.toEntity() = UserEntity(
     userId    = userID,                              // ← userID, not userId
     name      = fullName ?: "",
     username  = username ?: "",// ← fullName, not name
