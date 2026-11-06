@@ -617,3 +617,14 @@ package intranet.newtonhouse.data.remote.dto
         @SerializedName("subjectIDs") val subjectIDs: List<Int>,
         @SerializedName("groupNames") val groupNames: Map<Int, String> = emptyMap()
     )
+// Message Mapper
+    data class MessageDto(
+        @SerializedName("messageId")   val messageId: Int,
+        @SerializedName("senderId")    val senderId: Int,
+        @SerializedName("senderName")  val senderName: String,
+        @SerializedName("recipientId") val recipientId: Int,
+        @SerializedName("subject")     val subject: String,
+        @SerializedName("body")        val body: String,
+        @SerializedName("sentAt")      val sentAt: String,
+        @SerializedName("readAt")      val readAt: String? = null
+    )
