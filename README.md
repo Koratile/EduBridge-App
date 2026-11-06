@@ -116,44 +116,29 @@ This service provides authentication for the application by using application to
 - Consistent theming across light and dark modes.
 
 ## Screenshots
-<img src ="/Screen_shots/Login.jpg"> \
-Caption: Login screen for authentication flow using SSO.
+<img src ="/Documents/AdminDashboard.jpeg"> \
+Caption: Admin Dashboard.
 
-<img src ="/Screen_shots/Home.jpg"> \
-Caption: Home Dashboard that displays academic overview, attendance rate, student class timetable for the day, weather for the day and recent notices.
+<img src ="/Documents/AdminUsersettings.jpeg"> \
 
-<img src ="/Screen_shots/Home pt2.jpg"> \
-Caption: Home Dashboard extended.
+<img src ="/Documents/AdminUsersettings2.jpeg"> \
 
-<img src ="/Screen_shots/Notices.jpg"> \
-Caption: Notice Dashboard that displays the notices sent out by the school for parents to view and acknowledge.
+<img src ="/Documents/BiometricScan.jpeg"> \
 
-<img src ="/Screen_shots/Academics.jpg"> \
-Caption: Academic Dashboard that displays the student's average mark achieved for the term as well as the total marks achieved for each subject throughout the term.
+<img src ="/Documents/Contacts.jpeg"> \
 
-<img src ="/Screen_shots/Timetable.jpg"> \
-Caption: Timetable Dashboard that displays a student's class schedule for the days of the week.
+<img src ="/Documents/CreateNotices.jpeg"> \
 
-<img src ="/Screen_shots/Messages.jpg"> \
-Caption: Messages Dashboard that displays messages sent from staff within the school.
+<img src ="/Documents/Login.jpeg"> \
+Caption: Login.
 
-<img src ="/Screen_shots/Message pt2.jpg"> \
-Caption: Messages Dashboard that displays the full message, further details of the message and has a reply feature for parents to reply to the message sent.
+<img src ="/Documents/ParentDashboard.jpeg"> \
 
-<img src ="/Screen_shots/Settings and Preferences.jpg"> \
-Caption: Settings tab where users can change the settings of the application to their preferred settings.
+<img src ="/Documents/StudentDashboard.jpegg"> \
 
-<img src ="/Screen_shots/Language Preference.jpg"> \
-Caption: Users can change the language presented in the app to another South African language they would prefer and can understand.
+<img src ="/Documents/StudentUserSettings.jpegg"> \
 
-<img src ="/Screen_shots/Offline data sync.jpg"> \
-Caption: Users can sync the save the data within the application to allow for offline use without breaking.
-
-<img src ="/Screen_shots/Light Mode.jpg"> \
-Caption: Users can change the screen display to either be dark or light to reduce eye strain and headaches.
-
-<img src ="/Screen_shots/User Settings.jpg"> \
-Caption: Users can change their personal settings such as passwords, contact information and notification preferences.
+<img src ="/Documents/StudentViewNotices.jpeg"> \
 
 ## AI Declaration
 ### Meira John Daniels
