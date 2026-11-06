@@ -1,132 +1,182 @@
 package intranet.newtonhouse.ui.screens
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ScrollableTabRow
+import androidx.compose.material3.Tab
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import intranet.newtonhouse.data.model.Role
+import androidx.hilt.navigation.compose.hiltViewModel
 import intranet.newtonhouse.data.model.User
-import intranet.newtonhouse.ui.theme.*
+import intranet.newtonhouse.ui.theme.WebCharcoalText
+import intranet.newtonhouse.ui.theme.WebDivider
+import intranet.newtonhouse.ui.theme.WebSlateIcon
+import intranet.newtonhouse.ui.theme.WebTealBrand
 import intranet.newtonhouse.ui.viewmodel.AcademicViewModel
 
 @Composable
 fun AcademicScreen(
     user: User,
     studentId: Int,
-    academicViewModel: AcademicViewModel
+    viewModel: AcademicViewModel = hiltViewModel()
 ) {
-    if (user.role == Role.TEACHER || user.role == Role.HEAD_OF_DEPARTMENT) {
-        TeacherAcademicView(user)
-    } else {
-        StudentAcademicView(session = user, studentId = studentId, academicViewModel = academicViewModel)
-    }
-}
+    val state by viewModel.state.collectAsState()
 
-@Composable
-fun TeacherAcademicView(user: User) {
-    Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
-        Text("Teacher Academic Portal", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = NewtonNavy)
-        Spacer(modifier = Modifier.height(12.dp))
-        Card(colors = CardDefaults.cardColors(containerColor = Color.White), modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text("Assigned Classes", fontWeight = FontWeight.Bold, color = NewtonNavy)
-                Spacer(modifier = Modifier.height(8.dp))
-                Text("• Grade 10A Mathematics (24 Students)", fontSize = 13.sp, color = NewtonTextDark)
-                Text("• Grade 10B Mathematics (22 Students)", fontSize = 13.sp, color = NewtonTextDark)
-                Spacer(modifier = Modifier.height(16.dp))
-                Button(onClick = {}, colors = ButtonDefaults.buttonColors(containerColor = NewtonTealPrimary)) {
-                    Text("View Class Assessments")
-                }
+    var selectedTab by remember { mutableIntStateOf(0) }
+    val tabs = listOf("Marks", "Assessments")
+
+    LaunchedEffect(studentId) {
+        viewModel.load(studentId)
+    }
+
+    Column(modifier = Modifier.fillMaxSize()) {
+        ScrollableTabRow(
+            selectedTabIndex = selectedTab,
+            containerColor = Color.White,
+            contentColor = WebTealBrand,
+            edgePadding = 12.dp
+        ) {
+            tabs.forEachIndexed { index, title ->
+                Tab(
+                    selected = selectedTab == index,
+                    onClick = { selectedTab = index },
+                    text = { Text(title, fontWeight = FontWeight.SemiBold) }
+                )
             }
         }
-    }
-}
 
-@Composable
-fun StudentAcademicView(
-    user: User,
-    studentId: Int,
-    academicViewModel: AcademicViewModel
-) {
-    val marks by academicViewModel.marks.collectAsState()
-    val selectedTab by academicViewModel.selectedTab.collectAsState()
-    val subjectSelection = remember { mutableStateListOf("Mathematics", "Physical Sciences", "Information Technology") }
-
-    LaunchedEffect(studentId, user.role) {
-        val isParentOrStudent = user.role == Role.PARENT || user.role == Role.STUDENT
-        academicViewModel.loadMarks(studentId, isParentOrStudent)
-    }
-
-    Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
-        Text(stringResource(R.string.academic_centre), fontWeight = FontWeight.Bold, fontSize = 18.sp, color = NewtonNavy)
-        Spacer(modifier = Modifier.height(12.dp))
-
-        SecondaryTabRow(selectedTabIndex = selectedTab) {
-            Tab(selected = selectedTab == 0, onClick = { academicViewModel.selectTab(0) }, text = { Text("Marks") })
-            Tab(selected = selectedTab == 1, onClick = { academicViewModel.selectTab(1) }, text = { Text("Report Cards") })
-            Tab(selected = selectedTab == 2, onClick = { academicViewModel.selectTab(2) }, text = { Text("Subject Selection") })
+        if (state.isLoading) {
+            LinearProgressIndicator(color = WebTealBrand, modifier = Modifier.fillMaxWidth())
         }
-        Spacer(modifier = Modifier.height(12.dp))
 
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        state.error?.let { err ->
+            Card(
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+                modifier = Modifier.fillMaxWidth().padding(12.dp)
+            ) {
+                Text(
+                    err,
+                    color = MaterialTheme.colorScheme.onErrorContainer,
+                    fontSize = 13.sp,
+                    modifier = Modifier.padding(12.dp)
+                )
+            }
+        }
+
+        LazyColumn(
+            modifier = Modifier.fillMaxSize().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
             when (selectedTab) {
                 0 -> {
-                    items(marks) { m ->
-                        Card(colors = CardDefaults.cardColors(containerColor = Color.White), modifier = Modifier.fillMaxWidth()) {
-                            Row(modifier = Modifier.padding(16.dp).fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                Column {
-                                    Text(m.subject, fontWeight = FontWeight.Bold, color = NewtonNavy)
-                                    Text("${m.assessmentName} (${m.assessmentType})", fontSize = 12.sp, color = NewtonTextMuted)
-                                    if (!m.isApproved) Text("Status: Pending HOD Approval", fontSize = 10.sp, color = NewtonAmber)
+                    if (state.marks.isEmpty() && !state.isLoading) {
+                        item { EmptyCard("No marks available") }
+                    } else {
+                        items(state.marks) { m ->
+                            Card(
+                                colors = CardDefaults.cardColors(containerColor = Color.White),
+                                border = BorderStroke(1.dp, WebDivider),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(16.dp).fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Column {
+                                        Text(m.subject, fontWeight = FontWeight.Bold, color = WebCharcoalText)
+                                        Text(
+                                            "${m.assessmentName} (${m.assessmentType})",
+                                            fontSize = 12.sp,
+                                            color = WebSlateIcon
+                                        )
+                                    }
+                                    Text(
+                                        "${m.markObtained.toInt()} / ${m.totalMarks.toInt()}",
+                                        fontWeight = FontWeight.ExtraBold,
+                                        fontSize = 16.sp,
+                                        color = WebTealBrand
+                                    )
                                 }
-                                Text("${m.markObtained.toInt()} / ${m.totalMarks.toInt()}", fontWeight = FontWeight.ExtraBold, fontSize = 16.sp, color = NewtonTealPrimary)
                             }
                         }
                     }
                 }
                 1 -> {
-                    item {
-                        Card(colors = CardDefaults.cardColors(containerColor = Color.White), modifier = Modifier.fillMaxWidth()) {
-                            Row(modifier = Modifier.padding(16.dp).fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                Column {
-                                    Text("Term 3 Report Card", fontWeight = FontWeight.Bold, color = NewtonNavy)
-                                    Text("Auto-generated & Verified", fontSize = 12.sp, color = NewtonGreen)
-                                }
-                                Button(onClick = {}, colors = ButtonDefaults.buttonColors(containerColor = NewtonTealPrimary)) {
-                                    Text("Download PDF", fontSize = 12.sp)
-                                }
-                            }
-                        }
-                    }
-                }
-                else -> {
-                    item {
-                        Card(colors = CardDefaults.cardColors(containerColor = Color.White), modifier = Modifier.fillMaxWidth()) {
-                            Column(modifier = Modifier.padding(16.dp)) {
-                                Text("Enrolled Elective Subjects", fontWeight = FontWeight.Bold, color = NewtonNavy)
-                                Spacer(modifier = Modifier.height(8.dp))
-                                subjectSelection.forEach { subj ->
-                                    Text("• $subj (Core / Elective)", fontSize = 13.sp, color = NewtonTextDark, modifier = Modifier.padding(vertical = 2.dp))
-                                }
-                                Spacer(modifier = Modifier.height(12.dp))
-                                if (user.role == Role.PARENT) {
-                                    Button(onClick = {}, colors = ButtonDefaults.buttonColors(containerColor = NewtonNavy)) {
-                                        Text("Modify Child Subject Selections")
+                    if (state.assessments.isEmpty() && !state.isLoading) {
+                        item { EmptyCard("No assessments scheduled") }
+                    } else {
+                        items(state.assessments) { a ->
+                            Card(
+                                colors = CardDefaults.cardColors(containerColor = Color.White),
+                                border = BorderStroke(1.dp, WebDivider),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(16.dp).fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Column {
+                                        Text(a.title, fontWeight = FontWeight.Bold, color = WebCharcoalText)
+                                        Text(
+                                            "${a.subject ?: ""} • ${a.type ?: ""}",
+                                            fontSize = 12.sp,
+                                            color = WebSlateIcon
+                                        )
+                                        a.dueDate?.let {
+                                            Text("Due: ${it.take(10)}", fontSize = 11.sp, color = WebSlateIcon)
+                                        }
                                     }
+                                    Text(
+                                        "${a.totalMark?.toInt() ?: 0} marks",
+                                        fontWeight = FontWeight.SemiBold,
+                                        fontSize = 13.sp,
+                                        color = WebTealBrand
+                                    )
                                 }
                             }
                         }
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun EmptyCard(message: String) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        border = BorderStroke(1.dp, WebDivider),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Box(modifier = Modifier.padding(24.dp).fillMaxWidth()) {
+            Text(message, fontSize = 13.sp, color = WebSlateIcon)
         }
     }
 }

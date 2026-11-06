@@ -15,14 +15,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import intranet.newtonhouse.network.MarkRecordModel
-import intranet.newtonhouse.network.NewtonFirebaseDatabase
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
+import androidx.hilt.navigation.compose.hiltViewModel
+import intranet.newtonhouse.data.model.Role
+import intranet.newtonhouse.ui.viewmodel.AcademicWorkflowState
+import intranet.newtonhouse.ui.viewmodel.AcademicWorkflowViewModel
 
-// -----------------------------------------------------
-// LOADING SKELETON ANIMATION (Section 5 Requirement)
-// -----------------------------------------------------
 fun Modifier.shimmerEffect(): Modifier = composed {
     var size by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
     val transition = rememberInfiniteTransition(label = "")
@@ -41,75 +38,101 @@ fun Modifier.shimmerEffect(): Modifier = composed {
 }
 
 @Composable
-fun AcademicWorkflowScreen(role: String) {
-    var isLoading by remember { mutableStateOf(true) }
+fun AcademicWorkflowScreen(
+    role: Role,
+    studentId: Int,
+    viewModel: AcademicWorkflowViewModel = hiltViewModel()
+) {
+    val state by viewModel.state.collectAsState()
 
-    LaunchedEffect(Unit) {
-        delay(1500) // Simulate API load time
-        isLoading = false
+    LaunchedEffect(role, studentId) {
+        viewModel.load(role, studentId)
     }
 
     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
-        if (isLoading) {
-            // Skeleton Loaders
-            repeat(3) {
-                Box(modifier = Modifier.fillMaxWidth().height(80.dp).padding(vertical = 8.dp).shimmerEffect().background(Color.Gray, RoundedCornerShape(8.dp)))
+        when {
+            state.isLoading -> {
+                repeat(3) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(80.dp)
+                            .padding(vertical = 8.dp)
+                            .shimmerEffect()
+                            .background(Color.Gray, RoundedCornerShape(8.dp))
+                    )
+                }
             }
-        } else {
-            when (role) {
-                "Teacher" -> TeacherMarkUpload()
-                "Head of Academics" -> HeadOfAcademicsApproval()
-                "Parent", "Student" -> ParentReportDownload()
-                else -> ParentReportDownload()
+
+            state.error != null -> {
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = state.error!!,
+                        color = MaterialTheme.colorScheme.onErrorContainer,
+                        modifier = Modifier.padding(12.dp),
+                        fontSize = 13.sp
+                    )
+                }
+            }
+
+            else -> {
+                when (role) {
+                    Role.TEACHER -> TeacherMarkUpload(state, viewModel)
+                    Role.HEAD_OF_DEPARTMENT -> HeadOfAcademicsApproval(state, viewModel)
+                    Role.PARENT, Role.STUDENT -> ParentReportDownload(state)
+                    else -> ParentReportDownload(state)
+                }
             }
         }
     }
 }
 
-// -----------------------------------------------------
-// TEACHER: UPLOAD MARKS (Section 3 Requirement)
-// -----------------------------------------------------
 @Composable
-fun TeacherMarkUpload() {
-    val scope = rememberCoroutineScope()
-    var studentName by remember { mutableStateOf("John Johnson") }
+private fun TeacherMarkUpload(
+    state: AcademicWorkflowState,
+    viewModel: AcademicWorkflowViewModel
+) {
     var mark by remember { mutableStateOf("") }
-    var statusMessage by remember { mutableStateOf<String?>(null) }
-    var isUploading by remember { mutableStateOf(false) }
 
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text("Capture Assessment Marks", fontWeight = FontWeight.Bold, color = Color(0xFF0B2240))
             Spacer(modifier = Modifier.height(8.dp))
-            OutlinedTextField(value = studentName, onValueChange = {}, label = { Text("Student") }, enabled = false, modifier = Modifier.fillMaxWidth())
+
+            OutlinedTextField(
+                value = state.targetStudentName ?: "Loading...",
+                onValueChange = {},
+                label = { Text("Student") },
+                enabled = false,
+                modifier = Modifier.fillMaxWidth()
+            )
             Spacer(modifier = Modifier.height(8.dp))
             OutlinedTextField(
-                value = mark, 
-                onValueChange = { if ((it.toIntOrNull() ?: 0) in 0..100) mark = it }, 
+                value = mark,
+                onValueChange = { input -> if ((input.toIntOrNull() ?: 0) in 0..100) mark = input },
                 label = { Text("Mark (0-100)") },
                 modifier = Modifier.fillMaxWidth()
             )
 
-            if (statusMessage != null) {
+            state.uploadFeedback?.let {
                 Spacer(modifier = Modifier.height(8.dp))
-                Text(statusMessage!!, color = Color(0xFF10B981), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text(it, color = Color(0xFF10B981), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
 
             Spacer(modifier = Modifier.height(16.dp))
             Button(
                 onClick = {
-                    val markVal = mark.toDoubleOrNull() ?: return@Button
-                    isUploading = true
-                    scope.launch {
-                        val res = NewtonFirebaseDatabase.uploadStudentMark(1, markVal)
-                        isUploading = false
-                        res.onSuccess { statusMessage = it }.onFailure { statusMessage = it.message }
-                    }
+                    val value = mark.toDoubleOrNull() ?: return@Button
+                    viewModel.uploadMark(state.studentId, value)
+                    mark = ""
                 },
-                enabled = !isUploading && mark.isNotBlank(),
+                enabled = !state.isUploading && mark.isNotBlank(),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                if (isUploading) {
+                if (state.isUploading) {
                     CircularProgressIndicator(color = Color.White, modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                 } else {
                     Text("Submit for Moderation")
@@ -119,48 +142,44 @@ fun TeacherMarkUpload() {
     }
 }
 
-// -----------------------------------------------------
-// HEAD OF ACADEMICS: APPROVE MARKS (Section 3 Requirement)
-// -----------------------------------------------------
 @Composable
-fun HeadOfAcademicsApproval() {
-    var isApproved by remember { mutableStateOf(false) }
-
-    Card(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color(0xFFF8FAFC))) {
-        Row(modifier = Modifier.padding(16.dp).fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+private fun HeadOfAcademicsApproval(
+    state: AcademicWorkflowState,
+    viewModel: AcademicWorkflowViewModel
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFFF8FAFC))
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp).fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             Column {
                 Text("Grade 10A Mathematics", fontWeight = FontWeight.Bold)
-                Text(if (isApproved) "Approved by Dr. Adams" else "Submitted by: Mr. Smith", color = Color.Gray, fontSize = 12.sp)
+                Text(
+                    if (state.isApproved) "Approved" else "Submitted by: Mr. Smith",
+                    color = Color.Gray,
+                    fontSize = 12.sp
+                )
             }
-            Row {
-                Button(
-                    onClick = { isApproved = true },
-                    enabled = !isApproved,
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981))
-                ) {
-                    Text(if (isApproved) "Approved" else "Approve")
-                }
+            Button(
+                onClick = { viewModel.approveMarks() },
+                enabled = !state.isApproved && !state.isUploading,
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981))
+            ) {
+                Text(if (state.isApproved) "Approved" else "Approve")
             }
         }
     }
 }
 
-// -----------------------------------------------------
-// PARENT: DOWNLOAD REPORT (Section 3 Requirement)
-// -----------------------------------------------------
 @Composable
-fun ParentReportDownload() {
-    var marks by remember { mutableStateOf<List<MarkRecordModel>>(emptyList()) }
-    var isLoadingMarks by remember { mutableStateOf(true) }
-
-    LaunchedEffect(Unit) {
-        marks = NewtonFirebaseDatabase.getMarks()
-        isLoadingMarks = false
-    }
-
+private fun ParentReportDownload(state: AcademicWorkflowState) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Button(
-            onClick = { /* Download PDF action */ },
+            onClick = { /* Open PDF via Intent once we have reportCardId */ },
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2563EB)),
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -171,10 +190,10 @@ fun ParentReportDownload() {
         Text("Recent Assessment Results", fontWeight = FontWeight.Bold, color = Color(0xFF0B2240))
         Spacer(modifier = Modifier.height(8.dp))
 
-        if (isLoadingMarks) {
-            CircularProgressIndicator(modifier = Modifier.size(24.dp).align(Alignment.CenterHorizontally), color = Color(0xFF0B2240))
+        if (state.marks.isEmpty()) {
+            Text("No marks available", fontSize = 13.sp, color = Color.Gray)
         } else {
-            marks.forEach { markItem ->
+            state.marks.forEach { mark ->
                 Card(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                     colors = CardDefaults.cardColors(containerColor = Color(0xFFF8FAFC))
@@ -185,10 +204,17 @@ fun ParentReportDownload() {
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column {
-                            Text("${markItem.subject}: ${markItem.assessmentName}", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                            Text("Type: ${markItem.assessmentType}", color = Color.Gray, fontSize = 12.sp)
+                            Text(
+                                "${mark.subject}: ${mark.term}",
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 14.sp
+                            )
                         }
-                        Text("${markItem.markObtained.toInt()} / ${markItem.totalMarks.toInt()}", fontWeight = FontWeight.Bold, color = Color(0xFF2563EB))
+                        Text(
+                            "${mark.score}",
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF2563EB)
+                        )
                     }
                 }
             }

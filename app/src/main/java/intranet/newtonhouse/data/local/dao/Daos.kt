@@ -11,14 +11,17 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface MarkDao {
-    @Query("SELECT * FROM marks WHERE studentId = :studentId")
-    fun observeByStudent(studentId: Int): Flow<List<MarkEntity>>
-
-    @Query("DELETE FROM marks WHERE studentId = :studentId")
-    suspend fun clearForStudent(studentId: Int)
+    @Query("SELECT * FROM marks WHERE studentId = :studentId ORDER BY assessmentName ASC")
+    fun observeByStudent(studentId: Int): Flow<List<MarkEntity>>   // ← Int
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAll(marks: List<MarkEntity>)
+
+    @Query("DELETE FROM marks WHERE studentId = :studentId")
+    suspend fun clearForStudent(studentId: Int)                    // ← Int
+
+    @Query("DELETE FROM marks")
+    suspend fun clear()
 }
 
 @Dao
@@ -26,11 +29,11 @@ interface AttendanceDao {
     @Query("SELECT * FROM attendance WHERE studentId = :studentId ORDER BY date DESC")
     fun observeByStudent(studentId: Int): Flow<List<AttendanceEntity>>
 
-    @Query("SELECT * FROM attendance WHERE studentId = :studentId AND date BETWEEN :from AND :to")
-    fun observeByRange(studentId: Int, from: Int, to: Int): Flow<List<AttendanceEntity>>
+    @Query("SELECT * FROM attendance WHERE studentId = :studentId AND date BETWEEN :from AND :to ORDER BY date ASC")
+    fun observeByRange(studentId: Int, from: String, to: String): Flow<List<AttendanceEntity>>
 
     @Query("DELETE FROM attendance WHERE studentId = :studentId")
-    suspend fun clearForStudent(studentId: String)
+    suspend fun clearForStudent(studentId: Int)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAll(attendance: List<AttendanceEntity>)
@@ -54,6 +57,9 @@ interface TimetableDao {
 interface UserDao {
     @Query("SELECT * FROM users LIMIT 1")
     fun observeCurrent(): Flow<UserEntity?>
+
+    @Query("SELECT * FROM users WHERE userId = :id")
+    suspend fun getById(id: Int): UserEntity?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(user: UserEntity)
@@ -101,7 +107,7 @@ interface StudentDao {
     fun observeAll(): Flow<List<StudentEntity>>
 
     @Query("SELECT * FROM students WHERE studentId = :studentId")
-    fun observeById(studentId: String): Flow<StudentEntity?>
+    fun observeById(studentId: Int): Flow<StudentEntity?>
 
     @Query("SELECT * FROM students WHERE studentId = :studentId LIMIT 1")
     suspend fun getById(studentId: Int): StudentEntity?
@@ -113,7 +119,7 @@ interface StudentDao {
 @Dao
 interface SettingsDao {
     @Query("SELECT * FROM settings WHERE userId = :userId")
-    fun observe(userId: String): Flow<SettingsEntity?>
+    fun observe(userId: Int): Flow<SettingsEntity?>
 
     @Query("SELECT * FROM settings WHERE userId = :userId")
     suspend fun get(userId: Int): SettingsEntity?

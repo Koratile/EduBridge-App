@@ -29,7 +29,7 @@ fun Notice.toEntity() = NoticeEntity(
 )
 
 fun NoticeDto.toDomain() = Notice(
-    id = noticeID.toString(),
+    id = noticeID,
     title = noticeName,
     body = description ?: "",
     audienceRole = noticeType,
@@ -40,7 +40,7 @@ fun NoticeDto.toDomain() = Notice(
 )
 
 fun NoticeDto.toEntity() = NoticeEntity(
-    noticeId = noticeID.toString(),
+    noticeId = noticeID,
     title = noticeName,
     body = description ?: "",
     audienceRole = noticeType,

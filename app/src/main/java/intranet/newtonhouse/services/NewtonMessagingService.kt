@@ -1,4 +1,4 @@
-package com.example.nhsentranet.services
+package intranet.newtonhouse.services
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -6,31 +6,23 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
-import android.graphics.BitmapFactory
 import androidx.core.app.NotificationCompat
-import androidx.room.Entity
-import androidx.room.PrimaryKey
-import intranet.newtonhouse.data.model.AttendanceStatus
-import intranet.newtonhouse.data.model.NoticePriority
-import intranet.newtonhouse.data.model.Role
-import intranet.newtonhouse.data.model.SyncStatus
-import java.time.Instant
-
+import com.google.firebase.messaging.FirebaseMessagingService
+import com.google.firebase.messaging.RemoteMessage
+import intranet.newtonhouse.MainActivity
+import intranet.newtonhouse.R
 
 class NewtonMessagingService : FirebaseMessagingService() {
 
     override fun onNewToken(token: String) {
         super.onNewToken(token)
-        // TODO: Send this FCM token to your ASP.NET /api/users/device-token endpoint
-        // so the backend knows where to push alerts for this specific user.
+        // TODO: send to C# /api/Devices/register
     }
 
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         super.onMessageReceived(remoteMessage)
-
         val title = remoteMessage.notification?.title ?: "Newton House Update"
         val body = remoteMessage.notification?.body ?: "You have a new notification."
-
         showNotification(title, body)
     }
 
@@ -40,12 +32,12 @@ class NewtonMessagingService : FirebaseMessagingService() {
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
         }
         val pendingIntent = PendingIntent.getActivity(
-            this, 0, intent, PendingIntent.FLAG_ONE_SHOT or PendingIntent.FLAG_IMMUTABLE
+            this, 0, intent,
+            PendingIntent.FLAG_ONE_SHOT or PendingIntent.FLAG_IMMUTABLE
         )
 
         val builder = NotificationCompat.Builder(this, channelId)
             .setSmallIcon(R.drawable.ic_launcher_foreground)
-            .setLargeIcon(BitmapFactory.decodeResource(resources, R.drawable.newton_house_logo))
             .setContentTitle(title)
             .setContentText(message)
             .setAutoCancel(true)
@@ -55,12 +47,9 @@ class NewtonMessagingService : FirebaseMessagingService() {
         val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                channelId,
-                "Academic Alerts",
-                NotificationManager.IMPORTANCE_HIGH
+            manager.createNotificationChannel(
+                NotificationChannel(channelId, "Academic Alerts", NotificationManager.IMPORTANCE_HIGH)
             )
-            manager.createNotificationChannel(channel)
         }
 
         manager.notify(System.currentTimeMillis().toInt(), builder.build())

@@ -36,6 +36,9 @@ class UserPreferences @Inject constructor(
         context.dataStore.edit { it[BIOMETRIC] = enabled }
     }
 
+    suspend fun isBiometricEnabled(): Boolean =
+        context.dataStore.data.map { it[BIOMETRIC] ?: false }.first()
+
     suspend fun clearSession() {
         context.dataStore.edit { it.remove(TOKEN) }
     }

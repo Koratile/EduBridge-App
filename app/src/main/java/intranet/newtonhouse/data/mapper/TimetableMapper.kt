@@ -13,15 +13,23 @@ fun TimetableEntity.toTimetableDomain(periods: List<ClassPeriod>) = Timetable(
     periods = periods
 )
 
-fun TimetableDto.toTimetableEntity() = TimetableEntity(
-    timetableId = timetableId,
+fun TimetableDto.toTimetableEntity(
+    studentId: Int,
+    academicYear: Int,
+    term: Int
+) = TimetableEntity(
+    timetableId = timetableID,
     studentId = studentId,
     academicYear = academicYear,
     term = term
 )
 
-fun TimetableDto.toTimetableDomain(periods: List<ClassPeriod>) = Timetable(
-    id = timetableId,
+fun TimetableDto.toTimetableDomain(
+    studentId: Int,
+    academicYear: Int,
+    term: Int,
+    periods: List<ClassPeriod>) = Timetable(
+    id = timetableID,
     studentId = studentId,
     academicYear = academicYear,
     term = term,

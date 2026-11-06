@@ -16,10 +16,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.nhsentranet.ui.theme.WebActiveItemBg
-import com.example.nhsentranet.ui.theme.WebCharcoalText
-import com.example.nhsentranet.ui.theme.WebSlateIcon
-import com.example.nhsentranet.ui.theme.WebTealBrand
 
 @Composable
 fun WebsiteSidebarRow(
@@ -57,7 +53,7 @@ fun WebsiteSidebarRow(
         Icon(
             imageVector = icon,
             contentDescription = label,
-            tint = if (isSelected) activeBrand else WebSlateIcon,
+            tint = if (isSelected) activeBrand else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(22.dp)
         )
         Spacer(modifier = Modifier.width(16.dp))

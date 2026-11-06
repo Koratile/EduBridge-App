@@ -168,4 +168,24 @@
     <string name="role_admin">Administrator</string>
     <string name="sync_just_now">Just now</string>
     <string name="sync_minutes_ago">%1$d min ago</string>
+
+    <!-- Intranet screens -->
+    <string name="contacts_directory">Contacts Directory</string>
+    <string name="academic_centre">Academic Centre</string>
+    <string name="notice_board">Notice Board</string>
+    <string name="media_gallery">Media Gallery</string>
+    <string name="invoices_and_fees">Invoices &amp; Fees</string>
+    <string name="campus_maps">Campus Maps</string>
+    <string name="admin_console">Admin Console</string>
+    <string name="marks_moderation">Marks Moderation</string>
+    <string name="publish">Publish</string>
+    <string name="students_list">Students</string>
+    <string name="staff_directory">Staff Directory</string>
+    <string name="forms_title">Forms</string>
+    <string name="calendar_title">Calendar</string>
+    <string name="wellness_title">Wellness</string>
+    <string name="settings_title_intranet">Settings</string>
+    <string name="helpdesk_title">Helpdesk</string>
+    <string name="change_password">Change Password</string>
+    <string name="clear_cache">Clear Cache &amp; Re-Sync</string>
 </resources>

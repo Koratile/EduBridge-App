@@ -253,3 +253,65 @@ data class UserIdRequest(
 data class EmptyRequest(
     @SerializedName("dummy") val dummy: String = ""
 )
+
+// ================= CONSENT =================
+data class ConsentCurrentDto(
+    @SerializedName("studentID")    val studentID: Int,
+    @SerializedName("consentTypeID") val consentTypeID: Int,
+    @SerializedName("consentCode")  val consentCode: String,
+    @SerializedName("consentName")  val consentName: String,
+    @SerializedName("isRequired")   val isRequired: Boolean,
+    @SerializedName("currentFormVersion") val currentFormVersion: Int = 0,
+    @SerializedName("signedAt")     val signedAt: String? = null,
+    @SerializedName("signedVersion") val signedVersion: Int? = null,
+    @SerializedName("isSigned")     val isSigned: Boolean? = null,
+    @SerializedName("isSignedThisYear") val isSignedThisYear: Boolean? = null
+)
+
+data class SignConsentRequest(
+    @SerializedName("studentID")     val studentID: Int,
+    @SerializedName("consentTypeID") val consentTypeID: Int,
+    @SerializedName("notes")         val notes: String?
+)
+
+data class ConsentReceiptDto(
+    @SerializedName("consentID")      val consentID: Int,
+    @SerializedName("consentTypeName") val consentTypeName: String?,
+    @SerializedName("signedAt")       val signedAt: String?,
+    @SerializedName("ipAddress")      val ipAddress: String?,
+    @SerializedName("studentName")    val studentName: String?,
+    @SerializedName("parentName")     val parentName: String?
+)
+
+// ================= CREATESTUDENTWITHPARENT=================
+data class CreateStudentWithParentRequest(
+    @SerializedName("firstname")            val firstname: String,
+    @SerializedName("lastname")             val lastname: String,
+    @SerializedName("email")                val email: String,
+    @SerializedName("password")             val password: String = "Student@123",
+    @SerializedName("dob")                  val dob: String = "2010-01-01",
+    @SerializedName("enrolmentDate")        val enrolmentDate: String = "2026-01-15",
+    @SerializedName("classID")              val classID: Int,
+    @SerializedName("gradeID")              val gradeID: Int?,
+    @SerializedName("idNumber")             val idNumber: String?,
+    @SerializedName("gender")               val gender: String? = null,
+    @SerializedName("ethnicity")            val ethnicity: String? = null,
+    @SerializedName("homeLanguage")         val homeLanguage: String? = null,
+    @SerializedName("subjectIDs")           val subjectIDs: List<Int> = emptyList(),
+    @SerializedName("parentFirstname")      val parentFirstname: String,
+    @SerializedName("parentLastname")       val parentLastname: String,
+    @SerializedName("parentEmail")          val parentEmail: String,
+    @SerializedName("parentPassword")       val parentPassword: String = "Parent@123",
+    @SerializedName("parentPhone")          val parentPhone: String,
+    @SerializedName("parentRelationship")   val parentRelationship: String = "Guardian",
+    @SerializedName("parentAddressLine1")   val parentAddressLine1: String,
+    @SerializedName("parentAddressSuburb")  val parentAddressSuburb: String,
+    @SerializedName("parentAddressCity")    val parentAddressCity: String,
+    @SerializedName("parentAddressProvince") val parentAddressProvince: String,
+    @SerializedName("parentAddressPostalCode") val parentAddressPostalCode: String
+)
+
+data class ClassTeacherAssignmentRequest(
+    @SerializedName("staffID") val staffId: Int,
+    @SerializedName("classID") val classId: Int
+)

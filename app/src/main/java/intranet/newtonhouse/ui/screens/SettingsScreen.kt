@@ -19,23 +19,71 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import intranet.newtonhouse.data.model.User
+import androidx.hilt.navigation.compose.hiltViewModel
+import intranet.newtonhouse.R
+import intranet.newtonhouse.ui.viewmodel.BiometricViewModel
+import intranet.newtonhouse.util.BiometricHelper
 import intranet.newtonhouse.ui.theme.*
+import intranet.newtonhouse.data.model.*
 
 @Composable
 fun SettingsScreen(
     user: User,
     ttsEnabled: Boolean,
     onToggleTts: () -> Unit,
-    onLogout: () -> Unit
+    onLogout: () -> Unit,
+    biometricViewModel: BiometricViewModel = hiltViewModel()
 ) {
     var pushNotifications by remember { mutableStateOf(true) }
-    var biometricLock by remember { mutableStateOf(false) }
     var showChangePasswordDialog by remember { mutableStateOf(false) }
     var feedbackMsg by remember { mutableStateOf<String?>(null) }
+    val biometricLock by biometricViewModel.isEnabled.collectAsState()
+
+    val context = LocalContext.current
+    val biometricTitle = stringResource(R.string.biometric_title)
+    val biometricSubtitle = stringResource(R.string.biometric_prompt)
+    val biometricCancelText = stringResource(R.string.action_cancel)
+    val biometricNotAvailableText = stringResource(R.string.biometric_not_available)
+    val biometricOnText = stringResource(R.string.biometric_turned_on)
+    val biometricOffText = stringResource(R.string.biometric_turned_off)
+
+    fun onBiometricSwitchChanged(turnOn: Boolean) {
+        if (turnOn == false) {
+            biometricViewModel.setEnabled(false)
+            feedbackMsg = biometricOffText
+            return
+        }
+
+        if (BiometricHelper.isBiometricAvailable(context) == false) {
+            feedbackMsg = biometricNotAvailableText
+            return
+        }
+
+        val activity = BiometricHelper.getActivity(context)
+        if (activity == null) {
+            feedbackMsg = biometricNotAvailableText
+            return
+        }
+
+        BiometricHelper.showBiometricPrompt(
+            activity = activity,
+            title = biometricTitle,
+            subtitle = biometricSubtitle,
+            cancelText = biometricCancelText,
+            onSuccess = {
+                biometricViewModel.setEnabled(true)
+                feedbackMsg = biometricOnText
+            },
+            onError = { message ->
+                feedbackMsg = message
+            }
+        )
+    }
 
     Column(
         modifier = Modifier
@@ -133,7 +181,7 @@ fun SettingsScreen(
                     subtitle = "Require fingerprint/PIN to open portal",
                     icon = Icons.Default.Lock,
                     checked = biometricLock,
-                    onCheckedChange = { biometricLock = it }
+                    onCheckedChange = { onBiometricSwitchChanged(it) }
                 )
             }
         }
