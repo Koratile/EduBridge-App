@@ -95,6 +95,25 @@ Using an external weather service, the purpose of this API is to retrieve weathe
 This service provides authentication for the application by using application tokens when communication with protected backend endpoints.
 
 ## Release Notes
+### Prototype Changes and Refinements
+- The app has been migrated from Firebase/Ktor mock backend to a hosted C# ASP.NET Core REST API on Azure with a SQL Server database.
+- Authentication has been implemented, fake demo accounts that were hardcoded in the NewtonOfflineDatabase have been deleted and JWT beare tokens, Bcrypt password hashing with C# POST /api/Auth/login endpoint has been implemented.
+- Clean layer separation as well as enforced MVVM with repository layer and hilt dependency injection.
+- Role-Based Access Control was changed from string-based to 'Role' enum ('ADMIN', 'TEACHER', 'HEAD_OF_DEPARTMENT', 'PARENT', 'STUDENT').
+- The prototype used a single hardcoded parent dashboard which has now been changed to Role-specific dashboard views for all five users, with a parent child-switcher dropdown.
+- For settings, all toggles now persisted in DataStore and Room
+- Logout now clears DataStore and wipes Room user table.
+
+### Advanced Features
+- Biometric Authentication has been implemented with BiometricPrompt login and password fallback.
+- Offline mode with synchronization has been implemented using RoomDB for local caching, pending mutation queue and auto-retry on recconect.
+- Real-time push notifications has been implemented using Firebase Cloud Messaging which delivers live alerts for notices, marks and reminders.
+- Multiple-Language support has been implemented.
+- User-defined feature implemented end-to-end mark approval pipeline.
+
+### Production Assets
+- Splash screen with brand gradient and logo
+- Consistent theming across light and dark modes.
 
 ## Screenshots
 <img src ="/Screen_shots/Login.jpg"> \
@@ -136,14 +155,12 @@ Caption: Users can change the screen display to either be dark or light to reduc
 <img src ="/Screen_shots/User Settings.jpg"> \
 Caption: Users can change their personal settings such as passwords, contact information and notification preferences.
 
-## Video Link
-https://www.youtube.com/watch?v=JA_47g5mAX4
-
 ## AI Declaration
 ### Meira John Daniels
 - Architecture Diagram - used AI to assist with structuring and refining the diagram as well as suggest appropriate terminology for the architecture diagram.
 - Concept clarification - used AI to clarify concepts required for the documentation.
 - GitHub Actions Automation - used AI to assist with understanding and creating the GitHub Actions workflow for project build and testing.
+- Deepseek was used to guide and help resolve errors with the screens and UI
 
 ### Khumo Machoga
 - Unit Tests - used AI to assist with understanding and developing unit tests.
@@ -151,14 +168,17 @@ https://www.youtube.com/watch?v=JA_47g5mAX4
 - Errors - used AI to help understand compiler errors and suggest possible causes and solutions.
 - Code Review - used AI to review code to identify any potential bugs or problems within code and provide correction or improvement suggestions.
 - Boilerplate assistance - used AI to assist with repetitive code structures.
+- Deepseek was used for error fixing within the app
 
 ### Arlo (Abby) Staples
 - Package and build errors - used AI to assist with resolving package-related issues, Gradle errors and project configuration.
 - Errors - used AI to help understand compiler errors and suggest possible causes and solutions.
 - Configuration - used AI to assist with Gradle configuration.
+- Deepseek was used for error fixing within the app
 
 ### Hashmira Govender
 - Grammar and Spelling - used AI to assist with correcting spelling and grammar errors within syntax.
+- To integrate her code with existing code for application
 
 ## References
 Android Developers. (2024). Android gradle plugin 8.7.0 (October 2024). [online] Available at: https://developer.android.google.cn/build/releases/agp-8-7-0-release-notes [Accessed 22 Sept. 2026]. \
