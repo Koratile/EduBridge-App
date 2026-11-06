@@ -10,6 +10,7 @@ import intranet.newtonhouse.data.local.entity.UserEntity
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.model.Role
 import intranet.newtonhouse.data.repository.AuthRepo
+import intranet.newtonhouse.util.OfflineCache
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -43,7 +44,7 @@ class BiometricSessionTest {
         database.close()
     }
 
-    private fun repoWith(prefs: UserPreferences) = AuthRepo(api, database.userDao(), prefs)
+    private fun repoWith(prefs: UserPreferences) = AuthRepo(api, database.userDao(), prefs, database, OfflineCache(context))
 
     private suspend fun signIn(prefs: UserPreferences) {
         prefs.saveAccessToken("test-token")

@@ -16,6 +16,10 @@ class OfflineCache @Inject constructor(
     private val sharedPreferences = context.getSharedPreferences("offline_cache", Context.MODE_PRIVATE)
     private val gson = Gson()
 
+    fun clear() {
+        sharedPreferences.edit().clear().apply()
+    }
+
     fun saveEvents(events: List<EventDto>) {
         val json = gson.toJson(events)
         sharedPreferences.edit().putString("events", json).apply()

@@ -57,7 +57,9 @@ private val otherPageTitles = mapOf(
 fun AppNavHost(
     user: User,
     onLogout: () -> Unit,
-    dashboardViewModel: DashboardViewModel = hiltViewModel(),
+    // Keyed by user, because this one outlives sign-out. Each user gets their own instance,
+    // so nobody sees the dashboard of whoever was logged in before them.
+    dashboardViewModel: DashboardViewModel = hiltViewModel(key = "dashboard-${user.id}"),
     // Created here, outside the NavHost, so it is the same instance MainActivity
     // reads the language from. Inside a destination, hiltViewModel() returns a new one.
     appPreferencesViewModel: AppPreferencesViewModel = hiltViewModel()
