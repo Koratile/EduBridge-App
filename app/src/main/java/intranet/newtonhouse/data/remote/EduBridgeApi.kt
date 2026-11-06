@@ -140,13 +140,13 @@ interface EduBridgeApi {
     ): Response<ApiResponse<List<LocationDto>>>
 
     // ═══════════════ CONSENT / FORMS ═══════════════
-    @GET("api/Academic/student/{studentId}/consents")
+    @GET("api/Consent/student/{studentId}")
     suspend fun getStudentConsents(
         @Header("Authorization") token: String,
         @Path("studentId") studentId: Int
     ): Response<ApiResponse<List<ConsentCurrentDto>>>
 
-    @POST("api/Forms/consent/sign")
+    @POST("api/Consent/sign")
     suspend fun signConsent(
         @Header("Authorization") token: String,
         @Body request: SignConsentRequest
