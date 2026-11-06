@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import intranet.newtonhouse.R
-import intranet.newtonhouse.data.remote.model.Message
+import intranet.newtonhouse.data.remote.model.Settings
 import intranet.newtonhouse.ui.theme.*
 import intranet.newtonhouse.ui.viewmodel.AppPreferencesViewModel
 
@@ -99,7 +99,7 @@ fun LanguageOptionsList(
         modifier = Modifier.fillMaxWidth()
     ) {
         Column {
-            for (option in Message.Settings.SUPPORTED_LANGUAGES) {
+            for (option in Settings.SUPPORTED_LANGUAGES) {
                 val isSelected = option.code == selectedLanguageCode
 
                 Row(

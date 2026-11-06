@@ -7,7 +7,6 @@ import intranet.newtonhouse.R
 import intranet.newtonhouse.data.UserPreferences
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.MarkRecordDto
-import intranet.newtonhouse.data.remote.dto.StudentIdRequest
 import intranet.newtonhouse.util.OfflineCache
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -60,7 +59,7 @@ class ProgressViewModel @Inject constructor(
                     return@launch
                 }
 
-                val response = api.getStudentMarks("Bearer $token", StudentIdRequest(studentId))
+                val response = api.getStudentMarks("Bearer $token", studentId)
                 val body = response.body()
 
                 if (response.isSuccessful && body != null && body.success) {
