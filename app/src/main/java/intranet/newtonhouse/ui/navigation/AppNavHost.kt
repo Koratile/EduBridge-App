@@ -187,8 +187,3 @@ fun AppNavHost(
     }
 }
 
-@Composable
-fun PaymentsScreen(studentId: Int) {
-    TODO("Not yet implemented")
-}
-
