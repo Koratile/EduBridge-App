@@ -104,10 +104,15 @@ fun AppNavHost(
                     NavigationBarItem(
                         selected = currentRoute == item.route,
                         onClick = {
-                            navController.navigate(item.route) {
-                                popUpTo("dashboard") { saveState = true }
-                                launchSingleTop = true
-                                restoreState = true
+                            if (item.route == "dashboard") {
+                                // Restoring saved state here would bring back the last page instead.
+                                navController.popBackStack("dashboard", inclusive = false)
+                            } else {
+                                navController.navigate(item.route) {
+                                    popUpTo("dashboard") { saveState = true }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
                             }
                         },
                         icon = { Icon(item.icon, contentDescription = stringResource(item.labelId)) },
