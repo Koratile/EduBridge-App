@@ -4,7 +4,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -14,7 +15,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import intranet.newtonhouse.data.remote.dto.CreateStudentWithParentRequest
 import intranet.newtonhouse.ui.viewmodel.AdminViewModel
+import kotlin.time.Duration.Companion.milliseconds
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EnrolmentScreen(
     onSuccess: () -> Unit,
@@ -23,22 +26,33 @@ fun EnrolmentScreen(
 ) {
     val state by viewModel.state.collectAsState()
 
-    // Form State
+    // --- STUDENT STATE ---
     var firstname by remember { mutableStateOf("") }
     var lastname by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var dob by remember { mutableStateOf("2010-01-01") }
-    var classID by remember { mutableStateOf("1") }
+    var classID by remember { mutableStateOf("9") }
+    var gradeID by remember { mutableStateOf("3") }
+    var studentIdNumber by remember { mutableStateOf("") } // <-- NEW
+
+    // --- PARENT STATE ---
     var parentFirstname by remember { mutableStateOf("") }
     var parentLastname by remember { mutableStateOf("") }
     var parentEmail by remember { mutableStateOf("") }
+    var parentUsername by remember { mutableStateOf("") }
     var parentPhone by remember { mutableStateOf("") }
-    var parentAddress by remember { mutableStateOf("123 Main St") }
+    var parentIdNumber by remember { mutableStateOf("") } // <-- NEW
 
-    // Handle success navigation
+    // --- ADDRESS STATE ---
+    var addressLine1 by remember { mutableStateOf("") }
+    var suburb by remember { mutableStateOf("") }
+    var city by remember { mutableStateOf("") }
+    var province by remember { mutableStateOf("") }
+    var postalCode by remember { mutableStateOf("") }
+
     LaunchedEffect(state.enrolFeedback) {
         if (state.enrolFeedback != null) {
-            kotlinx.coroutines.delay(1500)
+            kotlinx.coroutines.delay(1500.milliseconds)
             viewModel.resetFeedback()
             onSuccess()
         }
@@ -54,7 +68,7 @@ fun EnrolmentScreen(
                         onBack()
                     }) {
                         Icon(
-                            imageVector = androidx.compose.material.icons.Icons.Default.ArrowBack,
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back"
                         )
                     }
@@ -72,28 +86,60 @@ fun EnrolmentScreen(
         ) {
             // --- STUDENT DETAILS ---
             Text("Student Details", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-            OutlinedTextField(value = firstname, onValueChange = { firstname = it }, label = { Text("First Name") }, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(value = lastname, onValueChange = { lastname = it }, label = { Text("Last Name") }, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(value = email, onValueChange = { email = it }, label = { Text("Student Email") }, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(value = dob, onValueChange = { dob = it }, label = { Text("Date of Birth (YYYY-MM-DD)") }, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(value = classID, onValueChange = { classID = it }, label = { Text("Class ID") }, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+            OutlinedTextField(value = firstname, onValueChange = { firstname = it }, label = { Text("First Name *") }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = lastname, onValueChange = { lastname = it }, label = { Text("Last Name *") }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = email, onValueChange = { email = it }, label = { Text("Student Email *") }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = dob, onValueChange = { dob = it }, label = { Text("DOB (YYYY-MM-DD) *") }, modifier = Modifier.fillMaxWidth())
+
+            // STUDENT ID NUMBER
+            OutlinedTextField(
+                value = studentIdNumber,
+                onValueChange = { studentIdNumber = it },
+                label = { Text("Student ID Number (13 digits)") },
+                modifier = Modifier.fillMaxWidth(),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+            )
+
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(value = classID, onValueChange = { classID = it }, label = { Text("Class ID *") }, modifier = Modifier.weight(1f), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+                OutlinedTextField(value = gradeID, onValueChange = { gradeID = it }, label = { Text("Grade ID *") }, modifier = Modifier.weight(1f), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+            }
 
             Spacer(modifier = Modifier.height(16.dp))
 
             // --- PARENT DETAILS ---
             Text("Parent / Guardian Details", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-            OutlinedTextField(value = parentFirstname, onValueChange = { parentFirstname = it }, label = { Text("Parent First Name") }, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(value = parentLastname, onValueChange = { parentLastname = it }, label = { Text("Parent Last Name") }, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(value = parentEmail, onValueChange = { parentEmail = it }, label = { Text("Parent Email") }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = parentFirstname, onValueChange = { parentFirstname = it }, label = { Text("Parent First Name *") }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = parentLastname, onValueChange = { parentLastname = it }, label = { Text("Parent Last Name *") }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = parentEmail, onValueChange = { parentEmail = it }, label = { Text("Parent Email *") }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = parentUsername, onValueChange = { parentUsername = it }, label = { Text("Parent Username *") }, modifier = Modifier.fillMaxWidth())
             OutlinedTextField(value = parentPhone, onValueChange = { parentPhone = it }, label = { Text("Parent Phone") }, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(value = parentAddress, onValueChange = { parentAddress = it }, label = { Text("Home Address") }, modifier = Modifier.fillMaxWidth())
+
+            // PARENT ID NUMBER
+            OutlinedTextField(
+                value = parentIdNumber,
+                onValueChange = { parentIdNumber = it },
+                label = { Text("Parent ID Number (13 digits)") },
+                modifier = Modifier.fillMaxWidth(),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // --- ADDRESS DETAILS ---
+            Text("Home Address Details", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            OutlinedTextField(value = addressLine1, onValueChange = { addressLine1 = it }, label = { Text("Address Line 1 *") }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = suburb, onValueChange = { suburb = it }, label = { Text("Suburb *") }, modifier = Modifier.fillMaxWidth())
+
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(value = city, onValueChange = { city = it }, label = { Text("City *") }, modifier = Modifier.weight(1f))
+                OutlinedTextField(value = province, onValueChange = { province = it }, label = { Text("Province *") }, modifier = Modifier.weight(1f))
+            }
+            OutlinedTextField(value = postalCode, onValueChange = { postalCode = it }, label = { Text("Postal Code *") }, modifier = Modifier.fillMaxWidth())
 
             Spacer(modifier = Modifier.height(24.dp))
 
             // --- FEEDBACK ---
-            if (state.enrolFeedback != null) {
-                Text(state.enrolFeedback!!, color = MaterialTheme.colorScheme.primary, modifier = Modifier.align(Alignment.CenterHorizontally))
-            }
             if (state.error != null) {
                 Text(state.error!!, color = MaterialTheme.colorScheme.error, modifier = Modifier.align(Alignment.CenterHorizontally))
             }
@@ -111,16 +157,28 @@ fun EnrolmentScreen(
                             password = "Student@123",
                             dob = dob,
                             enrolmentDate = "2026-01-15",
-                            classID = classID.toIntOrNull() ?: 1,
+                            classID = classID.toIntOrNull() ?: 9,
+                            gradeID = gradeID.toIntOrNull() ?: 3,
+
+                            // Send null if blank to bypass the 13-digit C# Regex!
+                            idNumber = studentIdNumber.ifBlank { null },
+
+                            // Parent Details
                             parentFirstname = parentFirstname,
                             parentLastname = parentLastname,
                             parentEmail = parentEmail,
+                            parentUsername = parentUsername,
+                            parentPassword = "Parent@123",
                             parentPhone = parentPhone,
-                            parentAddressLine1 = parentAddress,
-                            parentAddressSuburb = "Suburb",
-                            parentAddressCity = "City",
-                            parentAddressProvince = "Province",
-                            parentAddressPostalCode = "1234"
+                            parentIDNumber =  parentIdNumber.ifBlank { null },
+                            parentRelationship = "Guardian",
+
+                            // Address Details
+                            parentAddressLine1 = addressLine1,
+                            parentAddressSuburb = suburb,
+                            parentAddressCity = city,
+                            parentAddressProvince = province,
+                            parentAddressPostalCode = postalCode
                         )
                         viewModel.enrolStudent(request)
                     },

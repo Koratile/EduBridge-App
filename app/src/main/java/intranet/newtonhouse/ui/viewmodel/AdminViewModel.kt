@@ -109,4 +109,11 @@ class AdminViewModel @Inject constructor(
             }
         }
     }
+    fun resetFeedback() {
+        _state.value = _state.value.copy(
+            enrolFeedback = null,
+            assignFeedback = null,
+            error = null
+        )
+    }
 }

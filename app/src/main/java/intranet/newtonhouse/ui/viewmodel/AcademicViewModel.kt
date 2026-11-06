@@ -6,7 +6,9 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.AssessmentItemDto
 import intranet.newtonhouse.data.remote.dto.MarkRecordDto
+import intranet.newtonhouse.data.remote.dto.SubjectSummaryDto
 import intranet.newtonhouse.data.UserPreferences
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -18,6 +20,7 @@ data class AcademicUiState(
     val error: String? = null,
     val marks: List<MarkRecordDto> = emptyList(),
     val assessments: List<AssessmentItemDto> = emptyList(),
+    val subjects: List<SubjectSummaryDto> = emptyList(), // <-- NEW
     val studentId: Int = 0
 )
 
@@ -42,16 +45,20 @@ class AcademicViewModel @Inject constructor(
                     return@launch
                 }
 
-                val marksResponse = api.getStudentMarks("Bearer $token", studentId)
-                val marks = marksResponse.body()?.data.orEmpty()
+                // We use async here to fetch Marks, Assessments, and Subjects at the exact same time (faster loading)
+                val marksDeferred = async { api.getStudentMarks("Bearer $token", studentId) }
+                val assessmentsDeferred = async { api.getStudentAssessments("Bearer $token", studentId) }
+                val subjectsDeferred = async { api.getStudentSubjects("Bearer $token", studentId) }
 
-                val assessmentsResponse = api.getStudentAssessments("Bearer $token", studentId)
-                val assessments = assessmentsResponse.body()?.data.orEmpty()
+                val marks = marksDeferred.await().body()?.data.orEmpty()
+                val assessments = assessmentsDeferred.await().body()?.data.orEmpty()
+                val subjects = subjectsDeferred.await().body()?.data.orEmpty() // <-- NEW
 
                 _state.value = AcademicUiState(
                     isLoading = false,
                     marks = marks,
                     assessments = assessments,
+                    subjects = subjects, // <-- NEW
                     studentId = studentId
                 )
             } catch (e: IOException) {
