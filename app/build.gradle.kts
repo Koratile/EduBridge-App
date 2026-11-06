@@ -2,7 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     id("com.google.gms.google-services")
-    id("com.google.dagger.hilt.android") version "2.59.2"
+    id("com.google.dagger.hilt.android") version "2.60.1"
     id("com.google.devtools.ksp") version "2.3.12"
 }
 
@@ -76,8 +76,11 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     // Hilt — core
-    implementation("com.google.dagger:hilt-android:2.59.2")
-    ksp("com.google.dagger:hilt-compiler:2.59.2")
+    implementation("com.google.dagger:hilt-android:2.60.1")
+    ksp("com.google.dagger:hilt-compiler:2.60.1")
+
+    // Room generates the database code at build time.
+    ksp("androidx.room:room-compiler:2.8.5")
 
     // Hilt — Compose navigation (for hiltViewModel())
     implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
