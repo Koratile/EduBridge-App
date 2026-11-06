@@ -75,6 +75,16 @@ class AuthViewModel @Inject constructor(
         }
     }
 
+    fun logout(onDone: () -> Unit) {
+        // Turned off straight away so the login screen cannot offer the fingerprint prompt.
+        _canUseBiometricLogin.value = false
+        viewModelScope.launch {
+            authRepository.logout()
+            _state.value = AuthUiState.Idle
+            onDone()
+        }
+    }
+
     fun clearState() {
         _state.value = AuthUiState.Idle
     }

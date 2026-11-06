@@ -64,6 +64,8 @@ class AuthRepo @Inject constructor(
     }
 
     suspend fun getSavedUser(): User? {
+        // After a restart the token is only on disk, so read it back into memory first.
+        prefs.loadToken()
         val token = prefs.getAccessToken()
         if (token.isNullOrBlank()) return null
 

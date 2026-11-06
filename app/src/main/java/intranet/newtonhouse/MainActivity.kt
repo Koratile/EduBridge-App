@@ -17,6 +17,7 @@ import intranet.newtonhouse.ui.navigation.AppNavHost
 import intranet.newtonhouse.ui.screens.LoginScreen
 import intranet.newtonhouse.ui.theme.NewtonHouseTheme
 import intranet.newtonhouse.ui.viewmodel.AppPreferencesViewModel
+import intranet.newtonhouse.ui.viewmodel.AuthViewModel
 
 @AndroidEntryPoint
 class MainActivity : FragmentActivity() {
@@ -28,6 +29,7 @@ class MainActivity : FragmentActivity() {
         setContent {
             val appPreferencesViewModel: AppPreferencesViewModel = hiltViewModel()
             val languageCode by appPreferencesViewModel.languageCode.collectAsState()
+            val authViewModel: AuthViewModel = hiltViewModel()
 
             LanguageProvider(languageCode = languageCode) {
                 NewtonHouseTheme {
@@ -45,7 +47,7 @@ class MainActivity : FragmentActivity() {
                         } else {
                             AppNavHost(
                                 user = currentUser!!,
-                                onLogout = { currentUser = null }
+                                onLogout = { authViewModel.logout { currentUser = null } }
                             )
                         }
                     }
