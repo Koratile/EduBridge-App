@@ -642,3 +642,29 @@ data class AttendanceDto(
     @SerializedName("recordedByStaffID")  val recordedByStaffID: Int? = null,
     @SerializedName("recordedByStaffName") val recordedByStaffName: String? = null
 )
+
+// ═══════════════════════════════════════════════════════════════
+// WeatherDto.cs — OpenWeatherMap API
+// ═══════════════════════════════════════════════════════════════
+
+data class WeatherResponseDto(
+    @SerializedName("name")     val cityName: String,
+    @SerializedName("main")     val main: WeatherMainDto,
+    @SerializedName("weather")  val weather: List<WeatherConditionDto>,
+    @SerializedName("dt")       val timestamp: Long,
+    @SerializedName("timezone") val timezoneOffsetSeconds: Int = 0
+)
+
+data class WeatherMainDto(
+    @SerializedName("temp")       val temperature: Double,
+    @SerializedName("feels_like") val feelsLike: Double,
+    @SerializedName("humidity")   val humidity: Int,
+    @SerializedName("pressure")   val pressure: Int
+)
+
+data class WeatherConditionDto(
+    @SerializedName("id")          val id: Int,
+    @SerializedName("main")        val main: String,
+    @SerializedName("description") val description: String,
+    @SerializedName("icon")        val icon: String
+)

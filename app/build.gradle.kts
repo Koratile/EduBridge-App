@@ -88,4 +88,7 @@ dependencies {
     // Firebase
     implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
     implementation("com.google.firebase:firebase-messaging")
+
+    // okkhttp- dependency
+    implementation("com.squareup.okhttp3:logging-interceptor:4.11.0")
 }

@@ -20,18 +20,38 @@ class UserPreferences @Inject constructor(
     private val TOKEN = stringPreferencesKey("access_token")
     private val LANG = stringPreferencesKey("language")
     private val BIOMETRIC = booleanPreferencesKey("biometric_enabled")
+    private val NOTIFICATIONS = booleanPreferencesKey("notifications_enabled")
+
+    // Cached token for synchronous access (OkHttp interceptor)
+    @Volatile
+    private var cachedToken: String? = null
+
+    // ── Token (sync for interceptor, suspend for writes) ──
+    fun getAccessToken(): String? = cachedToken
+
+    suspend fun loadToken() {
+        cachedToken = context.dataStore.data.map { it[TOKEN] }.first()
+    }
 
     suspend fun saveAccessToken(token: String) {
+        cachedToken = token
         context.dataStore.edit { it[TOKEN] = token }
     }
 
-    suspend fun getAccessToken(): String? =
-        context.dataStore.data.map { it[TOKEN] }.first()
+    suspend fun clearSession() {
+        cachedToken = null
+        context.dataStore.edit { it.remove(TOKEN) }
+    }
 
+    // ── Language ──
     suspend fun setLanguage(lang: String) {
         context.dataStore.edit { it[LANG] = lang }
     }
 
+    suspend fun getLanguage(): String =
+        context.dataStore.data.map { it[LANG] ?: "en" }.first()
+
+    // ── Biometrics ──
     suspend fun setBiometricEnabled(enabled: Boolean) {
         context.dataStore.edit { it[BIOMETRIC] = enabled }
     }
@@ -39,19 +59,11 @@ class UserPreferences @Inject constructor(
     suspend fun isBiometricEnabled(): Boolean =
         context.dataStore.data.map { it[BIOMETRIC] ?: false }.first()
 
-    private val NOTIFICATIONS = booleanPreferencesKey("notifications_enabled")
-
-    suspend fun getLanguage(): String =
-        context.dataStore.data.map { it[LANG] ?: "en" }.first()
-
+    // ── Notifications ──
     suspend fun setNotificationsEnabled(enabled: Boolean) {
         context.dataStore.edit { it[NOTIFICATIONS] = enabled }
     }
 
     suspend fun isNotificationsEnabled(): Boolean =
         context.dataStore.data.map { it[NOTIFICATIONS] ?: true }.first()
-
-    suspend fun clearSession() {
-        context.dataStore.edit { it.remove(TOKEN) }
-    }
 }
