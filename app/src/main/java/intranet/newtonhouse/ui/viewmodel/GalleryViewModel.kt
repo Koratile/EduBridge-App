@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import intranet.newtonhouse.data.remote.EduBridgeApi
-import intranet.newtonhouse.data.remote.dto.EmptyRequest
 import intranet.newtonhouse.data.remote.dto.MediaDto
 import intranet.newtonhouse.data.UserPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -38,7 +37,7 @@ class GalleryViewModel @Inject constructor(
                 return@launch
             }
             try {
-                val response = api.getMedia("Bearer $token", EmptyRequest())
+                val response = api.getMedia("Bearer $token")
                 val body = response.body()
                 if (response.isSuccessful && body?.success == true) {
                     _mediaList.value = body.data ?: emptyList()

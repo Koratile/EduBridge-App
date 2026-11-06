@@ -15,8 +15,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import intranet.newtonhouse.data.model.Role
-import intranet.newtonhouse.data.model.User
+import intranet.newtonhouse.data.remote.model.*
 import intranet.newtonhouse.ui.theme.*
 import intranet.newtonhouse.ui.viewmodel.CalendarViewModel
 

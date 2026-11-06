@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import intranet.newtonhouse.data.remote.EduBridgeApi
 import intranet.newtonhouse.data.remote.dto.ApiResponse
-import intranet.newtonhouse.data.remote.dto.ClassTeacherAssignmentRequest
+import intranet.newtonhouse.data.remote.dto.ClassTeacherAssignmentDto
 import intranet.newtonhouse.data.remote.dto.CreateStudentWithParentRequest
 import intranet.newtonhouse.data.UserPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -81,7 +81,7 @@ class AdminViewModel @Inject constructor(
                     return@launch
                 }
 
-                val request = ClassTeacherAssignmentRequest(staffId = staffId, classId = classId)
+                val request = ClassTeacherAssignmentDto(staffID = staffId, classID = classId)
                 val response = api.assignClassTeacher("Bearer $token", request)
                 val body = response.body()
 

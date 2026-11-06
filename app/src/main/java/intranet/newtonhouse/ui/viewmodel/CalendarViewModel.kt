@@ -4,8 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import intranet.newtonhouse.data.remote.EduBridgeApi
-import intranet.newtonhouse.data.remote.dto.CreateEventRequest
-import intranet.newtonhouse.data.remote.dto.EmptyRequest
+import intranet.newtonhouse.data.remote.dto.CreateEventDto
 import intranet.newtonhouse.data.remote.dto.EventDto
 import intranet.newtonhouse.data.UserPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,7 +38,7 @@ class CalendarViewModel @Inject constructor(
                 return@launch
             }
             try {
-                val response = api.getEvents("Bearer $token", EmptyRequest())
+                val response = api.getEvents("Bearer $token")
                 val body = response.body()
                 if (response.isSuccessful && body?.success == true) {
                     _events.value = body.data ?: emptyList()
@@ -64,7 +63,7 @@ class CalendarViewModel @Inject constructor(
             try {
                 val response = api.createEvent(
                     "Bearer $token",
-                    CreateEventRequest(
+                    CreateEventDto(
                         title = title,
                         eventDate = date,
                         location = location

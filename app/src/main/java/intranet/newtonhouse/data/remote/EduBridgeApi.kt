@@ -123,6 +123,12 @@ interface EduBridgeApi {
         @Header("Authorization") token: String
     ): Response<ApiResponse<List<EventDto>>>
 
+    @POST("api/Operations/events")
+    suspend fun createEvent(
+        @Header("Authorization") token: String,
+        @Body request: CreateEventDto
+    ): Response<ApiResponse<EventDto>>
+
     @GET("api/Operations")
     suspend fun getMedia(
         @Header("Authorization") token: String
@@ -132,6 +138,19 @@ interface EduBridgeApi {
     suspend fun getLocations(
         @Header("Authorization") token: String
     ): Response<ApiResponse<List<LocationDto>>>
+
+    // ═══════════════ CONSENT / FORMS ═══════════════
+    @GET("api/Academic/student/{studentId}/consents")
+    suspend fun getStudentConsents(
+        @Header("Authorization") token: String,
+        @Path("studentId") studentId: Int
+    ): Response<ApiResponse<List<ConsentCurrentDto>>>
+
+    @POST("api/Forms/consent/sign")
+    suspend fun signConsent(
+        @Header("Authorization") token: String,
+        @Body request: SignConsentRequest
+    ): Response<ApiResponse<ConsentReceiptDto>>
 
     // ═══════════════ PAYMENTS ═══════════════
     @GET("api/Payments/student/{studentId}/invoices")

@@ -15,7 +15,6 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import intranet.newtonhouse.R
-import intranet.newtonhouse.data.remote.dto.AppUserDto
 import intranet.newtonhouse.data.remote.dto.EventDto
 
 import intranet.newtonhouse.data.remote.model.*
@@ -123,7 +122,7 @@ fun AppNavHost(
         ) {
             composable("dashboard") {
                 RoleBasedDashboardScreen(
-                    user = AppUserDto(),
+                    user = user,
                     state = dashboardState,
                     selectedChild = selectedChild,
                     onSelectChild = { dashboardViewModel.selectChild(it.id) },

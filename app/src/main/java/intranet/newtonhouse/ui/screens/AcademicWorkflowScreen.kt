@@ -16,7 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import intranet.newtonhouse.data.model.Role
+import intranet.newtonhouse.data.remote.model.*
 import intranet.newtonhouse.ui.viewmodel.AcademicWorkflowState
 import intranet.newtonhouse.ui.viewmodel.AcademicWorkflowViewModel
 

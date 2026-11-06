@@ -20,7 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
 import intranet.newtonhouse.R
-import intranet.newtonhouse.data.model.*
+import intranet.newtonhouse.data.remote.model.*
 import intranet.newtonhouse.ui.theme.*
 import intranet.newtonhouse.ui.viewmodel.NoticesViewModel
 
