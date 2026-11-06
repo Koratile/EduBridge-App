@@ -119,10 +119,10 @@ interface StudentDao {
 @Dao
 interface SettingsDao {
     @Query("SELECT * FROM settings WHERE userId = :userId")
-    fun observe(userId: Int): Flow<SettingsEntity?>
+    fun observe(userId: Int): Flow<SettingsEntity?>   // <-- Must be Int
 
     @Query("SELECT * FROM settings WHERE userId = :userId")
-    suspend fun get(userId: Int): SettingsEntity?
+    suspend fun get(userId: Int): SettingsEntity?     // <-- Must be Int
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(settings: SettingsEntity)
