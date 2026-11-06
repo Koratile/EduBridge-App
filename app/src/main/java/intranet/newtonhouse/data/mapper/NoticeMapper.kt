@@ -3,6 +3,7 @@ package intranet.newtonhouse.data.mapper
 import intranet.newtonhouse.data.local.entity.NoticeEntity
 import intranet.newtonhouse.data.remote.model.Notice
 import intranet.newtonhouse.data.remote.dto.NoticeDto
+import intranet.newtonhouse.data.remote.model.NoticePriority
 import java.time.Instant
 
 fun NoticeEntity.toDomain() = Notice(
@@ -22,7 +23,7 @@ fun Notice.toEntity() = NoticeEntity(
     body = body,
     audienceRole = audienceRole,
     gradeId = gradeId,
-    priority = _root_ide_package_.intranet.newtonhouse.data.remote.model.NoticePriority.MEDIUM,
+    priority = NoticePriority.MEDIUM,
     publishedAt = publishedAt,
     expiresAt = expiresAt,
     isRead = isRead
@@ -45,7 +46,7 @@ fun NoticeDto.toEntity() = NoticeEntity(
     body = description ?: "",
     audienceRole = noticeType,
     gradeId = gradeID?.toString(),
-    priority = _root_ide_package_.intranet.newtonhouse.data.remote.model.NoticePriority.MEDIUM,
+    priority = NoticePriority.MEDIUM,
     publishedAt = runCatching { Instant.parse(datePosted) }.getOrDefault(Instant.now()),
     expiresAt = null,
     isRead = false

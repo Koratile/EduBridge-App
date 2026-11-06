@@ -12,11 +12,6 @@ interface EduBridgeApi {
         @Body request: LoginRequest
     ): Response<ApiResponse<LoginResponse>>
 
-    @POST("api/Auth/register/parent")
-    suspend fun registerParent(
-        @Body request: RegisterParentRequest
-    ): Response<ApiResponse<Unit>>
-
     // ═══════════════ PEOPLE ═══════════════
     @GET("api/People/students")
     suspend fun getStudents(
